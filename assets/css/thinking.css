@@ -16,6 +16,8 @@
 .post a:hover h2 { transform: translateX(8px); }
 .post a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (max-width: 640px) { .post a { grid-template-columns: 1fr; } }
+/* Card with a photo on top (newer articles) */
+.post--photo .post__img { grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); margin-bottom: 16px; filter: saturate(.84) contrast(1.24) brightness(.97) sepia(.07); }
 
 /* ==========================================================================
    Articles
