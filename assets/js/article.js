@@ -93,7 +93,7 @@
       // Articles on the inner orbits, the other formats further out
       var outer = kind !== 'article';
       return {
-        kind: kind, title: li.textContent,
+        kind: kind, tag: li.getAttribute('data-tag') || '', title: li.textContent.replace(/^[^:]*:\s*/, ''),
         r0: outer ? 0.47 : 0.29,
         a: 0, ring: outer ? 'out' : 'in',
         ph: i * 1.7, x: 0, y: 0, z: 0, s: 1
@@ -176,27 +176,53 @@
         ctx.beginPath(); ctx.moveTo(CXc, CYc); ctx.lineTo(n.x, n.y); ctx.stroke();
       });
 
+      // Each channel has its own shape: articles are circles, Instagram a
+      // rounded square, YouTube a wide frame, email an envelope. Formats are
+      // larger and carry their channel name above the title.
+      var shape = function (n, R) {
+        var k = n.kind;
+        ctx.beginPath();
+        if (k === 'article') { ctx.arc(n.x, n.y, R, 0, 6.283); return; }
+        var w = k === 'youtube' ? R * 2.5 : k === 'email' ? R * 2.3 : R * 2, h = k === 'youtube' ? R * 1.5 : k === 'email' ? R * 1.6 : R * 2, r = k === 'instagram' ? R * 0.55 : R * 0.3;
+        var x = n.x - w / 2, y = n.y - h / 2;
+        ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+      };
       var drawNode = function (n) {
-        var dep = 0.45 + 0.55 * (n.z + 1) / 2, a = alpha * dep, R = 15 * n.s;
-        ctx.fillStyle = '#0C1520';
-        ctx.strokeStyle = (n.kind === 'article' ? 'rgba(250,248,244,' : 'rgba(169,207,216,') + (0.55 * a).toFixed(3) + ')';
-        ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.arc(n.x, n.y, R, 0, 6.283); ctx.fill(); ctx.stroke();
+        var dep = 0.45 + 0.55 * (n.z + 1) / 2, a = alpha * dep, art = n.kind === 'article';
+        var R = (art ? 14 : 18) * n.s, col = art ? '250,248,244' : '169,207,216';
+        ctx.fillStyle = art ? '#0C1520' : 'rgba(20,38,52,1)';
+        ctx.strokeStyle = 'rgba(' + col + ',' + ((art ? 0.5 : 0.75) * a).toFixed(3) + ')';
+        ctx.lineWidth = art ? 0.8 : 1;
+        shape(n, R); ctx.fill(); ctx.stroke();
+        if (!art) { ctx.save(); ctx.shadowColor = 'rgba(169,207,216,' + (0.45 * a).toFixed(3) + ')'; ctx.shadowBlur = 14; shape(n, R); ctx.stroke(); ctx.restore(); }
         if (paths[n.kind]) {
-          ctx.save(); ctx.translate(n.x, n.y); var sc = 0.62 * n.s; ctx.scale(sc, sc); ctx.translate(-12, -12);
-          ctx.strokeStyle = (n.kind === 'article' ? 'rgba(250,248,244,' : 'rgba(169,207,216,') + a.toFixed(3) + ')';
-          ctx.lineWidth = 1.25 / sc * 0.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.save(); ctx.translate(n.x, n.y); var sc = (art ? 0.6 : 0.75) * n.s; ctx.scale(sc, sc); ctx.translate(-12, -12);
+          ctx.strokeStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
+          ctx.lineWidth = 1.25 / sc * 0.85; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           ctx.stroke(paths[n.kind]); ctx.restore();
         }
-        ctx.font = '500 ' + ((W < 500 ? 8 : 9) * n.s).toFixed(1) + "px 'Plus Jakarta Sans', sans-serif";
-        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        // On small screens only the pages at the front carry a title
+        // On small screens only the pieces at the front carry words
         var la = W < 500 ? Math.max(0, Math.min(1, (n.z + 0.1) / 0.5)) : 1;
         if (la <= 0.01) return;
-        ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(12,21,32,' + (0.9 * alpha * la).toFixed(3) + ')';
-        ctx.strokeText(caps(n.title), n.x, n.y + R + 7);
-        ctx.fillStyle = 'rgba(250,248,244,' + (0.85 * a * la).toFixed(3) + ')';
-        ctx.fillText(caps(n.title), n.x, n.y + R + 7);
+        var fs = (W < 500 ? 8 : 9) * n.s, top = n.y + (n.kind === 'youtube' ? R * 0.75 : n.kind === 'email' ? R * 0.8 : R) + 7;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.lineJoin = 'round'; ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(12,21,32,' + (0.9 * alpha * la).toFixed(3) + ')';
+        if (!art) {
+          ctx.font = '500 ' + (fs * 0.92).toFixed(1) + "px 'Plus Jakarta Sans', sans-serif";
+          ctx.strokeText(caps(n.tag), n.x, top);
+          ctx.fillStyle = 'rgba(169,207,216,' + (0.95 * a * la).toFixed(3) + ')';
+          ctx.fillText(caps(n.tag), n.x, top);
+          top += fs * 1.55;
+          ctx.font = (fs * 1.35).toFixed(1) + "px 'Tenor Sans', sans-serif";
+          ctx.strokeText(n.title, n.x, top);
+          ctx.fillStyle = 'rgba(250,248,244,' + (0.95 * a * la).toFixed(3) + ')';
+          ctx.fillText(n.title, n.x, top);
+        } else {
+          ctx.font = '500 ' + fs.toFixed(1) + "px 'Plus Jakarta Sans', sans-serif";
+          ctx.strokeText(caps(n.title), n.x, top);
+          ctx.fillStyle = 'rgba(250,248,244,' + (0.8 * a * la).toFixed(3) + ')';
+          ctx.fillText(caps(n.title), n.x, top);
+        }
       };
       var back = items.filter(function (n) { return n.z < 0; }).sort(function (a, b) { return a.z - b.z; });
       var front = items.filter(function (n) { return n.z >= 0; }).sort(function (a, b) { return a.z - b.z; });
