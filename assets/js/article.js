@@ -1,7 +1,7 @@
 /* High Elm Studio: Thinking article.
    - Blocks fade in once as they come into view ([data-reveal]).
    - Story moments ([data-moment]) play once on their own clock, never tied
-     to scroll speed: the cluster draws, the squares fade in, the quote comes
+     to scroll speed: the cluster opens and turns slowly, the squares fade in, the quote comes
      into focus, the leaf appears.
    - Highlight notes open on hover, keyboard focus and tap.
    - Plain-words notes (button.term) do the same, placed beside the word.

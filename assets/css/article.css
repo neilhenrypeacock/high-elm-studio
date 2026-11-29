@@ -263,17 +263,38 @@ a.cta:hover { gap: 20px; }
 .cluster__svg .lb { font-family: var(--sans); font-size: 11px; font-weight: 400; fill: var(--body); }
 .cluster__svg .lb--main { font-size: 13px; font-weight: 500; fill: var(--ink); }
 
-/* It draws itself once, on its own clock, when it comes into view */
-.js .cluster__draw .ln { stroke-dashoffset: 0; }
-.js .cluster__draw:not([data-shown]) .ln { stroke-dasharray: 300; stroke-dashoffset: 300; }
-.js .cluster__draw:not([data-shown]) .st,
-.js .cluster__draw:not([data-shown]) .lb { opacity: 0; }
-.js .cluster__draw:is([data-shown]) .ln { stroke-dasharray: 300; animation: art-draw 2.6s var(--ease) var(--d) both; }
-.js .cluster__draw:is([data-shown]) .st,
-.js .cluster__draw:is([data-shown]) .lb { animation: art-fade 1.4s var(--ease) var(--d) both; }
-@keyframes art-draw { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
-/* after drawing, return the line to its dotted look */
-.js .cluster__draw[data-done] .ln { stroke-dasharray: 3 4; animation: none; }
+/* The cluster: one destination in the middle, its pages in slow orbit.
+   It opens once when it comes into view (lines draw out, pages appear),
+   then the two rings turn very slowly, in opposite directions. Labels stay
+   upright. Still under reduced motion. */
+.orb .cluster__svg { overflow: visible; }
+.orb__track { fill: none; stroke: var(--rule); stroke-width: .6; stroke-dasharray: 2 5; opacity: .7; }
+.orb__ln { stroke: var(--muted); stroke-width: .6; opacity: .45; }
+.orb__link { stroke: var(--muted); stroke-width: .5; stroke-dasharray: 2 4; opacity: .3; }
+.orb__node circle { fill: var(--ink); }
+.orb__node .orb__halo { fill: var(--surface); stroke: var(--rule); stroke-width: .8; }
+.orb__node text { font-family: var(--sans); font-size: 12px; font-weight: 400; fill: var(--body); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.orb__core circle { fill: var(--ink); }
+.orb__core .orb__glow { fill: rgba(169, 207, 216, .35); }
+.orb__core text { font-family: var(--hd); font-size: 16px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+
+.orb__ring { transform-origin: 290px 230px; }
+.orb__up { transform-origin: 0 0; }
+.orb--in { animation: orb-cw 180s linear infinite; }
+.orb--in-up { animation: orb-ccw 180s linear infinite; }
+.orb--out { animation: orb-ccw 260s linear infinite; }
+.orb--out-up { animation: orb-cw 260s linear infinite; }
+@keyframes orb-cw { to { transform: rotate(360deg); } }
+@keyframes orb-ccw { to { transform: rotate(-360deg); } }
+
+.js .orb:not([data-shown]) :is(.orb__track, .orb__node, .orb__link, .orb__core) { opacity: 0; }
+.js .orb:not([data-shown]) .orb__ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .orb[data-shown] .orb__core { animation: art-fade 1.4s var(--ease) .1s both; }
+.js .orb[data-shown] .orb__track { animation: art-fade 2s var(--ease) .2s both; }
+.js .orb[data-shown] .orb__ln { stroke-dasharray: 1; animation: art-draw1 1.6s var(--ease) var(--d) both; }
+.js .orb[data-shown] .orb__node { animation: art-fade 1.4s var(--ease) var(--d) both; }
+.js .orb[data-shown] .orb__link { animation: art-fade 2s var(--ease) var(--d) both; }
+@keyframes art-draw1 { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* --- 09 Tile chart ----------------------------------------------------- */
 
@@ -574,6 +595,9 @@ a.cta:hover { gap: 20px; }
   .signals { flex-direction: column; align-items: flex-start; }
   .signals__dots { flex: none; width: 200px; height: 86px; }
   .cluster { padding: 24px 18px; }
+  .orb__node text { font-size: 17px; stroke-width: 6px; }
+  .orb__core text { font-size: 21px; }
+  .orb__node circle:not(.orb__halo) { r: 4; }
   .tiles__row { flex-direction: column; align-items: flex-start; }
   .close__meta { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .close__in { padding-top: 72px; }
@@ -588,9 +612,8 @@ a.cta:hover { gap: 20px; }
   .hero__kicker { animation: none; }
   .js [data-reveal], .js [data-reveal]:not([data-shown]) { opacity: 1; transition: none; }
   .js .pq__q, .js .pq__q:not([data-shown]) { opacity: 1; filter: none; animation: none; }
-  .js .cluster__draw .ln, .js .cluster__draw:not([data-shown]) .ln { stroke-dasharray: 3 4; stroke-dashoffset: 0; animation: none; }
-  .js .cluster__draw .st, .js .cluster__draw .lb,
-  .js .cluster__draw:not([data-shown]) .st, .js .cluster__draw:not([data-shown]) .lb { opacity: 1; animation: none; }
+  .orb__ring, .orb__up { animation: none !important; }
+  .js .orb :is(.orb__track, .orb__node, .orb__link, .orb__core, .orb__ln) { animation: none !important; }
   .js .tiles__chart .tile, .js .tiles__chart:not([data-shown]) .tile { opacity: 1; animation: none; }
   .js .leafin, .js .leafin:not([data-shown]) { opacity: 1; filter: none; animation: none; }
   a.cta, .test .chev, .note__tip, .term, .term__tip, .term__i { transition: none; }
