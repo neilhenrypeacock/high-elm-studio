@@ -247,3 +247,13 @@
   .now__col h2 { font-size: 22px; }
   .now__lede, .now__sub { font-size: 14px; line-height: 1.75; }
 }
+
+/* --------------------------------------------------------------------------
+   02a Author: Neil's photo and one line
+   -------------------------------------------------------------------------- */
+
+.author { padding: var(--sec-pad) var(--side-pad) 0; }
+.author__in { max-width: var(--container); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+.author__img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--surface); filter: saturate(.86) contrast(1.06) brightness(1.02) sepia(.08); }
+.author__line { margin: 0; font-family: var(--hd); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; color: var(--ink); max-width: 460px; }
+@media (max-width: 819px) { .author__in { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
