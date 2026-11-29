@@ -467,37 +467,22 @@
      AWARDS WALL
      ====================================================================== */
 
-  // [awarding body, award, years, client]. Wins only, no shortlists.
+  // [awarding body, award, years]. Wins only, no shortlists.
+  // Only awards won while Neil was working there: Black Tomato, 2015 to 2019
+  // (he left at the start of 2020, so nothing from 2020 on). The winner is
+  // deliberately not named on the cards.
   // Black Tomato's are from blacktomato.com/about-us/awards (checked
   // 25 Nov 2026); Get Lost 2018 is from TTG's winners list.
   // The counter above the wall adds up every year listed here.
   const awards = [
-    ['Condé Nast Traveler', 'Top Travel Specialist', [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], 'Black Tomato'],
-    ['The Travel Marketing Awards', 'International Campaign of the Year', [2018], 'Black Tomato, for Get Lost'],
-    ['Condé Nast Traveler Readers’ Choice', 'Best Tour Operator in the World', [2023], 'Black Tomato'],
-    ['The Travel Marketing Awards', 'Travel Brand of the Year', [2014, 2022, 2023], 'Black Tomato'],
-    ['Travel Weekly Globe Awards', 'Innovation in Travel', [2017], 'Black Tomato, for Blink'],
-    ['Condé Nast Traveller Readers’ Choice', '3rd Best Travel Specialist in the World', [2024], 'Black Tomato'],
-    ['British Travel Awards', 'Best Small Luxury Holiday Company', [2016], 'Black Tomato'],
-    ['Travel + Leisure A List', 'The World’s Top Travel Advisors', [2026], 'Black Tomato'],
-    ['Condé Nast Traveler Readers’ Choice', 'Best Tour Operators in the World', [2017, 2020, 2021, 2022], 'Black Tomato'],
-    ['Men’s Journal Travel Awards', 'Best Tour Operator for Bespoke Itineraries', [2026], 'Black Tomato'],
-    ['Inc.', 'Best in Business', [2024], 'Black Tomato'],
-    ['Robb Report', 'Travel Master', [2024], 'Black Tomato’s Sunil Metcalfe'],
-    ['The Travel Marketing Awards', 'International Campaign of the Year', [2023], 'Black Tomato'],
-    ['Global Traveler', 'Best Luxury Tour Operator', [2019], 'Black Tomato'],
-    ['The Travel Marketing Awards', 'Team of the Year', [2025], 'Black Tomato'],
-    ['PURE', 'Contribution to Experiential Travel', [2019], 'Black Tomato'],
-    ['Virtuoso Travel Week', 'Most Admired Advisor, Europe, Middle East & Africa', [2017], 'Black Tomato'],
-    ['The Travel Marketing Awards', 'Best Use of Artificial Intelligence', [2025], 'Black Tomato'],
-    ['Best of Luxury Travel Awards', 'Best Custom Luxury Vacations', [2025], 'Black Tomato'],
-    ['The Travel Marketing Awards', 'Extraordinary Award', [2022], 'Black Tomato'],
-    ['British Travel Awards', 'Silver, Best Wedding and Honeymoon Company', [2014], 'Black Tomato'],
-    ['British Travel Awards', 'Online Tour Operator of the Year', [2011], 'Black Tomato'],
-    ['The Travel Marketing Awards', 'Best Website', [2011], 'Black Tomato'],
-    ['Good Web Guide', 'Travel Website of the Year', [2013], 'Black Tomato'],
-    ['TravelMole', 'Best Travel Agency Site', [2011], 'Black Tomato'],
-    ['The Guardian', 'Best Travel Website', [2006, 2007], 'Black Tomato']
+    ['Condé Nast Traveler', 'Top Travel Specialist', [2019]],
+    ['The Travel Marketing Awards', 'International Campaign of the Year', [2018]],
+    ['Travel Weekly Globe Awards', 'Innovation in Travel', [2017]],
+    ['British Travel Awards', 'Best Small Luxury Holiday Company', [2016]],
+    ['Condé Nast Traveler Readers’ Choice', 'Best Tour Operators in the World', [2017]],
+    ['Global Traveler', 'Best Luxury Tour Operator', [2019]],
+    ['PURE', 'Contribution to Experiential Travel', [2019]],
+    ['Virtuoso Travel Week', 'Most Admired Advisor, Europe, Middle East & Africa', [2017]]
   ];
 
   const rowsEl = $('#awards-rows'), numEl = $('#awards-num');
@@ -514,13 +499,12 @@
     return out.join(', ');
   }
 
-  function awardCard([body, name, years, client]) {
+  function awardCard([body, name, years]) {
     return '<li class="award">' +
       '<svg class="award__laurel" aria-hidden="true"><use href="#laurel"/></svg>' +
       '<span class="award__years">' + esc(yearText(years)) + '</span>' +
       '<span class="award__name">' + esc(name) + '</span>' +
       '<span class="award__body">' + esc(body) + '</span>' +
-      '<span class="award__client">' + esc(client) + '</span>' +
     '</li>';
   }
 
@@ -528,9 +512,13 @@
     // Two rows that drift in opposite directions. Each row's cards are
     // written twice so the loop has no seam; the copy is hidden from
     // screen readers.
+    // A short list is repeated until each row is wider than a big screen,
+    // so the drift never shows a gap.
     const halves = [awards.filter((_, i) => i % 2 === 0), awards.filter((_, i) => i % 2 === 1)];
     rowsEl.innerHTML = halves.map((list, r) => {
-      const cards = list.map(awardCard).join('');
+      let row = list;
+      while (row.length < 8) row = row.concat(list);
+      const cards = row.map(awardCard).join('');
       return '<div class="awards__row' + (r ? ' awards__row--rev' : '') + '" tabindex="0" role="region" aria-label="Awards, row ' + (r + 1) + '">' +
         '<ul class="awards__track">' + cards + '</ul>' +
         '<ul class="awards__track" aria-hidden="true">' + cards + '</ul>' +
