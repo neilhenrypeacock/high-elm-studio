@@ -65,6 +65,66 @@
   });
 
 
+  // --- The cluster in orbit ----------------------------------------------------
+  // Pages circle the destination on two tilted rings, frame by frame, so the
+  // motion is smooth. Pages at the back are a little smaller and fainter and
+  // pass behind the centre. Only runs while it is on screen.
+  var orb = document.querySelector('.orb');
+  if (orb && !still && window.requestAnimationFrame) {
+    var svg = orb.querySelector('svg');
+    var CX = +orb.getAttribute('data-cx'), CY = +orb.getAttribute('data-cy');
+    var rings = {};
+    ['in', 'out'].forEach(function (k) { var v = orb.getAttribute('data-' + k).split(',').map(Number); rings[k] = { rx: v[0], t: v[1], per: v[2] }; });
+    var back = svg.querySelector('.orb__back'), front = svg.querySelector('.orb__front');
+    var nodes = [].slice.call(svg.querySelectorAll('.orb__node')).map(function (g) {
+      return { g: g, ring: rings[g.getAttribute('data-ring')], a0: +g.getAttribute('data-a0') * Math.PI / 180, x: 0, y: 0, z: 0, behind: false };
+    });
+    var lines = [].slice.call(svg.querySelectorAll('.orb__ln, .orb__link')).map(function (l) {
+      return { l: l, a: l.getAttribute('data-a'), b: +l.getAttribute('data-b'), spoke: l.classList.contains('orb__ln') };
+    });
+    var running = false, t0 = null, tPrev = 0, tAcc = 0, shownAt = 0;
+    function place(t) {
+      nodes.forEach(function (n) {
+        var a = n.a0 + (t / n.ring.per) * Math.PI * 2;
+        n.x = CX + n.ring.rx * Math.cos(a);
+        n.y = CY + n.ring.rx * n.ring.t * Math.sin(a);
+        n.z = Math.sin(a);                       // -1 at the back, 1 at the front
+        var sc = 0.82 + 0.18 * (n.z + 1) / 2;
+        n.g.setAttribute('transform', 'translate(' + n.x.toFixed(2) + ' ' + n.y.toFixed(2) + ') scale(' + sc.toFixed(3) + ')');
+        n.g.style.setProperty('--depth', (0.55 + 0.45 * (n.z + 1) / 2).toFixed(3));
+        var behind = n.z < -0.15;
+        // Swap layers only once the opening fade is over (moving restarts it)
+        if (behind !== n.behind && orb.classList.contains('is-settled')) { n.behind = behind; (behind ? back : front).appendChild(n.g); }
+      });
+      lines.forEach(function (L) {
+        var A = L.a === 'c' ? { x: CX, y: CY, z: 0 } : nodes[+L.a], B = nodes[L.b];
+        L.l.setAttribute('x1', A.x.toFixed(2)); L.l.setAttribute('y1', A.y.toFixed(2));
+        L.l.setAttribute('x2', B.x.toFixed(2)); L.l.setAttribute('y2', B.y.toFixed(2));
+        L.l.style.opacity = (0.45 + 0.55 * ((A.z + B.z) / 2 + 1) / 2).toFixed(3);
+      });
+    }
+    function tick(now) {
+      if (!running) return;
+      if (t0 === null) { t0 = now; tPrev = now; }
+      tAcc += Math.min(now - tPrev, 50) / 1000;  // no jump after a pause
+      tPrev = now;
+      if (!shownAt && orb.hasAttribute('data-shown')) shownAt = now;
+      if (shownAt && now - shownAt > 3600) orb.classList.add('is-settled');
+      place(tAcc);
+      window.requestAnimationFrame(tick);
+    }
+    function run(on) {
+      if (on === running) return;
+      running = on;
+      if (on) { tPrev = performance.now(); window.requestAnimationFrame(tick); }
+    }
+    place(0);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { run(e.isIntersecting && !document.hidden); }); }, { rootMargin: '80px' }).observe(orb);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) run(false); else { var r = orb.getBoundingClientRect(); run(r.bottom > 0 && r.top < window.innerHeight); } });
+    } else { run(true); }
+  }
+
   // --- Plain words: the small "i" notes on technical terms -----------------
   // The note text is real text in the page (Google reads it). Here we only
   // place it beside the word, so it is never cut off by the layout.
