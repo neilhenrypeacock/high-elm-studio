@@ -1,53 +1,153 @@
 /* ==========================================================================
    High Elm Studio: "How this article was made" (footer note on method)
-   Reusable on every article. Needs site.css. The HTML block is in
-   /thinking/seo-for-travel-agencies/index.html, between the
-   "How this article was made" comments: copy it as it is.
+   Reusable on every article. Needs site.css, and article.js to start the
+   animation. Copy the <section class="method"> block from
+   /thinking/seo-for-travel-agencies/index.html as it is.
+
+   On ink, under faint stars. Three inputs draw in and meet at "Our
+   research". A point of light then travels the line, slowly, on its own
+   clock: each step lights as it passes, a voice wave rises at "Answered by
+   voice", a ring pulses at "Researched", a tick draws at "Revised", and a
+   page writes itself at the end. About 12 seconds, once.
    ========================================================================== */
 
-.method { margin-top: 0; background: var(--surface); }
-.method__in { max-width: var(--container); margin: 0 auto; padding: 104px var(--side-pad) 96px; display: flex; flex-direction: column; gap: 26px; }
-.method__in::before { content: ''; display: block; border-top: 1px solid var(--rule); margin-bottom: 12px; }
+.method { position: relative; margin-top: 0; background: var(--ink); color: var(--on-dark); overflow: hidden; }
+.method__sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.method__sky .tw { animation: m-tw 6s ease-in-out var(--d, 0s) infinite; }
+@keyframes m-tw { 0%, 100% { opacity: .12; } 50% { opacity: .45; } }
 
-.method__top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 80px; align-items: end; }
+.method__in { position: relative; max-width: 1120px; margin: 0 auto; padding: 128px var(--side-pad) 112px; display: flex; flex-direction: column; gap: 96px; }
+
+.method__top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px 72px; align-items: start; }
 .method__title { display: flex; flex-direction: column; gap: 12px; }
-.method h2 { margin: 0; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(32px, 3.2vw, 44px); line-height: 1.1; color: var(--ink); }
-.method__sub { margin: 0; font-family: var(--hd); font-size: 22px; line-height: 1.3; color: var(--muted); }
-.method__k { margin: 4px 0 0; display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; color: var(--muted); }
+.art .method h2, .method h2 { margin: 0; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(34px, 3.4vw, 46px); line-height: 1.1; color: var(--bone); }
+.method__sub { margin: 0; font-family: var(--hd); font-size: 21px; line-height: 1.35; color: var(--glacier); }
+.method__k { margin: 6px 0 0; display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; color: var(--on-dark); }
 .method__k svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-.method__intro { margin: 0; font-size: 17px; line-height: 1.7; color: var(--body); }
+.method__intro { display: flex; flex-direction: column; gap: 14px; }
+.method__intro p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--on-dark); }
+.method__intro .method__intro1 { color: var(--bone); }
 
-.method__n { font-family: var(--hd); font-size: 13px; color: var(--muted); }
-.method b { font-family: var(--hd); font-weight: 400; color: var(--ink); }
+.method__lead { margin: 0; padding-top: 24px; border-top: 1px solid rgba(169,176,184,.2); font-family: var(--hd); font-size: 19px; line-height: 1.45; color: var(--on-dark); }
+.method__lead span { color: var(--bone); }
 
-.method__three { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.method__three li { background: var(--bone); border: 1px solid var(--hair); border-radius: var(--radius); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; }
-.method__three b { font-size: 21px; line-height: 1.25; }
-.method__three li > span:last-child { font-size: 15px; line-height: 1.55; color: var(--body); }
+/* --- The flow ------------------------------------------------------------ */
 
-.method__then { margin: 0; display: flex; align-items: center; gap: 20px; padding: 16px 24px; background: var(--ink); border-radius: var(--radius); color: var(--on-dark-lo); font-size: 15px; line-height: 1.55; }
-.method__then b { flex: none; font-size: 20px; color: var(--bone); }
+.mflow { --in: 300px; --y: 100px; position: relative; display: grid; grid-template-columns: var(--in) minmax(0, 1fr); }
+.mflow__inputs { position: relative; height: 200px; }
+.mflow__curves { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mflow__curves path { fill: none; stroke: var(--glacier); stroke-opacity: .55; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mflow__three { margin: 0; padding: 0; list-style: none; }
+.mflow__three li { position: absolute; left: 0; }
+.mflow__three li:nth-child(1) { top: -6px; }
+.mflow__three li:nth-child(2) { top: 70px; }
+.mflow__three li:nth-child(3) { top: 146px; }
+.method .mflow__in { font-family: var(--hd); font-size: 15px; color: var(--bone); }
+.mflow__n { font-family: var(--sans); font-size: 11px; color: var(--on-dark); margin-right: 10px; }
 
-.method__steps { position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
-.method__steps::before { content: ''; position: absolute; left: 7px; right: 7px; top: 7px; border-top: 1px solid var(--rule); }
-.method__steps li { position: relative; display: flex; flex-direction: column; gap: 8px; }
-.method__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--bone); border: 1px solid var(--ink); position: relative; z-index: 1; }
-.method__dot--last { background: var(--ink); }
-.method__steps b { font-size: 19px; line-height: 1.25; }
-.method__steps li > span:last-child { font-size: 14px; line-height: 1.55; color: var(--body); }
+.mflow__node { position: absolute; margin: 0; right: 0; top: var(--y); width: 0; height: 0; }
+.mflow__knot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 1.25px solid var(--glacier); box-shadow: 0 0 0 10px rgba(169,207,216,.08), 0 0 24px rgba(169,207,216,.25); }
+.method .mflow__nodebtn { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); white-space: nowrap; font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--glacier); }
 
-.method__lead { margin: 0; font-size: 15px; line-height: 1.6; color: var(--body); }
-.method__lead span { color: var(--ink); }
+.mflow__line { position: absolute; top: var(--y); left: var(--in); right: calc((100% - var(--in)) / 12); height: 1px; background: rgba(169,176,184,.22); }
+.mflow__trail { position: absolute; inset: 0; background: var(--glacier); transform-origin: left; }
+.mflow__run { position: absolute; top: 0; left: 100%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--bone); box-shadow: 0 0 10px 4px rgba(169,207,216,.6); opacity: 0; }
+
+.mflow__steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mflow__step { position: relative; padding: calc(var(--y) + 30px) 8px 0; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.mflow__dot { position: absolute; left: 50%; top: var(--y); width: 21px; height: 21px; margin: -10.5px 0 0 -10.5px; border-radius: 50%; border: 1px solid rgba(169,207,216,.35); }
+.mflow__dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--bone); }
+.mflow__tag { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; color: var(--bone); }
+.mflow__tag--s { color: var(--on-dark); }
+.mflow__tag--c { color: var(--glacier); }
+.mflow__step b { font-family: var(--hd); font-weight: 400; font-size: 16px; line-height: 1.3; color: var(--bone); }
+.mflow__d { font-size: 12.5px; line-height: 1.55; color: var(--on-dark); max-width: 150px; }
+
+.mflow__wave { position: absolute; left: 50%; top: var(--y); transform: translate(-50%, -50%); display: flex; align-items: center; gap: 4px; height: 40px; }
+.mflow__wave i { display: block; width: 2px; height: var(--h); border-radius: 1px; background: var(--glacier); transform: scaleY(.55); opacity: .7; }
+.mflow__step--voice .mflow__dot { border-color: transparent; }
+.mflow__ping { position: absolute; left: 50%; top: var(--y); width: 21px; height: 21px; margin: -10.5px 0 0 -10.5px; border-radius: 50%; border: 1px solid var(--glacier); opacity: 0; }
+.mflow__tick { position: absolute; left: 50%; top: calc(var(--y) - 34px); transform: translateX(-50%); overflow: visible; }
+.mflow__tick path { fill: none; stroke: var(--glacier); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.mflow__page { position: absolute; left: 50%; top: var(--y); width: 36px; height: 48px; margin: -24px 0 0 -18px; border: 1px solid var(--bone); border-radius: 2px; background: var(--ink); box-shadow: 0 0 40px rgba(169,207,216,.25); padding: 9px 6px; display: flex; flex-direction: column; gap: 5px; }
+.mflow__page i { display: block; height: 1.5px; border-radius: 1px; background: rgba(250,248,244,.8); width: 22px; transform-origin: left; }
+.mflow__page i:nth-child(2) { width: 24px; } .mflow__page i:nth-child(3) { width: 16px; } .mflow__page i:nth-child(4) { width: 24px; } .mflow__page i:nth-child(5) { width: 13px; }
+
+/* --- The plain-words notes on ink ---------------------------------------- */
+.method .term { color: var(--bone); }
+.method .term__tip { border: 1px solid rgba(169,207,216,.35); }
+
+/* --- Motion: plays once, on its own clock, when it comes into view -------- */
+
+.js .mflow:not([data-shown]) .mflow__curves path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .mflow:not([data-shown]) :is(.mflow__three li, .mflow__node, .mflow__step) { opacity: 0; }
+.js .mflow:not([data-shown]) .mflow__trail { transform: scaleX(0); }
+.js .mflow:not([data-shown]) .mflow__tick path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .mflow:not([data-shown]) .mflow__page i { transform: scaleX(0); }
+.js .mflow:not([data-shown]) .mflow__wave i { transform: scaleY(.15); opacity: 0; }
+
+.js .mflow[data-shown] .mflow__curves path { stroke-dasharray: 1; animation: m-draw 2.4s cubic-bezier(.45,0,.2,1) var(--t) both; }
+.js .mflow[data-shown] .mflow__three li { animation: m-fade 1.4s var(--ease) calc(var(--t) + .2s) both; }
+.js .mflow[data-shown] .mflow__node { animation: m-fade 1.4s var(--ease) var(--t) both; }
+.js .mflow[data-shown] .mflow__trail { animation: m-grow 8s linear 2.8s both; }
+.js .mflow[data-shown] .mflow__run { animation: m-run 8s linear 2.8s both; }
+.js .mflow[data-shown] .mflow__step { animation: m-fade 1.2s var(--ease) var(--t) both; }
+.js .mflow[data-shown] .mflow__wave i { animation: m-bar 2.6s var(--ease) calc(var(--t) - .6s + var(--w)) both; }
+.js .mflow[data-shown] .mflow__ping { animation: m-ping 2.4s ease-out var(--t) both; }
+.js .mflow[data-shown] .mflow__tick path { stroke-dasharray: 1; animation: m-draw 1.2s var(--ease) calc(var(--t) + .2s) both; }
+.js .mflow[data-shown] .mflow__page i { animation: m-write .9s var(--ease) both; }
+.js .mflow[data-shown] .mflow__page i:nth-child(1) { animation-delay: calc(var(--t) + .2s); }
+.js .mflow[data-shown] .mflow__page i:nth-child(2) { animation-delay: calc(var(--t) + .45s); }
+.js .mflow[data-shown] .mflow__page i:nth-child(3) { animation-delay: calc(var(--t) + .7s); }
+.js .mflow[data-shown] .mflow__page i:nth-child(4) { animation-delay: calc(var(--t) + .95s); }
+.js .mflow[data-shown] .mflow__page i:nth-child(5) { animation-delay: calc(var(--t) + 1.2s); }
+
+@keyframes m-fade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes m-draw  { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes m-grow  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-run   { from { left: 0; opacity: 0; } 4% { opacity: 1; } 96% { opacity: 1; } to { left: 100%; opacity: 0; } }
+@keyframes m-bar   { 0% { transform: scaleY(.15); opacity: 0; } 30% { opacity: 1; } 55% { transform: scaleY(1.25); } 100% { transform: scaleY(.55); opacity: .7; } }
+@keyframes m-ping  { 0% { transform: scale(1); opacity: 0; } 20% { opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes m-write { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* --- Tablets and phones: the same story, read top to bottom -------------- */
 
 @media (max-width: 1099px) {
-  .method__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
-  .method__steps::before { display: none; }
+  .mflow { --in: 240px; }
+  .mflow__d { display: none; }
 }
-@media (max-width: 819px) {
-  .method__top, .method__three { grid-template-columns: minmax(0, 1fr); }
-  .method__then { flex-direction: column; align-items: flex-start; gap: 6px; }
+@media (max-width: 899px) {
+  .method__in { padding: 88px var(--side-pad) 80px; gap: 64px; }
+  .method__top { grid-template-columns: minmax(0, 1fr); }
+  .mflow { display: block; }
+  .mflow__inputs { height: auto; }
+  .mflow__curves, .mflow__line, .mflow__wave, .mflow__ping, .mflow__tick { display: none; }
+  .mflow__three { display: flex; flex-direction: column; gap: 14px; }
+  .mflow__three li { position: static; }
+  .mflow__node { position: relative; top: auto; right: auto; width: auto; height: auto; margin: 26px 0 8px; padding: 14px 0 14px 34px; border-top: 1px solid rgba(169,176,184,.2); }
+  .mflow__knot { left: 4px; top: calc(50% - 7px); }
+  .mflow__step--voice .mflow__dot { border-color: rgba(169,207,216,.35); }
+  .method .mflow__nodebtn { position: static; transform: none; }
+  .mflow__steps { display: flex; flex-direction: column; border-left: 1px solid rgba(169,207,216,.35); margin-left: 10px; }
+  .mflow__step { padding: 14px 0 14px 28px; align-items: flex-start; text-align: left; }
+  .mflow__dot, .mflow__page { left: 0; top: 24px; }
+  .mflow__page { width: 22px; height: 28px; margin: -14px 0 0 -11px; padding: 5px 4px; gap: 3px; }
+  .mflow__page i { width: 12px !important; height: 1px; }
+  .mflow__d { display: block; max-width: none; }
+  .js .mflow[data-shown] .mflow__step { animation-delay: calc(var(--i) * .25s + 1.2s); }
+  .js .mflow[data-shown] .mflow__three li { animation-delay: calc(var(--t) * .5); }
+  .js .mflow[data-shown] .mflow__node { animation-delay: 1s; }
+  .js .mflow[data-shown] .mflow__page i { animation-delay: 2.8s !important; }
 }
-@media (max-width: 599px) {
-  .method__in { padding: 72px var(--side-pad); }
-  .method__steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+/* --- Reduced motion: the finished picture, straight away ------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .method__sky .tw { animation: none; }
+  .js .mflow .mflow__curves path, .js .mflow:not([data-shown]) .mflow__curves path,
+  .js .mflow .mflow__tick path, .js .mflow:not([data-shown]) .mflow__tick path { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+  .js .mflow :is(.mflow__three li, .mflow__node, .mflow__step, .mflow__trail, .mflow__page i, .mflow__wave i),
+  .js .mflow:not([data-shown]) :is(.mflow__three li, .mflow__node, .mflow__step, .mflow__trail, .mflow__page i, .mflow__wave i) { opacity: 1; transform: none; animation: none; }
+  .mflow__wave i { transform: scaleY(.55) !important; opacity: .7 !important; }
+  .mflow__run, .mflow__ping { display: none; }
 }
