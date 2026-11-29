@@ -152,22 +152,30 @@
   // --- Floating bar: where you are, jump around, menu, start here ------------
   var bar = document.querySelector('.qbar');
   if (bar) {
+    var mini = bar.querySelector('.qbar__mini');
     var tocBtn = bar.querySelector('.qbar__toc');
     var nowEl = bar.querySelector('.qbar__now');
-    var progEl = bar.querySelector('.qbar__prog');
     var links = [].slice.call(bar.querySelectorAll('.qbar__panel a'));
     var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var darks = [].slice.call(document.querySelectorAll('.hero, .pq, .six, .method, .close, .bleed'));
     var hero = document.querySelector('.hero');
     var close = document.getElementById('contact');
+    var hoverable = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var leaveT = null;
     var labelOf = function (a) { return a.textContent.replace(/^\s*\d+\s*/, ''); };
     function setOpen(on) {
       bar.classList.toggle('is-open', on);
       tocBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
     }
+    function setExp(on) {
+      bar.classList.toggle('is-exp', on);
+      mini.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (!on) setOpen(false);
+    }
     function update() {
       var vh = window.innerHeight, y = window.scrollY;
       var doc = document.documentElement.scrollHeight - vh;
-      progEl.style.setProperty('--p', doc > 0 ? Math.min(1, y / doc) : 0);
+      bar.style.setProperty('--p', doc > 0 ? Math.min(1, y / doc) : 0);
       var past = hero ? hero.getBoundingClientRect().bottom < vh * 0.25 : y > 400;
       var atClose = close ? close.getBoundingClientRect().top < vh * 0.85 : false;
       var inSix = false;
@@ -177,21 +185,38 @@
       }
       var on = past && !atClose && !inSix;
       bar.classList.toggle('is-on', on);
-      if (!on) setOpen(false);
+      if (!on) setExp(false);
+      // Light line on dark sections, dark line on light ones
+      var lineY = vh - 30, dark = false;
+      darks.forEach(function (d) { var r = d.getBoundingClientRect(); if (r.top < lineY && r.bottom > lineY) dark = true; });
+      bar.classList.toggle('is-dark', dark);
       var cur = 0;
       for (var i = 0; i < heads.length; i++) { if (heads[i] && heads[i].getBoundingClientRect().top < vh * 0.4) cur = i; }
       links.forEach(function (a, i) { a.classList.toggle('is-now', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       if (links[cur]) nowEl.textContent = labelOf(links[cur]);
     }
+    // Desktop: hovering the line opens the bar; it folds away a moment after you leave.
+    if (hoverable) {
+      bar.addEventListener('mouseenter', function () { clearTimeout(leaveT); setExp(true); });
+      bar.addEventListener('mouseleave', function () { clearTimeout(leaveT); leaveT = setTimeout(function () { setExp(false); }, 500); });
+    }
+    // Phones (and keyboards): tap the line to open the bar.
+    mini.addEventListener('click', function (e) { e.stopPropagation(); setExp(true); });
+    bar.addEventListener('focusin', function () { setExp(true); });
     tocBtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!bar.classList.contains('is-open')); });
-    links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    links.forEach(function (a) { a.addEventListener('click', function () { setExp(false); }); });
     bar.querySelector('.qbar__menu').addEventListener('click', function () {
+      setExp(false);
       var m = document.querySelector('hes-menu');
       var b = m && m.shadowRoot && m.shadowRoot.querySelector('button.b');
       if (b) b.click();
     });
-    document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setOpen(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { setOpen(false); tocBtn.focus(); } });
+    document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setExp(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (bar.classList.contains('is-open')) { setOpen(false); tocBtn.focus(); }
+      else if (bar.classList.contains('is-exp')) { setExp(false); }
+    });
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
