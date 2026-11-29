@@ -138,6 +138,11 @@
   const foot = $('#library-foot');
   if (!library) return;
 
+  // The page carries a plain list of the work for search engines and
+  // anyone without JavaScript; the interactive library replaces it.
+  const plain = $('#library-static');
+  if (plain) plain.remove();
+
   // poster.js draws the generated cover. Without it the frame is simply
   // empty until the still loads, rather than the whole library failing.
   const cover = (key) => (window.HES && window.HES.posterCover) ? window.HES.posterCover(key) : '';
