@@ -82,6 +82,8 @@
  ]
 }
 </script>
+<!-- Umami analytics: cookieless, no personal data. Only counts visits on the live domain. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
 </head>
 <body>
 
@@ -616,7 +618,7 @@
         <input class="form__input form__input--small" id="brand-email" name="brandEmail" type="email" placeholder="you@yourbrand.com" autocomplete="email">
         <div class="form__actions">
           <button class="btn" type="button" data-act="send" disabled>Send</button>
-          <a class="form__mail" href="mailto:neil@highelmstudio.com">or email neil@highelmstudio.com</a>
+          <a class="form__mail" href="mailto:neil@highelmstudio.com" data-umami-event="Email link">or email neil@highelmstudio.com</a>
         </div>
       </div>
 
@@ -640,8 +642,8 @@
       </div>
       <div class="footer__contact">
         <span class="footer__kicker">Start a conversation</span>
-        <a class="footer__email" href="mailto:neil@highelmstudio.com">neil@highelmstudio.com</a>
-        <a class="footer__audit" href="/contact/#audit">Or request a free website audit &rarr;</a>
+        <a class="footer__email" href="mailto:neil@highelmstudio.com" data-umami-event="Email link">neil@highelmstudio.com</a>
+        <a class="footer__audit" href="/contact/#audit" data-umami-event="Footer audit link">Or request a free website audit &rarr;</a>
       </div>
     </div>
     <div class="footer__bar">

@@ -1280,6 +1280,7 @@
       sendBtn.disabled = true;
       clearSendError(formAudit);
       submitLead('audit', payload, 'Free audit request from highelmstudio.com').then((how) => {
+        if (window.umami) umami.track('Audit request sent', { page: 'home' });
         $('[data-echo="site"]', formAudit).textContent = payload.site;
         $('[data-echo="email"]', formAudit).textContent = payload.email;
         if (how === 'mailto') {
@@ -1308,6 +1309,7 @@
       send.disabled = true;
       clearSendError(formBrand);
       submitLead('conversation', payload, 'Message from highelmstudio.com').then((how) => {
+        if (window.umami) umami.track('Contact message sent', { page: 'home' });
         $('[data-echo="brandEmail"]', formBrand).textContent = payload.email;
         if (how === 'mailto') {
           $('[data-done-line]', formBrand).textContent =
