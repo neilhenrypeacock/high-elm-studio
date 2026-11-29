@@ -82,7 +82,9 @@
       article: 'M7 3h7l4 4v14H7z M14 3v4h4 M9.5 12h6 M9.5 15h6 M9.5 18h4',
       instagram: 'M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3z M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0z M17.3 6.7h.01',
       youtube: 'M3 9c0-1.7 1.2-3.1 2.9-3.3C8 5.4 10 5.3 12 5.3s4 .1 6.1.4C19.8 5.9 21 7.3 21 9v6c0 1.7-1.2 3.1-2.9 3.3-2.1.3-4.1.4-6.1.4s-4-.1-6.1-.4C4.2 18.1 3 16.7 3 15z M10.2 9.3v5.4l4.6-2.7z',
-      email: 'M3 6h18v12H3z M3.5 6.5L12 13l8.5-6.5'
+      email: 'M3 6h18v12H3z M3.5 6.5L12 13l8.5-6.5',
+      podcast: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.5V21 M9 21h6',
+      infographic: 'M4 20h16 M7 16v-4 M12 16V7 M17 16v-7'
     };
     var paths = {};
     if (window.Path2D) Object.keys(ICON).forEach(function (k) { paths[k] = new Path2D(ICON[k]); });
@@ -93,10 +95,10 @@
       // Articles on the inner orbits, the other formats further out
       var outer = kind !== 'article';
       return {
-        kind: kind, tag: li.getAttribute('data-tag') || '', title: li.textContent.replace(/^[^:]*:\s*/, ''),
+        kind: kind, title: li.textContent.replace(/^[^:]*:\s*/, ''),
         r0: outer ? 0.47 : 0.29,
         a: 0, ring: outer ? 'out' : 'in',
-        ph: i * 1.7, x: 0, y: 0, z: 0, s: 1
+        ph: i * 1.7, jr: ((i * 37) % 11) / 11 - 0.5, x: 0, y: 0, z: 0, s: 1
       };
     });
     // Spread each ring's members evenly round it
@@ -138,9 +140,11 @@
       // Pages and formats: tilted orbits that breathe in and out
       items.forEach(function (n) {
         var breathe = 1 - 0.14 * (0.5 + 0.5 * Math.sin(t * 0.11 + n.ph));
-        var r = n.r0 * breathe * (1 + (1 - ge) * 0.9);
+        var r = (n.r0 + n.jr * 0.07) * breathe * (1 + (1 - ge) * 0.9);
         if (!still) n.a += (0.014 / Math.pow(n.r0, 1.5)) * dt;
-        n.x = CXc + Math.cos(n.a) * r * S; n.y = CYc + Math.sin(n.a) * r * S * TILT; n.z = Math.sin(n.a);
+        // a little float of its own, on top of the orbit
+        var fx = Math.sin(t * 0.5 + n.ph * 2.3) * 5, fy = Math.cos(t * 0.37 + n.ph * 1.7) * 6;
+        n.x = CXc + Math.cos(n.a) * r * S + fx; n.y = CYc + Math.sin(n.a) * r * S * TILT + fy; n.z = Math.sin(n.a);
         n.s = 0.78 + 0.22 * (n.z + 1) / 2;
       });
 
@@ -176,53 +180,39 @@
         ctx.beginPath(); ctx.moveTo(CXc, CYc); ctx.lineTo(n.x, n.y); ctx.stroke();
       });
 
-      // Each channel has its own shape: articles are circles, Instagram a
-      // rounded square, YouTube a wide frame, email an envelope. Formats are
-      // larger and carry their channel name above the title.
-      var shape = function (n, R) {
-        var k = n.kind;
-        ctx.beginPath();
-        if (k === 'article') { ctx.arc(n.x, n.y, R, 0, 6.283); return; }
-        var w = k === 'youtube' ? R * 2.5 : k === 'email' ? R * 2.3 : R * 2, h = k === 'youtube' ? R * 1.5 : k === 'email' ? R * 1.6 : R * 2, r = k === 'instagram' ? R * 0.55 : R * 0.3;
-        var x = n.x - w / 2, y = n.y - h / 2;
-        ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-      };
+      // Each piece is just its icon, floating, with its title under it.
+      // Articles are quieter; films, reels, podcasts, infographics and emails
+      // are a little larger and in Glacier.
       var drawNode = function (n) {
         var dep = 0.45 + 0.55 * (n.z + 1) / 2, a = alpha * dep, art = n.kind === 'article';
-        var R = (art ? 14 : 18) * n.s, col = art ? '250,248,244' : '169,207,216';
-        ctx.fillStyle = art ? '#0C1520' : 'rgba(20,38,52,1)';
-        ctx.strokeStyle = 'rgba(' + col + ',' + ((art ? 0.5 : 0.75) * a).toFixed(3) + ')';
-        ctx.lineWidth = art ? 0.8 : 1;
-        shape(n, R); ctx.fill(); ctx.stroke();
-        if (!art) { ctx.save(); ctx.shadowColor = 'rgba(169,207,216,' + (0.45 * a).toFixed(3) + ')'; ctx.shadowBlur = 14; shape(n, R); ctx.stroke(); ctx.restore(); }
+        var col = art ? '250,248,244' : '169,207,216', sz = (art ? 18 : 26) * n.s;
+        // a soft dark pool so threads fade out behind the icon
+        var pool = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, sz * 0.9);
+        pool.addColorStop(0, 'rgba(12,21,32,' + (0.95 * alpha).toFixed(3) + ')'); pool.addColorStop(1, 'rgba(12,21,32,0)');
+        ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(n.x, n.y, sz * 0.9, 0, 6.283); ctx.fill();
         if (paths[n.kind]) {
-          ctx.save(); ctx.translate(n.x, n.y); var sc = (art ? 0.6 : 0.75) * n.s; ctx.scale(sc, sc); ctx.translate(-12, -12);
+          ctx.save(); ctx.translate(n.x, n.y); var sc = sz / 24; ctx.scale(sc, sc); ctx.translate(-12, -12);
           ctx.strokeStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
-          ctx.lineWidth = 1.25 / sc * 0.85; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          if (!art) { ctx.shadowColor = 'rgba(169,207,216,' + (0.6 * a).toFixed(3) + ')'; ctx.shadowBlur = 10; }
+          ctx.lineWidth = 1.25 / sc * (art ? 0.9 : 1.1); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           ctx.stroke(paths[n.kind]); ctx.restore();
         }
         // On small screens only the pieces at the front carry words
         var la = W < 500 ? Math.max(0, Math.min(1, (n.z + 0.1) / 0.5)) : 1;
         if (la <= 0.01) return;
-        var fs = (W < 500 ? 8 : 9) * n.s, top = n.y + (n.kind === 'youtube' ? R * 0.75 : n.kind === 'email' ? R * 0.8 : R) + 7;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.lineJoin = 'round'; ctx.lineWidth = 4;
-        ctx.strokeStyle = 'rgba(12,21,32,' + (0.9 * alpha * la).toFixed(3) + ')';
-        if (!art) {
-          ctx.font = '500 ' + (fs * 0.92).toFixed(1) + "px 'Plus Jakarta Sans', sans-serif";
-          ctx.strokeText(caps(n.tag), n.x, top);
-          ctx.fillStyle = 'rgba(169,207,216,' + (0.95 * a * la).toFixed(3) + ')';
-          ctx.fillText(caps(n.tag), n.x, top);
-          top += fs * 1.55;
-          ctx.font = (fs * 1.35).toFixed(1) + "px 'Tenor Sans', sans-serif";
-          ctx.strokeText(n.title, n.x, top);
+        var fs = (W < 500 ? 8 : 9) * n.s, top = n.y + sz * 0.62 + 6;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.save(); ctx.shadowColor = 'rgba(12,21,32,0.95)'; ctx.shadowBlur = 6;
+        if (art) {
+          ctx.font = '500 ' + fs.toFixed(1) + "px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = 'rgba(250,248,244,' + (0.78 * a * la).toFixed(3) + ')';
+          ctx.fillText(caps(n.title), n.x, top);
+        } else {
+          ctx.font = (fs * 1.4).toFixed(1) + "px 'Tenor Sans', sans-serif";
           ctx.fillStyle = 'rgba(250,248,244,' + (0.95 * a * la).toFixed(3) + ')';
           ctx.fillText(n.title, n.x, top);
-        } else {
-          ctx.font = '500 ' + fs.toFixed(1) + "px 'Plus Jakarta Sans', sans-serif";
-          ctx.strokeText(caps(n.title), n.x, top);
-          ctx.fillStyle = 'rgba(250,248,244,' + (0.8 * a * la).toFixed(3) + ')';
-          ctx.fillText(caps(n.title), n.x, top);
         }
+        ctx.restore();
       };
       var back = items.filter(function (n) { return n.z < 0; }).sort(function (a, b) { return a.z - b.z; });
       var front = items.filter(function (n) { return n.z >= 0; }).sort(function (a, b) { return a.z - b.z; });
@@ -237,9 +227,9 @@
       for (i = 0; i < 18; i++) { var an = (i / 18) * 6.283 + t * 0.25; ctx.beginPath(); ctx.arc(CXc + Math.cos(an) * 20, CYc + Math.sin(an) * 20 * 0.55, 0.9, 0, 6.283); ctx.fill(); }
       ctx.beginPath(); ctx.arc(CXc, CYc, 4.5, 0, 6.283); ctx.fill();
       ctx.font = "400 17px 'Tenor Sans', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(12,21,32,' + (0.85 * alpha).toFixed(3) + ')';
-      ctx.strokeText(coreLabel, CXc, CYc + 22);
+      ctx.save(); ctx.shadowColor = 'rgba(12,21,32,0.9)'; ctx.shadowBlur = 10;
       ctx.fillText(coreLabel, CXc, CYc + 22);
+      ctx.restore();
 
       front.forEach(drawNode);
       ctx.restore();
