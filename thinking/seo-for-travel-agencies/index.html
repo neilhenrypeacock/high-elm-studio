@@ -33,7 +33,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-1280.webp" imagesrcset="/assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-1280.webp 1280w, /assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&family=League+Spartan:wght@600&display=swap">
+<!-- Fonts load without holding up the first paint; text shows in the fallback for a moment, then swaps. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&family=League+Spartan:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&family=League+Spartan:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/article.css">
 <link rel="stylesheet" href="/assets/css/method-note.css">
