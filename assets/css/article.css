@@ -133,7 +133,7 @@ a.cta:hover { gap: 20px; }
 /* No end value: each element fades up to its own opacity */
 @keyframes art-fade { from { opacity: 0; } }
 /* The hero photo shows at once (it is the page's main image for loading speed); the words fade in. */
-.hero h1 { animation: art-fade 1.8s var(--ease) .65s both; }
+/* The title shows at once: it is the page's main content, and a fade here costs a second of loading time on phones. */
 .hero__kicker { animation: art-fade 1.6s var(--ease) 1s both; }
 
 /* --- 02 Answer and In brief -------------------------------------------- */
@@ -465,7 +465,7 @@ a.cta:hover { gap: 20px; }
 /* --- Reduced motion: everything shows at once --------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero h1, .hero__kicker { animation: none; }
+  .hero__kicker { animation: none; }
   .js [data-reveal], .js [data-reveal]:not([data-shown]) { opacity: 1; transition: none; }
   .js .pq__q, .js .pq__q:not([data-shown]) { opacity: 1; filter: none; animation: none; }
   .js .cluster__draw .ln, .js .cluster__draw:not([data-shown]) .ln { stroke-dasharray: 3 4; stroke-dashoffset: 0; animation: none; }
