@@ -138,22 +138,21 @@ a.cta:hover { gap: 20px; }
 
 /* --- 02 Answer and In brief -------------------------------------------- */
 
-.answer__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: start; }
-.answer__lead { margin: 0; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.45; color: var(--ink); }
+.answer { max-width: 820px; }
+.answer__lead { margin: 0; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(22px, 2.1vw, 28px); line-height: 1.5; color: var(--ink); }
 
-.brief { background: var(--ink); border-radius: var(--radius); padding: 28px 34px; }
-.brief__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; }
-.brief__k { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: var(--glacier); }
-.brief__head span { font-size: 13px; color: var(--on-dark); }
-.brief__list { margin: 0; padding: 0; list-style: none; }
-.brief__list li { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 11px 0; border-top: 1px solid rgba(250,248,244,.12); }
-.brief__list li:last-child { padding-bottom: 0; }
-.brief__n { font-family: var(--hd); font-size: 13px; color: var(--glacier); padding-top: 4px; }
-.brief__t { display: flex; flex-direction: column; gap: 2px; }
-.brief__t b { font-family: var(--hd); font-weight: 400; font-size: 19px; line-height: 1.3; color: var(--bone); }
-.brief__t span { font-size: 14px; line-height: 1.5; color: var(--on-dark); }
+/* In brief: its own section, light, five quotable points */
+.brief-sec { max-width: 720px; }
+.brief { margin: 0; }
+.brief__title { margin: 0 0 24px; font-family: var(--hd); font-size: clamp(26px, 2.4vw, 32px); line-height: 1.2; color: var(--ink); }
+.brief__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--hair); }
+.brief__list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 22px 0; border-top: 1px solid var(--hair); }
+.brief__n { font-size: 12px; color: var(--muted); padding-top: 5px; }
+.brief__t { display: flex; flex-direction: column; gap: 4px; }
+.brief__t b { font-family: var(--hd); font-weight: 400; font-size: 20px; line-height: 1.3; color: var(--ink); }
+.brief__t > span { font-size: 15px; line-height: 1.6; color: var(--body); }
 
-.byline { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); font-size: 15px; color: var(--muted); }
+.byline { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); font-size: 15px; color: var(--muted); }
 .avatar { border-radius: 50%; object-fit: cover; flex: none; }
 .avatar--52 { width: 52px; height: 52px; }
 .avatar--56 { width: 56px; height: 56px; }
@@ -329,7 +328,6 @@ a.cta:hover { gap: 20px; }
 
 /* --- 13 Cost and FAQs -------------------------------------------------- */
 
-.cost { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 88px; align-items: center; }
 
 .price { position: relative; background: var(--ink); border-radius: var(--radius); padding: 36px 44px 40px; display: flex; flex-direction: column; gap: 18px; color: var(--on-dark); }
 .cur-in { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -369,6 +367,49 @@ a.cta:hover { gap: 20px; }
 .faq > div { display: flex; flex-direction: column; gap: 6px; }
 .faq h3 { font-size: 21px; line-height: 1.3; color: var(--ink); }
 .faq p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--body); }
+
+
+/* --- 07b 6,000 little signals ------------------------------------------ */
+
+.six { position: relative; margin: var(--sec-gap) 0 0; background: var(--ink); overflow: hidden; min-height: min(100svh, 900px); display: flex; align-items: center; justify-content: center; }
+.six__sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.six__dot { fill: var(--bone); opacity: var(--o); }
+.js .six__sky:not([data-shown]) .six__dot { opacity: 0; }
+.js .six__sky[data-shown] .six__dot { animation: art-sig 3.5s ease-out var(--d) both; }
+@keyframes art-sig { 0% { opacity: 0; } 40% { opacity: .9; } 100% { opacity: var(--o); } }
+.six__in { position: relative; max-width: 840px; padding: 120px var(--side-pad); display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.six__big { margin: 0; font-family: var(--hd); font-size: clamp(96px, 12vw, 168px); line-height: .95; color: var(--bone); }
+.six__k { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: var(--glacier); }
+.six__q { margin: 22px 0 0; }
+.six__q p { margin: 0; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(22px, 2vw, 27px); line-height: 1.45; color: var(--bone); }
+.six__who { font-size: 13px; color: var(--on-dark); }
+
+/* --- 09b The chart, given room ----------------------------------------- */
+
+.chart { max-width: 720px; }
+.chart .tiles { padding: 0; border: 0; gap: 34px; }
+.chart .tiles__title { font-size: clamp(24px, 2.2vw, 28px); }
+.chart .tiles__svg { width: 100%; }
+.chart .tiles__legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; flex-direction: row; }
+.chart .tiles__legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; row-gap: 6px; align-items: center; padding-top: 16px; border-top: 1px solid var(--hair); }
+.chart .tiles__legend b { font-size: clamp(32px, 3vw, 40px); line-height: 1; }
+.chart .tiles__legend li > span:last-child { grid-column: 1 / -1; font-size: 14px; }
+
+/* --- 13 Cost on its own, then the questions ---------------------------- */
+
+.cost { max-width: 640px; }
+.cost .price { padding: 44px 48px 46px; }
+.faqs { max-width: 720px; }
+
+/* --- Plain words: a small "i" on technical terms ------------------------ */
+
+.term { display: inline; font: inherit; color: inherit; letter-spacing: inherit; text-align: inherit; background: none; border: 0; padding: 0 1px; margin: 0 -1px; border-radius: 2px; cursor: help; transition: background .5s ease; -webkit-tap-highlight-color: transparent; }
+.term:hover, .term.is-open, .term:focus-visible { background: linear-gradient(transparent 62%, rgba(169, 207, 216, .45) 62%); }
+.term__i { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: max(.62em, 11px); height: max(.62em, 11px); margin-left: .16em; border: 1px solid currentColor; border-radius: 50%; font-family: var(--hd); font-size: max(.4em, 8px); line-height: 1; opacity: .5; vertical-align: .5em; transition: opacity .4s, background .4s, color .4s, border-color .4s; }
+.term__i::before { content: 'i'; }
+.term:hover .term__i, .term.is-open .term__i, .term:focus-visible .term__i { opacity: 1; background: var(--atlantic); border-color: var(--atlantic); color: var(--bone); }
+.term__tip { position: fixed; left: 0; top: 0; z-index: 60; width: min(290px, calc(100vw - 32px)); padding: 13px 15px; background: var(--ink); color: var(--bone); border: 1px solid rgba(169, 207, 216, .3); border-radius: var(--radius); font-family: var(--sans); font-size: 13.5px; font-weight: 300; line-height: 1.55; letter-spacing: 0; text-align: left; text-transform: none; white-space: normal; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; pointer-events: none; }
+.term__tip.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 
 /* --- 16 Close ---------------------------------------------------------- */
 
@@ -425,15 +466,13 @@ a.cta:hover { gap: 20px; }
 
 @media (max-width: 1099px) {
   .two, .two--even, .two--photo-left, .two--photo-right, .two--ai, .two--cluster { gap: 56px; }
-  .cost { gap: 56px; }
   .close__meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .close__sources { grid-column: 1 / -1; }
 }
 
 @media (max-width: 819px) {
   .two, .two--even, .two--photo-left, .two--photo-right, .two--ai, .two--cluster,
-  .answer__grid, .cost, .std__head, .std__cols { grid-template-columns: minmax(0, 1fr); }
-  .answer__grid { gap: 40px; }
+  .std__head, .std__cols { grid-template-columns: minmax(0, 1fr); }
   /* Photo first, then text */
   .two--photo-right > .framed { order: -1; }
   .prose, .prose--wide { max-width: none; }
@@ -450,7 +489,10 @@ a.cta:hover { gap: 20px; }
 
 @media (max-width: 599px) {
   .hero { min-height: 520px; }
-  .brief, .eeat, .price { padding: 26px 22px; }
+  .eeat, .price, .cost .price { padding: 26px 22px; }
+  .chart .tiles__legend { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .chart .tiles__legend li { padding: 14px 0; }
+  .six__in { padding: 96px var(--side-pad); }
   .signals { flex-direction: column; align-items: flex-start; }
   .signals__dots { flex: none; width: 200px; height: 86px; }
   .cluster { padding: 24px 18px; }
@@ -473,5 +515,6 @@ a.cta:hover { gap: 20px; }
   .js .cluster__draw:not([data-shown]) .st, .js .cluster__draw:not([data-shown]) .lb { opacity: 1; animation: none; }
   .js .tiles__chart .tile, .js .tiles__chart:not([data-shown]) .tile { opacity: 1; animation: none; }
   .js .leafin, .js .leafin:not([data-shown]) { opacity: 1; filter: none; animation: none; }
-  a.cta, .test .chev, .note__tip { transition: none; }
+  a.cta, .test .chev, .note__tip, .term, .term__tip, .term__i { transition: none; }
+  .js .six__sky .six__dot, .js .six__sky:not([data-shown]) .six__dot { opacity: var(--o); animation: none; }
 }
