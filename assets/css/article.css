@@ -369,20 +369,81 @@ a.cta:hover { gap: 20px; }
 .faq p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--body); }
 
 
-/* --- 07b 6,000 little signals ------------------------------------------ */
+/* --- 07b 6,000 little signals: a counter you scroll through ----------- */
+/* The section is tall; its inside holds still (sticky) while the count runs.
+   article.js drives it from how far through the section you are. */
 
-.six { position: relative; margin: var(--sec-gap) 0 0; background: var(--ink); overflow: hidden; min-height: min(100svh, 900px); display: flex; align-items: center; justify-content: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.six { position: relative; margin: var(--sec-gap) 0 0; background: var(--ink); }
+.js .six.is-live { height: 340vh; }
+.six__pin { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.js .six.is-live .six__pin { position: sticky; top: 0; }
 .six__sky { position: absolute; inset: 0; width: 100%; height: 100%; }
-.six__dot { fill: var(--bone); opacity: var(--o); }
-.js .six__sky:not([data-shown]) .six__dot { opacity: 0; }
-.js .six__sky[data-shown] .six__dot { animation: art-sig 3.5s ease-out var(--d) both; }
-@keyframes art-sig { 0% { opacity: 0; } 40% { opacity: .9; } 100% { opacity: var(--o); } }
-.six__in { position: relative; max-width: 840px; padding: 120px var(--side-pad); display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
-.six__big { margin: 0; font-family: var(--hd); font-size: clamp(96px, 12vw, 168px); line-height: .95; color: var(--bone); }
+.six__sky circle { fill: var(--bone); opacity: var(--o); transform-box: fill-box; transform-origin: center; }
+.js .six.is-live .six__sky circle { opacity: 0; transform: scale(.2); transition: opacity .9s ease-out, transform .9s var(--ease); }
+.js .six.is-live .six__sky circle.on { opacity: var(--o); transform: none; }
+.js .six.is-live .six__sky circle.on.new { animation: six-flash 1.4s ease-out both; }
+@keyframes six-flash { 0% { opacity: 0; transform: scale(.2); } 25% { opacity: 1; transform: scale(2.2); } 100% { opacity: var(--o); transform: scale(1); } }
+
+.six__in { position: relative; max-width: 860px; padding: 0 var(--side-pad); display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.six__big { margin: 0; font-family: var(--hd); font-size: clamp(88px, 13vw, 184px); line-height: .95; color: var(--bone); font-variant-numeric: tabular-nums; }
+.six__num { display: inline-block; min-width: 4.2ch; }
 .six__k { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: var(--glacier); }
-.six__q { margin: 22px 0 0; }
-.six__q p { margin: 0; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(22px, 2vw, 27px); line-height: 1.45; color: var(--bone); }
+.six__quote { margin: 26px 0 0; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.six__q { margin: 0; }
+.six__q p { margin: 0; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(22px, 2.1vw, 29px); line-height: 1.45; color: var(--bone); }
 .six__who { font-size: 13px; color: var(--on-dark); }
+.six__hint { position: absolute; left: 0; right: 0; bottom: 36px; margin: 0; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark); opacity: 0; transition: opacity .8s ease; }
+
+/* What shows when: set by article.js as classes on .six */
+.js .six.is-live .six__k { opacity: 0; transform: translateY(8px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
+.js .six.is-live .six__q, .js .six.is-live .six__who { opacity: 0; filter: blur(8px); transition: opacity 1.6s var(--ease), filter 1.6s var(--ease); }
+.js .six.is-live .six__who { transition-delay: .4s; }
+.js .six.is-live.s-label .six__k { opacity: 1; transform: none; }
+.js .six.is-live.s-words .six__q, .js .six.is-live.s-words .six__who { opacity: 1; filter: none; }
+.js .six.is-live.s-hint .six__hint { opacity: .8; }
+.js .six.is-live.s-done .six__big { animation: six-glow 2.4s ease-out both; }
+@keyframes six-glow { 0% { text-shadow: 0 0 0 rgba(169,207,216,0); } 30% { text-shadow: 0 0 40px rgba(169,207,216,.55); } 100% { text-shadow: 0 0 18px rgba(169,207,216,.15); } }
+
+/* --- Floating bar: on this page, menu, start here ----------------------- */
+
+.qbar { position: fixed; z-index: 50; left: 50%; bottom: 24px; transform: translate(-50%, 24px); opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s linear .6s; width: min(620px, calc(100vw - 32px)); }
+.qbar.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.qbar__bar { position: relative; display: flex; align-items: center; gap: 4px; padding: 6px; background: rgba(12, 21, 32, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(250, 248, 244, .12); border-radius: 2px; box-shadow: 0 18px 50px rgba(12, 21, 32, .28); }
+.qbar button, .qbar a { font: inherit; min-height: 44px; border: 0; background: none; cursor: pointer; border-radius: 2px; transition: background .3s, color .3s; }
+.qbar__toc { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0 14px; color: var(--bone); text-align: left; }
+.qbar__toc:hover, .qbar__menu:hover { background: rgba(250, 248, 244, .08); }
+.qbar__ico { flex: none; display: flex; flex-direction: column; gap: 3px; }
+.qbar__ico i { display: block; width: 14px; height: 1px; background: currentColor; }
+.qbar__ico i:nth-child(2) { width: 10px; }
+.qbar__now { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--hd); font-size: 15px; }
+.qbar__prog { position: absolute; left: 6px; right: 6px; bottom: 0; height: 1px; background: rgba(250, 248, 244, .1); overflow: hidden; }
+.qbar__prog i { position: absolute; inset: 0; background: var(--glacier); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.qbar__menu { flex: none; padding: 0 14px; font-size: 11px !important; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark); }
+.art-page .qbar__cta { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; background: var(--bone); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; transition: gap .4s var(--ease), background .3s; }
+.art-page .qbar__cta:hover { gap: 16px; background: #E3DED5; color: var(--ink); }
+.qbar :focus-visible { outline: 2px solid var(--glacier); outline-offset: 2px; }
+
+.qbar__panel { position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); max-height: min(70vh, 560px); overflow: auto; padding: 22px 10px 12px; background: rgba(12, 21, 32, .96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(250, 248, 244, .12); border-radius: 2px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s linear .45s; }
+.qbar.is-open .qbar__panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.qbar__k { margin: 0 14px 10px; font-size: 11px; font-weight: 500; letter-spacing: .2em; color: var(--glacier); }
+.qbar__panel ol { margin: 0; padding: 0; list-style: none; }
+.art-page .qbar__panel a { display: flex; align-items: center; gap: 14px; padding: 0 14px; color: var(--on-dark-lo); text-decoration: none; font-family: var(--hd); font-size: 16px; }
+.art-page .qbar__panel a:hover { background: rgba(250, 248, 244, .06); color: var(--bone); }
+.art-page .qbar__panel a.is-now { color: var(--bone); }
+.art-page .qbar__panel a.is-now .qbar__n { color: var(--glacier); }
+.qbar__n { flex: none; width: 22px; font-family: var(--sans); font-size: 11px; color: var(--on-dark); }
+
+/* Headings you can jump to stop clear of the top of the screen */
+.art h2[id], .brief__title[id] { scroll-margin-top: 96px; }
+
+@media (max-width: 599px) {
+  .qbar { bottom: 12px; }
+  .qbar__menu { display: none; }
+  .qbar__now { font-size: 14px; }
+  .art-page .qbar__cta { padding: 0 14px; }
+}
 
 /* --- 09b The chart, given room ----------------------------------------- */
 
@@ -492,7 +553,6 @@ a.cta:hover { gap: 20px; }
   .eeat, .price, .cost .price { padding: 26px 22px; }
   .chart .tiles__legend { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .chart .tiles__legend li { padding: 14px 0; }
-  .six__in { padding: 96px var(--side-pad); }
   .signals { flex-direction: column; align-items: flex-start; }
   .signals__dots { flex: none; width: 200px; height: 86px; }
   .cluster { padding: 24px 18px; }
@@ -516,5 +576,5 @@ a.cta:hover { gap: 20px; }
   .js .tiles__chart .tile, .js .tiles__chart:not([data-shown]) .tile { opacity: 1; animation: none; }
   .js .leafin, .js .leafin:not([data-shown]) { opacity: 1; filter: none; animation: none; }
   a.cta, .test .chev, .note__tip, .term, .term__tip, .term__i { transition: none; }
-  .js .six__sky .six__dot, .js .six__sky:not([data-shown]) .six__dot { opacity: var(--o); animation: none; }
+  .qbar, .qbar__panel { transition: none; }
 }
