@@ -65,64 +65,194 @@
   });
 
 
-  // --- The cluster in orbit ----------------------------------------------------
-  // Pages circle the destination on two tilted rings, frame by frame, so the
-  // motion is smooth. Pages at the back are a little smaller and fainter and
-  // pass behind the centre. Only runs while it is on screen.
-  var orb = document.querySelector('.orb');
-  if (orb && !still && window.requestAnimationFrame) {
-    var svg = orb.querySelector('svg');
-    var CX = +orb.getAttribute('data-cx'), CY = +orb.getAttribute('data-cy');
-    var rings = {};
-    ['in', 'out'].forEach(function (k) { var v = orb.getAttribute('data-' + k).split(',').map(Number); rings[k] = { rx: v[0], t: v[1], per: v[2] }; });
-    var back = svg.querySelector('.orb__back'), front = svg.querySelector('.orb__front');
-    var nodes = [].slice.call(svg.querySelectorAll('.orb__node')).map(function (g) {
-      return { g: g, ring: rings[g.getAttribute('data-ring')], a0: +g.getAttribute('data-a0') * Math.PI / 180, x: 0, y: 0, z: 0, behind: false };
+  // --- The cluster in orbit -------------------------------------------------
+  // Drawn on a canvas, in the manner of the home page's dot field. Fine dust
+  // spirals slowly in towards the destination and is reborn at the edge. The
+  // cluster's pages and formats (articles, a reel, a film, an email) circle it
+  // on tilted orbits that breathe in and out, so they seem to circle in. Any
+  // two that come close are joined by a thread. Pages at the back are smaller
+  // and fainter and pass behind the centre. It gathers in from wide when it
+  // first comes into view, and only runs while on screen.
+  var orbit = document.querySelector('.orbit');
+  if (orbit && orbit.querySelector('canvas')) {
+    var cv = orbit.querySelector('canvas'), ctx = cv.getContext('2d');
+    var list = orbit.querySelector('.orbit__list');
+    var coreLabel = list.getAttribute('data-core');
+    var ICON = {
+      article: 'M7 3h7l4 4v14H7z M14 3v4h4 M9.5 12h6 M9.5 15h6 M9.5 18h4',
+      instagram: 'M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3z M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0z M17.3 6.7h.01',
+      youtube: 'M3 9c0-1.7 1.2-3.1 2.9-3.3C8 5.4 10 5.3 12 5.3s4 .1 6.1.4C19.8 5.9 21 7.3 21 9v6c0 1.7-1.2 3.1-2.9 3.3-2.1.3-4.1.4-6.1.4s-4-.1-6.1-.4C4.2 18.1 3 16.7 3 15z M10.2 9.3v5.4l4.6-2.7z',
+      email: 'M3 6h18v12H3z M3.5 6.5L12 13l8.5-6.5',
+      podcast: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.5V21 M9 21h6',
+      infographic: 'M4 20h16 M7 16v-4 M12 16V7 M17 16v-7'
+    };
+    var paths = {};
+    if (window.Path2D) Object.keys(ICON).forEach(function (k) { paths[k] = new Path2D(ICON[k]); });
+    var hair = String.fromCharCode(8202);
+    var caps = function (t) { return t.toUpperCase().split('').join(hair); };
+    var items = [].slice.call(list.querySelectorAll('li')).map(function (li, i, all) {
+      var n = all.length, kind = li.getAttribute('data-kind');
+      // Articles on the inner orbits, the other formats further out
+      var outer = kind !== 'article';
+      return {
+        kind: kind, title: li.textContent.replace(/^[^:]*:\s*/, ''),
+        r0: outer ? 0.47 : 0.29,
+        a: 0, ring: outer ? 'out' : 'in',
+        ph: i * 1.7, jr: ((i * 37) % 11) / 11 - 0.5, x: 0, y: 0, z: 0, s: 1
+      };
     });
-    var lines = [].slice.call(svg.querySelectorAll('.orb__ln, .orb__link')).map(function (l) {
-      return { l: l, a: l.getAttribute('data-a'), b: +l.getAttribute('data-b'), spoke: l.classList.contains('orb__ln') };
+    // Spread each ring's members evenly round it
+    ['in', 'out'].forEach(function (rg, ri) {
+      var m = items.filter(function (n) { return n.ring === rg; });
+      m.forEach(function (n, k) { n.a = (k / m.length) * Math.PI * 2 + ri * 0.5; });
     });
-    var running = false, t0 = null, tPrev = 0, tAcc = 0, shownAt = 0;
-    function place(t) {
-      nodes.forEach(function (n) {
-        var a = n.a0 + (t / n.ring.per) * Math.PI * 2;
-        n.x = CX + n.ring.rx * Math.cos(a);
-        n.y = CY + n.ring.rx * n.ring.t * Math.sin(a);
-        n.z = Math.sin(a);                       // -1 at the back, 1 at the front
-        var sc = 0.82 + 0.18 * (n.z + 1) / 2;
-        n.g.setAttribute('transform', 'translate(' + n.x.toFixed(2) + ' ' + n.y.toFixed(2) + ') scale(' + sc.toFixed(3) + ')');
-        n.g.style.setProperty('--depth', (0.55 + 0.45 * (n.z + 1) / 2).toFixed(3));
-        var behind = n.z < -0.15;
-        // Swap layers only once the opening fade is over (moving restarts it)
-        if (behind !== n.behind && orb.classList.contains('is-settled')) { n.behind = behind; (behind ? back : front).appendChild(n.g); }
-      });
-      lines.forEach(function (L) {
-        var A = L.a === 'c' ? { x: CX, y: CY, z: 0 } : nodes[+L.a], B = nodes[L.b];
-        L.l.setAttribute('x1', A.x.toFixed(2)); L.l.setAttribute('y1', A.y.toFixed(2));
-        L.l.setAttribute('x2', B.x.toFixed(2)); L.l.setAttribute('y2', B.y.toFixed(2));
-        L.l.style.opacity = (0.45 + 0.55 * ((A.z + B.z) / 2 + 1) / 2).toFixed(3);
-      });
+    var DUST = 95, dust = [];
+    for (var d = 0; d < DUST; d++) dust.push({ a: Math.random() * 6.283, r: 0.08 + Math.random() * 0.5, v: 0.006 + Math.random() * 0.012, x: 0, y: 0, z: 0 });
+    var W = 0, H = 0, dpr = 1, S = 0, CXc = 0, CYc = 0, TILT = 0.72;
+    function size() {
+      var r = cv.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      S = Math.min((W - (W < 500 ? 70 : 150)) / 0.96, (H - 90) / (0.96 * TILT));
+      CXc = W / 2; CYc = H * 0.5;
     }
-    function tick(now) {
-      if (!running) return;
-      if (t0 === null) { t0 = now; tPrev = now; }
-      tAcc += Math.min(now - tPrev, 50) / 1000;  // no jump after a pause
-      tPrev = now;
-      if (!shownAt && orb.hasAttribute('data-shown')) shownAt = now;
-      if (shownAt && now - shownAt > 3600) orb.classList.add('is-settled');
-      place(tAcc);
-      window.requestAnimationFrame(tick);
+    var t = 0, last = 0, born = -1, live = false, raf = 0;
+    var easeInOut = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    function frame(now, dt) {
+      t += dt;
+      var g = born < 0 ? 0 : Math.min(1, (t - born) / 3.6), ge = easeInOut(g);  // gather in
+      var alpha = born < 0 ? 0 : Math.min(1, (t - born) / 1.6);
+      // trails, as on the home page
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = still ? 'rgba(0,0,0,1)' : 'rgba(0,0,0,0.3)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.save(); ctx.scale(dpr, dpr);
+
+      // Dust: spirals in, reborn at the edge
+      for (var i = 0; i < dust.length; i++) {
+        var p = dust[i];
+        if (!still) { p.r -= p.v * dt; p.a += (0.05 / Math.max(0.06, p.r)) * dt; if (p.r < 0.05) { p.r = 0.5 + Math.random() * 0.12; p.a = Math.random() * 6.283; } }
+        var spread = 1 + (1 - ge) * 1.2;
+        p.x = CXc + Math.cos(p.a) * p.r * S * spread; p.y = CYc + Math.sin(p.a) * p.r * S * TILT * spread; p.z = Math.sin(p.a);
+      }
+      // Pages and formats: tilted orbits that breathe in and out
+      items.forEach(function (n) {
+        var breathe = 1 - 0.14 * (0.5 + 0.5 * Math.sin(t * 0.11 + n.ph));
+        var r = (n.r0 + n.jr * 0.07) * breathe * (1 + (1 - ge) * 0.9);
+        if (!still) n.a += (0.014 / Math.pow(n.r0, 1.5)) * dt;
+        // a little float of its own, on top of the orbit
+        var fx = Math.sin(t * 0.5 + n.ph * 2.3) * 5, fy = Math.cos(t * 0.37 + n.ph * 1.7) * 6;
+        n.x = CXc + Math.cos(n.a) * r * S + fx; n.y = CYc + Math.sin(n.a) * r * S * TILT + fy; n.z = Math.sin(n.a);
+        n.s = 0.78 + 0.22 * (n.z + 1) / 2;
+      });
+
+      // Threads between dust that comes close
+      ctx.lineWidth = 0.5;
+      ctx.strokeStyle = 'rgba(250,248,244,' + (0.1 * alpha).toFixed(3) + ')';
+      ctx.beginPath();
+      var md = S * 0.065, md2 = md * md;
+      for (i = 0; i < dust.length; i++) for (var j = i + 1; j < dust.length; j++) {
+        var dx = dust[i].x - dust[j].x, dy = dust[i].y - dust[j].y;
+        if (dx * dx + dy * dy < md2) { ctx.moveTo(dust[i].x, dust[i].y); ctx.lineTo(dust[j].x, dust[j].y); }
+      }
+      ctx.stroke();
+      // Dust
+      ctx.fillStyle = 'rgba(250,248,244,' + (0.55 * alpha).toFixed(3) + ')';
+      for (i = 0; i < dust.length; i++) { ctx.beginPath(); ctx.arc(dust[i].x, dust[i].y, 0.8 + 0.5 * (dust[i].z + 1) / 2, 0, 6.283); ctx.fill(); }
+
+      // Threads between the pages: any two within reach, fading with distance
+      var reach = S * 0.36;
+      for (i = 0; i < items.length; i++) for (j = i + 1; j < items.length; j++) {
+        var A = items[i], B = items[j], dd = Math.hypot(A.x - B.x, A.y - B.y);
+        if (dd < reach) {
+          var k = 1 - dd / reach, dep = 0.5 + 0.5 * ((A.z + B.z) / 2 + 1) / 2;
+          ctx.strokeStyle = 'rgba(169,207,216,' + (0.5 * k * dep * alpha).toFixed(3) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+        }
+      }
+      // A faint spoke from each page to the destination
+      items.forEach(function (n) {
+        ctx.strokeStyle = 'rgba(250,248,244,' + (0.09 * alpha * (0.6 + 0.4 * (n.z + 1) / 2)).toFixed(3) + ')';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath(); ctx.moveTo(CXc, CYc); ctx.lineTo(n.x, n.y); ctx.stroke();
+      });
+
+      // Each piece is just its icon, floating, with its title under it.
+      // Articles are quieter; films, reels, podcasts, infographics and emails
+      // are a little larger and in Glacier.
+      var drawNode = function (n) {
+        var dep = 0.45 + 0.55 * (n.z + 1) / 2, a = alpha * dep, art = n.kind === 'article';
+        var col = art ? '250,248,244' : '169,207,216', sz = (art ? 18 : 26) * n.s;
+        // a soft dark pool so threads fade out behind the icon
+        var pool = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, sz * 0.9);
+        pool.addColorStop(0, 'rgba(12,21,32,' + (0.95 * alpha).toFixed(3) + ')'); pool.addColorStop(1, 'rgba(12,21,32,0)');
+        ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(n.x, n.y, sz * 0.9, 0, 6.283); ctx.fill();
+        if (paths[n.kind]) {
+          ctx.save(); ctx.translate(n.x, n.y); var sc = sz / 24; ctx.scale(sc, sc); ctx.translate(-12, -12);
+          ctx.strokeStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
+          if (!art) { ctx.shadowColor = 'rgba(169,207,216,' + (0.6 * a).toFixed(3) + ')'; ctx.shadowBlur = 10; }
+          ctx.lineWidth = 1.25 / sc * (art ? 0.9 : 1.1); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.stroke(paths[n.kind]); ctx.restore();
+        }
+        // On small screens only the pieces at the front carry words
+        var la = W < 500 ? Math.max(0, Math.min(1, (n.z + 0.1) / 0.5)) : 1;
+        if (la <= 0.01) return;
+        var fs = (W < 500 ? 8 : 9) * n.s, top = n.y + sz * 0.62 + 6;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.save(); ctx.shadowColor = 'rgba(12,21,32,0.95)'; ctx.shadowBlur = 6;
+        if (art) {
+          ctx.font = '500 ' + fs.toFixed(1) + "px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = 'rgba(250,248,244,' + (0.78 * a * la).toFixed(3) + ')';
+          ctx.fillText(caps(n.title), n.x, top);
+        } else {
+          ctx.font = (fs * 1.4).toFixed(1) + "px 'Tenor Sans', sans-serif";
+          ctx.fillStyle = 'rgba(250,248,244,' + (0.95 * a * la).toFixed(3) + ')';
+          ctx.fillText(n.title, n.x, top);
+        }
+        ctx.restore();
+      };
+      var back = items.filter(function (n) { return n.z < 0; }).sort(function (a, b) { return a.z - b.z; });
+      var front = items.filter(function (n) { return n.z >= 0; }).sort(function (a, b) { return a.z - b.z; });
+      back.forEach(drawNode);
+
+      // The destination, with a small ring of its own
+      var pulse = 1 + 0.06 * Math.sin(t * 0.9);
+      var grd = ctx.createRadialGradient(CXc, CYc, 0, CXc, CYc, 46 * pulse);
+      grd.addColorStop(0, 'rgba(169,207,216,' + (0.42 * alpha).toFixed(3) + ')'); grd.addColorStop(1, 'rgba(169,207,216,0)');
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(CXc, CYc, 46 * pulse, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(250,248,244,' + alpha.toFixed(3) + ')';
+      for (i = 0; i < 18; i++) { var an = (i / 18) * 6.283 + t * 0.25; ctx.beginPath(); ctx.arc(CXc + Math.cos(an) * 20, CYc + Math.sin(an) * 20 * 0.55, 0.9, 0, 6.283); ctx.fill(); }
+      ctx.beginPath(); ctx.arc(CXc, CYc, 4.5, 0, 6.283); ctx.fill();
+      ctx.font = "400 17px 'Tenor Sans', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.save(); ctx.shadowColor = 'rgba(12,21,32,0.9)'; ctx.shadowBlur = 10;
+      ctx.fillText(coreLabel, CXc, CYc + 22);
+      ctx.restore();
+
+      front.forEach(drawNode);
+      ctx.restore();
+    }
+    function loop(now) {
+      if (!live) { raf = 0; return; }
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+      if (born < 0 && orbit.hasAttribute('data-shown')) born = t;
+      frame(now, dt);
+      raf = window.requestAnimationFrame(loop);
     }
     function run(on) {
-      if (on === running) return;
-      running = on;
-      if (on) { tPrev = performance.now(); window.requestAnimationFrame(tick); }
+      if (still) { if (on) { born = -10; t = 0; frame(0, 0); } return; }
+      live = on; last = 0;
+      if (on && !raf) raf = window.requestAnimationFrame(loop);
     }
-    place(0);
+    size();
+    window.addEventListener('resize', function () { size(); if (still) frame(0, 0); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (still) frame(0, 0); });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { run(e.isIntersecting && !document.hidden); }); }, { rootMargin: '80px' }).observe(orb);
-      document.addEventListener('visibilitychange', function () { if (document.hidden) run(false); else { var r = orb.getBoundingClientRect(); run(r.bottom > 0 && r.top < window.innerHeight); } });
-    } else { run(true); }
+      new IntersectionObserver(function (es) { es.forEach(function (e) { run(e.isIntersecting && !document.hidden); }); }, { rootMargin: '60px' }).observe(orbit);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) run(false); else { var r = orbit.getBoundingClientRect(); run(r.bottom > 0 && r.top < window.innerHeight); } });
+    } else run(true);
   }
 
   // --- Plain words: the small "i" notes on technical terms -----------------
