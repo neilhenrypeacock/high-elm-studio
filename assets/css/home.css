@@ -1037,6 +1037,7 @@
 .brand.is-on .brand__card > :nth-child(3) { transition-delay: 220ms; }
 .brand.is-on .brand__card > :nth-child(4) { transition-delay: 280ms; }
 .brand.is-on .brand__card > :nth-child(5) { transition-delay: 340ms; }
+.brand.is-on .brand__card > :nth-child(6) { transition-delay: 400ms; }
 
 .brand__name {
   font-family: var(--hd);
@@ -1045,6 +1046,7 @@
   line-height: 1.1;
   letter-spacing: var(--hdls);
 }
+.brand__role { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark); }
 .brand__desc { font-size: 14px; line-height: 1.75; color: var(--on-dark-lo); text-wrap: pretty; }
 .brand__result { display: flex; flex-direction: column; gap: 6px; }
 .brand__result b {
@@ -1823,3 +1825,8 @@
   .rot__slide, .rot__slide.is-on { transition: none; transform: none; }
   .rot__bar { display: none; }
 }
+
+/* Plain brand list for search engines and no-JavaScript visitors; the
+   interactive wall replaces it as soon as home.js runs. */
+.brands__static { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px 32px; margin: 0; padding: 0; list-style: none; color: var(--on-dark-lo); font-size: 14px; line-height: 1.6; }
+.brands__static b { display: block; color: var(--bone); font-weight: 500; }

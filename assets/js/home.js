@@ -61,6 +61,23 @@
     'ticket-to-ride': ['£70k', 'From email, fully booking surf instructor courses post-Covid']
   };
 
+  // How Neil worked with each brand, from his CV. Brands not listed here
+  // (The Safari Edit, Pearson, JIA, Odisi) show no line until confirmed.
+  const logoRoles = {
+    'black-tomato': 'In-house, 2015–2020',
+    'harvest-series': 'In-house, 2023–2025',
+    'athena-advisers': 'In-house, 2022–2023',
+    'wavelength': 'Client, 2021',
+    'wavelength-drive-in': 'Client, 2021',
+    'wm': 'Client, 2021',
+    'blue-earth-summit': 'Client, 2021',
+    'satopia': 'Client, 2021',
+    'ticket-to-ride': 'Client, 2021–2022',
+    'indonesia-luxury-travel': 'Client, 2021 and 2025',
+    'dreamscape': 'Client, 2021 and 2025',
+    'nemo': 'Client'
+  };
+
   // [website, instagram]. Still missing: wavelength-drive-in, odisi, jia.
   const logoLinks = {
     'the-safari-edit': ['https://thesafariedit.com/', 'https://www.instagram.com/thesafariedit'],
@@ -382,8 +399,13 @@
   const hBase = (r) => (r > 9 ? 18 : r > 6 ? 22 : r > 4.2 ? 30 : r > 3 ? 34 : r > 1.6 ? 40 : 52);
   const hFor = (r) => Math.round(hBase(r) * (innerWidth >= 600 ? 1.35 : 1));
 
+  // The page carries a plain list of the brands for search engines and
+  // anyone without JavaScript; the interactive wall replaces it.
+  if (grid) grid.innerHTML = '';
+
   if (grid) logoData.forEach(([file, name, ratio, desc, quote, src]) => {
     const res = logoResults[file];
+    const role = logoRoles[file];
     const lk = logoLinks[file] || [];
     const el = document.createElement('div');
     el.className = 'brand';
@@ -395,6 +417,7 @@
       '<span class="brand__line" aria-hidden="true"></span>' +
       '<div class="brand__card">' +
         '<span class="brand__name">' + esc(name) + '</span>' +
+        (role ? '<span class="brand__role">' + esc(role) + '</span>' : '') +
         '<span class="brand__desc">' + esc(desc) + '</span>' +
         (res ? '<span class="brand__result"><b>' + esc(res[0]) + '</b><span>' + esc(res[1]) + '</span></span>' : '') +
         (quote ? '<span class="brand__quote">“' + esc(quote) + '” <span>— ' + esc(src) + '</span></span>' : '') +
@@ -470,8 +493,10 @@
   // [awarding body, award, years, client]. Wins only, no shortlists.
   // Black Tomato's are from blacktomato.com/about-us/awards (checked
   // 25 Nov 2026); Get Lost 2018 is from TTG's winners list.
-  // The counter above the wall adds up every year listed here.
-  const awards = [
+  // Only the years Neil worked there in-house (March 2015 to September
+  // 2020) are shown; the full list stays here for reference.
+  const TENURE = [2015, 2020];
+  const allAwards = [
     ['Condé Nast Traveler', 'Top Travel Specialist', [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], 'Black Tomato'],
     ['The Travel Marketing Awards', 'International Campaign of the Year', [2018], 'Black Tomato, for Get Lost'],
     ['Condé Nast Traveler Readers’ Choice', 'Best Tour Operator in the World', [2023], 'Black Tomato'],
@@ -500,7 +525,11 @@
     ['The Guardian', 'Best Travel Website', [2006, 2007], 'Black Tomato']
   ];
 
-  const rowsEl = $('#awards-rows'), numEl = $('#awards-num');
+  const awards = allAwards
+    .map(([body, name, years, client]) => [body, name, years.filter((y) => y >= TENURE[0] && y <= TENURE[1]), client])
+    .filter((a) => a[2].length);
+
+  const rowsEl = $('#awards-rows');
 
   // Years read as a run where they run on: 2019–2026, not eight numbers.
   function yearText(ys) {
@@ -529,31 +558,18 @@
     // written twice so the loop has no seam; the copy is hidden from
     // screen readers.
     const halves = [awards.filter((_, i) => i % 2 === 0), awards.filter((_, i) => i % 2 === 1)];
+    // With only a few awards per row, each track repeats its cards (hidden
+    // from screen readers) so it is always wider than the widest screen
+    // and the drift never shows a gap.
     rowsEl.innerHTML = halves.map((list, r) => {
-      const cards = list.map(awardCard).join('');
+      const once = list.map(awardCard).join('');
+      const extra = once.replace(/<li class="award">/g, '<li class="award" aria-hidden="true">');
+      const cards = once + extra.repeat(Math.max(0, Math.ceil(10 / list.length) - 1));
       return '<div class="awards__row' + (r ? ' awards__row--rev' : '') + '" tabindex="0" role="region" aria-label="Awards, row ' + (r + 1) + '">' +
         '<ul class="awards__track">' + cards + '</ul>' +
         '<ul class="awards__track" aria-hidden="true">' + cards + '</ul>' +
       '</div>';
     }).join('');
-  }
-
-  if (numEl) {
-    const total = awards.reduce((n, a) => n + a[2].length, 0);
-    if (reduced) numEl.textContent = total;
-    else {
-      const io = new IntersectionObserver(([en]) => {
-        if (!en.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now(), dur = 1600;
-        (function tick(now) {
-          const p = cl((now - t0) / dur);
-          numEl.textContent = Math.round(total * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(tick);
-        })(t0);
-      }, { threshold: 0.6 });
-      io.observe(numEl);
-    }
   }
 
   /* ======================================================================
