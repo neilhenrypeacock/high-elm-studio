@@ -30,7 +30,7 @@
       ratio: '16 / 9',
       items: [
         { title: 'Get Lost', note: 'Award-winning campaign', poster: 'get-lost.jpg', play: { vimeo: '235008850' },
-          about: 'International Campaign of the Year at the 2018 Travel Marketing Awards: travellers dropped somewhere unknown, with no itinerary and no map.' },
+          about: 'International Campaign of the Year at the 2018 Travel Marketing Awards: travellers dropped somewhere unknown, with no itinerary and no map. This is the campaign trailer. Neil produced and directed it, and led creative ideation, project management and marketing across every core channel. All film work is by Tom Franz: a brilliant creative, a brilliant cinematographer and a brilliant editor, whose eye shaped every frame.' },
         { title: 'Norway: Life at the edge of the world', note: 'Destination film', poster: 'norway.jpg', play: { vimeo: '336603067' },
           about: 'The Lofoten Islands, a dog sled team, Senja, polar explorer Børge Ousland and a fishing vessel captain.' },
         { title: 'A Portrait of Spain', note: 'Destination film', poster: 'spain.jpg', play: { vimeo: '302174238' },
