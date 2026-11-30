@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thinking: luxury travel, websites and AI · High Elm Studio</title>
-<meta name="description" content="Articles by Neil Peacock on luxury travel and hospitality marketing: websites, the guest journey, and where AI helps or hurts the human touch.">
+<title>Luxury travel marketing: SEO, websites and AI · High Elm Studio</title>
+<meta name="description" content="Articles on luxury travel marketing for tour operators, travel designers and hotels: SEO and AI search, websites that convert, and AI with a human touch.">
+<meta name="author" content="Neil Peacock">
 <link rel="canonical" href="https://highelmstudio.com/thinking/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="High Elm Studio">
-<meta property="og:title" content="Thinking · High Elm Studio">
-<meta property="og:description" content="Articles on luxury travel and hospitality marketing: websites, the guest journey, and AI.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Luxury travel marketing: SEO, websites and AI">
+<meta property="og:description" content="Fourteen years in luxury travel taught us how a brand gets found, chosen and remembered. This is where we write it down.">
 <meta property="og:url" content="https://highelmstudio.com/thinking/">
 <meta property="og:image" content="https://highelmstudio.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,13 +23,61 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0C1520">
+<link rel="preload" as="image" href="/assets/posters/norway.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&family=League+Spartan:wght@600&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/thinking.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://highelmstudio.com/"}, {"@type": "ListItem", "position": 2, "name": "Thinking", "item": "https://highelmstudio.com/thinking/"}]}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://highelmstudio.com/thinking/#page",
+      "url": "https://highelmstudio.com/thinking/",
+      "name": "Luxury travel marketing: SEO, websites and AI",
+      "description": "Articles on luxury travel marketing for tour operators, travel designers and hotels: SEO and AI search, websites that convert, and AI with a human touch.",
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-30",
+      "isPartOf": { "@type": "WebSite", "@id": "https://highelmstudio.com/#website", "name": "High Elm Studio", "url": "https://highelmstudio.com/" },
+      "publisher": { "@type": "Organization", "@id": "https://highelmstudio.com/#organization", "name": "High Elm Studio", "url": "https://highelmstudio.com/", "logo": "https://highelmstudio.com/favicon.svg" },
+      "author": { "@id": "https://highelmstudio.com/story/#neil" },
+      "about": ["Luxury travel marketing", "Search engine optimisation", "AI search", "Website design", "Artificial intelligence in hospitality"],
+      "breadcrumb": { "@id": "https://highelmstudio.com/thinking/#breadcrumb" },
+      "mainEntity": { "@id": "https://highelmstudio.com/thinking/#articles" }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://highelmstudio.com/thinking/#articles",
+      "name": "Every article",
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
+      "numberOfItems": 3,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "url": "https://highelmstudio.com/thinking/seo-for-travel-agencies/", "name": "SEO for luxury travel agencies and tour operators: the standard we mark every page against" },
+        { "@type": "ListItem", "position": 2, "url": "https://highelmstudio.com/thinking/concierge-problem.html", "name": "The concierge problem: why luxury's best defence is also its biggest risk" },
+        { "@type": "ListItem", "position": 3, "url": "https://highelmstudio.com/thinking/luxury-websites-art-galleries.html", "name": "Luxury websites are art galleries. They should be exhibitions." }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://highelmstudio.com/story/#neil",
+      "name": "Neil Peacock",
+      "jobTitle": "Founder",
+      "url": "https://highelmstudio.com/story/",
+      "worksFor": { "@id": "https://highelmstudio.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://highelmstudio.com/thinking/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://highelmstudio.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Thinking", "item": "https://highelmstudio.com/thinking/" }
+      ]
+    }
+  ]
+}
 </script>
 <!-- Umami analytics: cookieless, no personal data. Only counts visits on the live domain. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
@@ -39,46 +89,151 @@
 <hes-menu></hes-menu>
 <hes-cursor></hes-cursor>
 
-<main class="thinking" id="main">
-  <header class="thinking__head">
-    <span class="label">Thinking</span>
-    <h1>Notes on luxury travel, websites and AI.</h1>
-    <p>Short, opinionated pieces from Neil Peacock on how luxury travel, hospitality and property brands win, convert and keep their guests, and where AI belongs in that journey.</p>
+<main class="tk" id="main">
+
+  <!-- Hero. The Norway film loops here once its file is in /assets/video
+       (set data-film on .tk-hero, see /assets/js/thinking.js). Until then,
+       and for anyone who turns motion off, three stills fade slowly. -->
+  <header class="tk-hero" data-film="">
+    <div class="tk-hero__media" aria-hidden="true">
+      <img class="tk-hero__slide" src="/assets/posters/norway.jpg" alt="" width="1280" height="545" fetchpriority="high" decoding="async">
+      <img class="tk-hero__slide" src="/assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1280.webp" srcset="/assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1280.webp 1280w, /assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1200" loading="lazy" decoding="async">
+      <img class="tk-hero__slide" src="/assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-1280.webp" srcset="/assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-1280.webp 1280w, /assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="672" loading="lazy" decoding="async">
+      <div class="tk-hero__shade"></div>
+    </div>
+    <div class="tk-hero__in">
+      <div class="tk-hero__words">
+        <h1>Notes on luxury travel marketing, SEO and AI.</h1>
+        <span class="tk-kicker tk-kicker--on-ink">&mdash; Thinking</span>
+      </div>
+      <a class="tk-hero__film" href="/work/" data-umami-event="Thinking hero film link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>
+        <span>Norway &middot; a film with Black Tomato</span>
+      </a>
+    </div>
   </header>
 
-  <ol class="posts" reversed>
-    <li class="post post--photo">
-      <a href="/thinking/seo-for-travel-agencies/">
-        <img class="post__img" src="/assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-640.webp" srcset="/assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 780px" width="1280" height="854" alt="Snow-covered peaks above fishing islands and a dark fjord in Lofoten, Norway" decoding="async">
-        <time datetime="2026-11-28">28 November 2026</time>
-        <div>
-          <h2>SEO for luxury travel agencies and tour operators: the standard we mark every page against</h2>
-          <p>The standard we mark every luxury travel page against: a site Google can read, content in clusters, and real experience. From 14 years in luxury travel.</p>
-          <span class="more">Read the article &rarr;</span>
-        </div>
-      </a>
-    </li>
-    <li class="post">
-      <a href="/thinking/concierge-problem.html">
-        <time datetime="2026-04-09">9 April 2026</time>
-        <div>
-          <h2>The concierge problem: why luxury&rsquo;s best defence is also its biggest risk</h2>
-          <p>78% of luxury&rsquo;s biggest spenders are early tech adopters. Your clients aren&rsquo;t waiting for the industry to decide how it feels about AI. Here&rsquo;s what that means for the human touch.</p>
-          <span class="more">Read the article &rarr;</span>
-        </div>
-      </a>
-    </li>
-    <li class="post">
-      <a href="/thinking/luxury-websites-art-galleries.html">
-        <time datetime="2026-04-02">2 April 2026</time>
-        <div>
-          <h2>Luxury websites are art galleries. They should be exhibitions.</h2>
-          <p>Luxury brands obsess over every detail of the guest experience, yet their websites still rely on forms. Why that has to change.</p>
-          <span class="more">Read the article &rarr;</span>
-        </div>
-      </a>
-    </li>
-  </ol>
+  <!-- Opening words -->
+  <section class="tk-open" aria-label="About these articles">
+    <p class="tk-open__big">Fourteen years in luxury travel taught us how a brand gets found, chosen and remembered. This is where we write it down.</p>
+    <div class="tk-open__side">
+      <p>For luxury tour operators, travel designers and hotels. How guests find you on Google and in
+        <span class="tip"><button type="button" class="tip__btn" aria-describedby="tip-ai">AI search</button><span class="tip__note" id="tip-ai" role="tooltip"><span class="tip__k">In plain words</span>The answers ChatGPT and Google&rsquo;s AI give when someone asks them a question.</span></span>,
+        how your website turns curiosity into a booking, and where AI belongs without losing the human touch.</p>
+      <p class="tk-open__by">Written by <a href="/story/" rel="author">Neil Peacock</a>, founder of High Elm Studio, after 14 years in luxury travel marketing.</p>
+    </div>
+  </section>
+
+  <!-- Latest -->
+  <section class="tk-latest" aria-labelledby="latest-title">
+    <article class="tk-latest__in">
+      <figure class="tk-latest__fig">
+        <img src="/assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-1280.webp" srcset="/assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-1280.webp 1280w, /assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 760px" width="1280" height="854" alt="Snow-covered peaks above fishing islands and a dark fjord in Lofoten, Norway" loading="lazy" decoding="async">
+        <figcaption>Snow-covered peaks above a fjord &middot; Lofoten, Norway &middot; February 2019</figcaption>
+      </figure>
+      <div class="tk-latest__text">
+        <h2 id="latest-title"><a class="tk-stretch" href="/thinking/seo-for-travel-agencies/">SEO for luxury travel agencies and tour operators: the standard we mark every page against</a></h2>
+        <span class="tk-kicker tk-kicker--on-ink">&mdash; Latest &middot; Search and AI search</span>
+        <p>The standard we hold every luxury travel page to.</p>
+        <p class="tk-meta"><time datetime="2026-11-28">28 November 2026</time> &middot; 12 min read</p>
+        <span class="tk-more" aria-hidden="true">Read the article &rarr;</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Topics: the clusters -->
+  <section class="tk-sec" aria-labelledby="topics-title">
+    <h2 id="topics-title" class="tk-h2">Three subjects we keep coming back to.</h2>
+    <span class="tk-kicker">&mdash; Topics / 03</span>
+    <div class="tk-topics">
+      <section class="tk-topic" id="search-and-ai-search" aria-labelledby="t1">
+        <svg class="tk-topic__icon" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="17" class="ring"/><circle cx="16.5" cy="16.5" r="5"/><path d="M20 20l4.5 4.5"/></svg>
+        <span class="tk-topic__n">01</span>
+        <h3 id="t1">Search and AI search</h3>
+        <p>How guests find you on Google, and in the answers AI gives when they ask where to go next.</p>
+        <a href="/thinking/seo-for-travel-agencies/">SEO for luxury travel agencies &rarr;</a>
+      </section>
+      <section class="tk-topic" id="websites-that-convert" aria-labelledby="t2">
+        <svg class="tk-topic__icon" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="17" class="ring"/><rect x="10" y="11" width="16" height="12" rx="1"/><path d="M14 27h8M18 23v4"/></svg>
+        <span class="tk-topic__n">02</span>
+        <h3 id="t2">Websites that convert</h3>
+        <p>Why a luxury website should feel like an exhibition, and what turns a visit into an enquiry.</p>
+        <a href="/thinking/luxury-websites-art-galleries.html">Luxury websites are art galleries &rarr;</a>
+      </section>
+      <section class="tk-topic" id="ai-and-the-human-touch" aria-labelledby="t3">
+        <svg class="tk-topic__icon" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="17" class="ring"/><circle cx="14" cy="15" r="3"/><circle cx="22" cy="15" r="3"/><path d="M9 25c1-3 3-4.5 5-4.5s4 1.5 5 4.5M17 25c1-3 3-4.5 5-4.5s4 1.5 5 4.5"/></svg>
+        <span class="tk-topic__n">03</span>
+        <h3 id="t3">AI and the human touch</h3>
+        <p>Where AI helps luxury service, and where it puts the thing guests pay for at risk.</p>
+        <a href="/thinking/concierge-problem.html">The concierge problem &rarr;</a>
+      </section>
+    </div>
+  </section>
+
+  <!-- Every article -->
+  <section class="tk-all" aria-labelledby="all-title">
+    <div class="tk-all__in">
+      <h2 id="all-title" class="tk-h2">Every article.</h2>
+      <span class="tk-kicker">&mdash; Newest first</span>
+      <ol class="tk-list" reversed>
+        <li>
+          <article class="tk-row">
+            <p class="tk-row__meta"><time datetime="2026-11-28">28 Nov 2026</time> &middot; <a href="#search-and-ai-search">Search and AI search</a> &middot; 12 min</p>
+            <h3><a class="tk-stretch" href="/thinking/seo-for-travel-agencies/">SEO for luxury travel agencies and tour operators: the standard we mark every page against</a></h3>
+            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
+          </article>
+        </li>
+        <li>
+          <article class="tk-row">
+            <p class="tk-row__meta"><time datetime="2026-04-09">9 Apr 2026</time> &middot; <a href="#ai-and-the-human-touch">AI and the human touch</a> &middot; 5 min</p>
+            <h3><a class="tk-stretch" href="/thinking/concierge-problem.html">The concierge problem: why luxury&rsquo;s best defence is also its biggest risk</a></h3>
+            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
+          </article>
+        </li>
+        <li>
+          <article class="tk-row">
+            <p class="tk-row__meta"><time datetime="2026-04-02">2 Apr 2026</time> &middot; <a href="#websites-that-convert">Websites that convert</a> &middot; 5 min</p>
+            <h3><a class="tk-stretch" href="/thinking/luxury-websites-art-galleries.html">Luxury websites are art galleries. They should be exhibitions.</a></h3>
+            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- How they're made -->
+  <section class="tk-made" aria-labelledby="made-title">
+    <div class="tk-made__in">
+      <div>
+        <h2 id="made-title" class="tk-h2">How these articles are made.</h2>
+        <span class="tk-kicker tk-kicker--on-ink">&mdash; In the open</span>
+      </div>
+      <div class="tk-made__text">
+        <p>Every article starts with Neil talking. We research it, write it in his words and check every fact. Each one ends with a note showing how it was made.</p>
+        <p class="tk-made__steps">Voice &middot; Research &middot; Write &middot; Check &middot; Publish</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two ways in -->
+  <section class="tk-ways" aria-labelledby="ways-title">
+    <div class="tk-ways__in">
+      <h2 id="ways-title" class="tk-h2">Two ways in.</h2>
+      <div class="tk-ways__grid">
+        <a class="tk-way" href="/contact/#audit" data-umami-event="Thinking audit card">
+          <span class="tk-way__n">01</span>
+          <span class="tk-way__t">Free website audit &rarr;</span>
+          <span class="tk-way__d">We review your website the way your guests see it.</span>
+        </a>
+        <a class="tk-way" href="/contact/" data-umami-event="Thinking talk card">
+          <span class="tk-way__n">02</span>
+          <span class="tk-way__t">Talk about your brand &rarr;</span>
+          <span class="tk-way__d">Tell us what you&rsquo;re building.</span>
+        </a>
+      </div>
+      <p class="tk-ways__note">Both are free, and neither comes with a pitch.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -96,7 +251,7 @@
     </div>
     <div class="footer__bar">
       <nav class="footer__nav" aria-label="Footer">
-        <a href="/work/">Work</a><a href="/services/">Services</a><a href="/story/">Story</a><a href="/thinking/">Thinking</a><a href="/contact/">Contact</a>
+        <a href="/work/">Work</a><a href="/services/">Services</a><a href="/story/">Story</a><a href="/thinking/" aria-current="page">Thinking</a><a href="/contact/">Contact</a>
       </nav>
       <div class="footer__legal">
         <a href="/legal/#privacy">Privacy</a><a href="/legal/#cookies">Cookies</a><a href="/legal/#terms">Terms</a>
@@ -107,5 +262,6 @@
 </footer>
 
 <script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/thinking.js" defer></script>
 </body>
 </html>
