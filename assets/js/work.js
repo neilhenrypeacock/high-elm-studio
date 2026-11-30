@@ -30,11 +30,11 @@
       ratio: '16 / 9',
       items: [
         { title: 'Get Lost', note: 'Award-winning campaign', poster: 'get-lost.jpg', play: { vimeo: '235008850' },
-          about: 'International Campaign of the Year at the 2018 Travel Marketing Awards: travellers dropped somewhere unknown, with no itinerary and no map. This is the campaign trailer. Neil produced and directed it, and led creative ideation, project management and marketing across every core channel. All film work is by Tom Franz: a brilliant creative, a brilliant cinematographer and a brilliant editor, whose eye shaped every frame.' },
+          about: 'International Campaign of the Year at the 2018 Travel Marketing Awards: travellers dropped somewhere unknown, with no itinerary and no map. This is the campaign trailer. Neil was part of the team behind the creative ideation, and led project management and marketing across every core channel. All film work is by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.' },
         { title: 'Norway: Life at the edge of the world', note: 'Destination film', poster: 'norway.jpg', play: { vimeo: '336603067' },
-          about: 'The Lofoten Islands, a dog sled team, Senja, polar explorer Børge Ousland and a fishing vessel captain.' },
+          about: 'The Lofoten Islands, a dog sled team, Senja, polar explorer Børge Ousland and a fishing vessel captain. Neil produced it as executive director, supported the directing on set, shared lead creative ideation with Tom Franz, and led project management and marketing across every core channel. Filmed and edited by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.' },
         { title: 'A Portrait of Spain', note: 'Destination film', poster: 'spain.jpg', play: { vimeo: '302174238' },
-          about: 'A journey through Spain, and the film that still opens the homepage.' }
+          about: 'A journey through Spain, and the film that still opens the homepage. Neil produced it as executive director, supported the directing on set, shared lead creative ideation with Tom Franz, and led project management and marketing across every core channel. Filmed and edited by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.' }
       ]
     },
     {
