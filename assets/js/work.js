@@ -4,13 +4,16 @@
    announces itself as a control that does nothing.
 
    Posters live in /assets/posters/ and are shared with the homepage, so a
-   film that appears on both pages needs only one still. */
+   film that appears on both pages needs only one still. A poster can also be
+   a full https:// address (for example a film's own Vimeo cover), which is
+   used as it is. */
 (function () {
   'use strict';
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const posterSrc = (p) => /^https:\/\//.test(p) ? p : '/assets/posters/' + p;
 
   /* ======================================================================
      DATA
@@ -34,7 +37,9 @@
         { title: 'Norway: Life at the edge of the world', note: 'Destination film', poster: 'norway.jpg', play: { vimeo: '336603067' },
           about: 'The Lofoten Islands, a dog sled team, Senja, polar explorer Børge Ousland and a fishing vessel captain. Neil produced it as executive director, supported the directing on set, shared lead creative ideation with Tom Franz, and led project management and marketing across every core channel. Filmed and edited by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.' },
         { title: 'A Portrait of Spain', note: 'Destination film', poster: 'spain.jpg', play: { vimeo: '302174238' },
-          about: 'A journey through Spain, and the film that still opens the homepage. Neil produced it as executive director, supported the directing on set, shared lead creative ideation with Tom Franz, and led project management and marketing across every core channel. Filmed and edited by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.' }
+          about: 'A journey through Spain, and the film that still opens the homepage. Neil produced it as executive director, supported the directing on set, shared lead creative ideation with Tom Franz, and led project management and marketing across every core channel. Filmed and edited by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.' },
+        { title: 'A Portrait of Morocco', note: 'Destination film', poster: 'https://i.vimeocdn.com/video/810121095-5b0340e72d9d23c8c4ea4b55e6929355fccd6e23c2e6c6a845a89582b62bf7f5-d_1280', play: { vimeo: '351179390' },
+          about: 'A journey through Morocco, from the souks of Marrakech to the Atlas Mountains, by camel, sidecar, 4x4 and hot air balloon.' }
       ]
     },
     {
@@ -183,7 +188,7 @@
         '<div class="piece__frame" style="--ratio:' + gp.ratio + '">' +
           '<div class="poster">' +
             '<div class="poster__ph">' + cover(poster) + '</div>' +
-            '<img src="/assets/posters/' + esc(poster) + '" alt="" loading="lazy">' +
+            '<img src="' + esc(posterSrc(poster)) + '" alt="" loading="lazy">' +
           '</div>' +
           (player ? '<span class="piece__play" aria-hidden="true">&#9654;</span>' : '') +
           '<span class="poster-hover piece__about' + (player ? ' poster-hover--playable' : '') + '" aria-hidden="true"><span>' + esc(about || note) + '</span></span>' +
