@@ -26,8 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&family=League+Spartan:wght@600&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/legal.css">
-<!-- Umami analytics: cookieless, no personal data. Only counts visits on the live domain. -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
+<script src="/assets/js/consent.js" defer></script>
 </head>
 <body>
 
@@ -50,8 +49,10 @@
 
   <section id="cookies">
     <h2>Cookies</h2>
-    <p>This site uses only the cookies needed for it to work, plus those set by embedded video players such as Vimeo and Instagram when you play a film. We don&rsquo;t use advertising cookies.</p>
-    <p>To see which pages are read and which links are clicked, we use <a href="https://umami.is/" target="_blank" rel="noopener">Umami</a>, a privacy-friendly analytics tool. It sets no cookies, doesn&rsquo;t collect personal data and doesn&rsquo;t follow you to other sites. We only ever see totals, never who you are.</p>
+    <p>This site uses the cookies it needs to work, plus those set by embedded video players such as Vimeo and Instagram when you play a film. We don&rsquo;t use advertising cookies.</p>
+    <p>To see which pages are read and how people find us, we use Google Analytics, but only if you say yes. Until then, nothing from Google loads. It sets cookies (named <code>_ga</code>) that last up to two years, and Google processes the data for us. We use it only to count visits and see what&rsquo;s working. Google signals and ad personalisation are switched off, and we never see who you are.</p>
+    <p>We keep your choice for 12 months, then ask again. You can change it whenever you like.</p>
+    <p><button type="button" class="legal__cookie-btn" onclick="window.hesCookies &amp;&amp; window.hesCookies.open()">Change your cookie choice</button></p>
   </section>
 
   <section id="terms">

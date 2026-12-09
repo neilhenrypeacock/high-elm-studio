@@ -47,3 +47,16 @@
   .legal p { font-size: 14px; line-height: 1.75; }
   .legal__back { min-height: 44px; }
 }
+
+.legal__cookie-btn {
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: 500 13px var(--sans);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+.legal__cookie-btn:hover { background: var(--ink); color: var(--bone); }
