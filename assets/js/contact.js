@@ -108,6 +108,7 @@
     submitLead(mode, data, c.subject)
       .then((how) => {
         if (window.umami) umami.track(mode === 'audit' ? 'Audit request sent' : 'Contact message sent', { page: 'contact' });
+        if (window.hesCookies) hesCookies.track(mode === 'audit' ? 'Audit request sent' : 'Contact message sent', { page: 'contact' });
         form.hidden = true;
         sent.hidden = false;
         $('#sent-h').textContent = c.thanks;
