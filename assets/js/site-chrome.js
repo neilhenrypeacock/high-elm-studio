@@ -9,7 +9,7 @@
     ['01', 'Home',     '/',          'Who we work with, how we think, and the work.'],
     ['02', 'Work',     '/work/',     'Films, reels and stories for travel, hospitality and property.'],
     ['03', 'Services', '/services/', 'Film, presenting, podcasts, websites and AI systems.'],
-    ['04', 'Story',    '/story/',    'From a farm in Norfolk to Cape Town, by way of the world.'],
+    ['04', 'Who we are', '/who-we-are/', 'A founder-led studio, from a farm in Norfolk to Cape Town.'],
     ['05', 'Thinking', '/thinking/', 'Articles on luxury travel, websites and AI.'],
     ['06', 'Contact',  '/contact/',  'Start a conversation, or request a free website audit.']
   ];
