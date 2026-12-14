@@ -111,7 +111,10 @@
   const toggle = $('.stack__toggle');
   const body = $('#stack-body');
   if (toggle && body) {
-    $$('.stack__group', body).forEach((g, i) => g.style.setProperty('--i', i));
+    // Stagger: every heading and line gets its own delay, top to bottom.
+    $$('.stack__group h3, .stack__group li, .stack__foot', body).forEach((el, n) => {
+      el.style.setProperty('--d', (250 + n * 55) + 'ms');
+    });
     body.setAttribute('aria-hidden', 'true');
     body.inert = true;
 
@@ -123,7 +126,12 @@
       if (open) {
         body.style.height = body.scrollHeight + 'px';
         body.dataset.open = '1';
-        const done = () => { if (body.dataset.open) body.style.height = 'auto'; body.removeEventListener('transitionend', done); };
+        // Only the body's own height ends the opening; the lines inside fire their own events.
+        const done = (e) => {
+          if (e && (e.target !== body || e.propertyName !== 'height')) return;
+          if (body.dataset.open) body.style.height = 'auto';
+          body.removeEventListener('transitionend', done);
+        };
         body.addEventListener('transitionend', done);
         if (reduced) done();
       } else {

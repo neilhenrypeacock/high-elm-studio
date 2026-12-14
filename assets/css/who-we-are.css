@@ -453,23 +453,29 @@
 .close__lede { margin: 0; font-size: 15px; line-height: 1.8; color: #D9DCDF; max-width: 520px; }
 .close__cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
 
-.stack { margin-top: 96px; border-top: 1px solid rgba(250, 248, 244, 0.2); border-bottom: 1px solid rgba(250, 248, 244, 0.2); }
+.stack {
+  margin: 120px auto 0;
+  width: 100%;
+  max-width: 680px;
+  text-align: center;
+  border-top: 1px solid rgba(250, 248, 244, 0.2);
+  border-bottom: 1px solid rgba(250, 248, 244, 0.2);
+}
 
 .stack__toggle {
   width: 100%;
-  min-height: 88px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 0;
+  gap: 22px;
+  padding: 48px 0 44px;
   border: 0;
   background: none;
   color: var(--bone);
   font-family: var(--hd);
-  font-size: clamp(20px, 2vw, 30px);
+  font-size: clamp(22px, 2.2vw, 32px);
   line-height: 1.2;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
 }
 .stack__toggle:focus-visible { outline: 2px solid var(--bone); outline-offset: 6px; }
@@ -487,45 +493,56 @@
   content: '';
   position: absolute;
   left: 50%;
-  top: 46%;
+  top: 44%;
   width: 10px;
   height: 10px;
   border-right: 1px solid var(--bone);
   border-bottom: 1px solid var(--bone);
   transform: translate(-50%, -50%) rotate(45deg);
 }
+/* A slow, gentle nudge so the line reads as something to open. */
+.stack__toggle[aria-expanded="false"] .stack__arrow { animation: nudge 3.2s var(--ease) infinite; }
+@keyframes nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(5px); } }
 .stack__toggle:hover .stack__arrow { border-color: var(--bone); }
 .stack__toggle[aria-expanded="true"] .stack__arrow { transform: rotate(180deg); }
 
 /* Closed by default with JS; open for anyone without it. */
 .stack__body { overflow: hidden; }
-.js .stack__body { height: 0; transition: height 900ms var(--ease); }
-.js .stack__body[data-open] { height: auto; }
+.js .stack__body { height: 0; transition: height 1200ms var(--ease); }
 
-.stack__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 56px 40px;
-  padding: 32px 0 48px;
+.stack__grid { display: flex; flex-direction: column; align-items: center; padding: 8px 0 24px; }
+
+.stack__group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 44px 0;
 }
-.stack__group { display: flex; flex-direction: column; gap: 16px; }
-.js .stack__group { opacity: 0; transform: translateY(14px); transition: opacity 700ms ease, transform 900ms var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 150ms); }
-.js .stack__body[data-open] .stack__group { opacity: 1; transform: none; }
+.stack__group + .stack__group { border-top: 1px solid rgba(250, 248, 244, 0.1); }
 
 .stack__group h3 {
   margin: 0;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
 }
-.stack__group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.stack__group li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #D9DCDF; text-wrap: pretty; }
-.stack__group li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 9px; height: 1px; background: var(--on-dark); }
+.stack__group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.stack__group li { max-width: 520px; font-family: var(--hd); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--bone); text-wrap: balance; }
 
-.stack__foot { margin: 0 0 40px; padding-top: 24px; border-top: 1px solid rgba(250, 248, 244, 0.12); font-size: 14px; color: var(--on-dark); }
+/* Revealed in order: each heading, then its lines, one after another. */
+.js .stack__group h3,
+.js .stack__group li { opacity: 0; transform: translateY(14px); transition: opacity 800ms ease, transform 1000ms var(--ease); transition-delay: var(--d, 0ms); }
+.js .stack__body[data-open] .stack__group h3,
+.js .stack__body[data-open] .stack__group li { opacity: 1; transform: none; }
+
+.stack__foot { margin: 0 auto 48px; padding-top: 32px; max-width: 520px; border-top: 1px solid rgba(250, 248, 244, 0.12); font-size: 14px; line-height: 1.7; color: var(--on-dark); }
 .stack__foot a { color: var(--bone); border-bottom: 1px solid rgba(250, 248, 244, 0.35); }
+.js .stack__foot { opacity: 0; transition: opacity 900ms ease; transition-delay: var(--d, 0ms); }
+.js .stack__body[data-open] .stack__foot { opacity: 1; }
 
 /* --------------------------------------------------------------------------
    Video player (same as the Work page)
@@ -543,7 +560,6 @@
    -------------------------------------------------------------------------- */
 
 @media (max-width: 1023px) {
-  .stack__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -577,14 +593,22 @@
   .moves { grid-template-columns: minmax(0, 1fr); padding-bottom: 112px; }
   .close__in { padding: 112px var(--side-pad) 96px; }
   .stack { margin-top: 64px; }
-  .stack__toggle { font-size: 19px; min-height: 76px; }
+  .stack__toggle { font-size: 21px; padding: 40px 0 36px; }
   .stack__arrow { width: 40px; height: 40px; }
-  .stack__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .stack__group { padding: 36px 0; }
+  .stack__group li { font-size: 16px; }
   .reel { padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .open__cue span { animation: none; top: 0; height: 100%; }
-  .js .road__stop, .js .places li, .js .stack__group, .js .stack__body, .film__frame img, .stack__arrow { transition-duration: 1ms; transition-delay: 0ms; }
+  .stack__toggle[aria-expanded="false"] .stack__arrow { animation: none; }
+  .js .road__stop, .js .places li, .js .stack__group h3, .js .stack__group li, .js .stack__foot, .js .stack__body, .film__frame img, .stack__arrow { transition-duration: 1ms; transition-delay: 0ms; }
   .road__dot { transition: none; }
 }
+
+/* The close sits on one centred axis, so the button and the value stack line up. */
+.close__in { align-items: center; text-align: center; }
+.close__lede { margin-left: auto; margin-right: auto; }
+.close__cta { justify-content: center; }
+.close .wwa-h { margin-left: auto; margin-right: auto; }
