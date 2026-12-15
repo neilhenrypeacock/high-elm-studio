@@ -1,0 +1,41 @@
+name: Leak alarm
+
+# Checks new changes for passwords and API keys saved by mistake.
+# If it finds one, the run fails (red cross) and GitHub emails Neil.
+# The secret itself is hidden in the log (--redact).
+# Runs on every pull request, plus once a week over the last 8 days of changes
+# (that catches anything saved straight to main without a pull request).
+# Only text and code files are checked, so photos and videos are never downloaded.
+# Added 15 Dec 2026 (security review).
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 3 * * 1' # Mondays 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:limit=2m
+
+      - name: Get gitleaks
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
+
+      - name: Check for leaked passwords and keys
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ -n "$BASE" ]; then RANGE="$BASE..$HEAD"; else RANGE="--since=8.days.ago HEAD"; fi
+          FILES=":(glob)**/*.js :(glob)**/*.ts :(glob)**/*.tsx :(glob)**/*.jsx :(glob)**/*.mjs :(glob)**/*.cjs :(glob)**/*.py :(glob)**/*.json :(glob)**/*.md :(glob)**/*.html :(glob)**/*.yml :(glob)**/*.yaml :(glob)**/.env* :(glob)**/*.env :(glob)**/*.toml :(glob)**/*.txt :(glob)**/*.sh :(glob)**/*.gs :(glob)**/*.sql :(glob)**/*.ini :(glob)**/*.cfg :(glob)**/*.csv :(glob)**/.npmrc :(glob)**/*.pem :(glob)**/*.key :(glob)**/*-cred :(glob)**/.*cred*"
+          ./gitleaks git --redact --no-banner --verbose --log-opts="$RANGE -- $FILES" .
