@@ -34,12 +34,18 @@
 
       root.innerHTML = `<style>
         :host{all:initial}
-        a.lg{position:fixed;top:24px;left:32px;z-index:120;display:flex;align-items:center;gap:5px;color:#fff;text-decoration:none;mix-blend-mode:difference;line-height:1}
-        a.lg img.lk{display:block;height:38px;width:auto}
-        @media (max-width:720px){a.lg img.lk{height:32px}}
-        a.lg,button.b{transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1),border-color .4s ease,padding .5s cubic-bezier(.16,1,.3,1)}
-        :host([pre]:not([open])) a.lg,:host([pre]:not([open])) button.b{opacity:0;transform:translateY(-10px);pointer-events:none}
-        @media (max-width:720px){a.lg{left:20px;top:22px;font-size:19px}}
+        /* Logo (16 Dec 2026): painted leaf + hand-lettered name. The leaf keeps its
+           own colours; only the name flips colour (difference blend) over light
+           sections, so they are two fixed pieces. --b = leaf body (pairing rule). */
+        :host{--b:35.5px}
+        a.lf,a.lg{position:fixed;top:24px;z-index:120;display:block;text-decoration:none;line-height:0}
+        a.lf{left:32px}
+        a.lf img{display:block;height:calc(var(--b) * 1.0707);width:auto}
+        a.lg{left:calc(32px + var(--b) * 0.6889 + var(--b) * 0.232);top:calc(24px + var(--b) * 0.3016);mix-blend-mode:difference}
+        a.lg img.wm{display:block;height:calc(var(--b) * 0.5616);width:auto}
+        @media (max-width:720px){:host{--b:30px}a.lf{left:20px;top:22px}a.lg{left:calc(20px + var(--b) * 0.6889 + var(--b) * 0.232);top:calc(22px + var(--b) * 0.3016)}}
+        a.lf,a.lg,button.b{transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1),border-color .4s ease,padding .5s cubic-bezier(.16,1,.3,1)}
+        :host([pre]:not([open])) a.lf,:host([pre]:not([open])) a.lg,:host([pre]:not([open])) button.b{opacity:0;transform:translateY(-10px);pointer-events:none}
         button.b{position:fixed;top:20px;right:28px;z-index:120;height:40px;padding:0 16px 0 18px;border-radius:20px;border:1px solid rgba(255,255,255,0.45);background:transparent;mix-blend-mode:difference;cursor:pointer;display:flex;align-items:center;gap:12px;color:#fff;font:500 11px/1 'Plus Jakarta Sans','Helvetica Neue',sans-serif;letter-spacing:.2em;text-transform:uppercase;transition:border-color .4s ease,padding .5s cubic-bezier(.16,1,.3,1)}
         button.b:hover{border-color:#fff;padding:0 18px 0 22px}
         button.b .lines{display:flex;flex-direction:column;align-items:flex-end;gap:4px;width:16px}
@@ -70,7 +76,7 @@
         @media (max-height:620px),(max-width:720px) and (max-height:760px){.t{display:none}}
         @media (prefers-reduced-motion:reduce){.o,.row,.f{transition:none}}
       </style>
-      <a class="lg" href="/" aria-label="High Elm Studio, home"><img class="lk" src="/assets/brand/high-elm-lockup-flat-white.svg" alt="" width="146" height="38"></a>
+      <a class="lf" href="/" aria-label="High Elm Studio, home"><img src="/assets/brand/leaf-painted-dark-bg.webp" alt="" width="240" height="373"></a><a class="lg" href="/" tabindex="-1" aria-hidden="true"><img class="wm" src="/assets/brand/wordmark-white.svg" alt="" width="2711" height="445"></a>
       <button class="b" aria-label="Open menu" aria-expanded="false"><span class="lbl"><b>Menu</b><b>Close</b></span><span class="lines"><span></span><span></span></span></button>
       <div class="o" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true"><div class="in">
         <span></span>
