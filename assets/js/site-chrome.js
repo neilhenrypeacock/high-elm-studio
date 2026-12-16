@@ -35,9 +35,8 @@
       root.innerHTML = `<style>
         :host{all:initial}
         a.lg{position:fixed;top:24px;left:32px;z-index:120;display:flex;align-items:center;gap:5px;color:#fff;text-decoration:none;mix-blend-mode:difference;line-height:1}
-        a.lg svg{display:block}
-        a.lg img.wm{display:block;height:26px;width:auto}
-        @media (max-width:720px){a.lg svg{width:14px;height:24px}a.lg img.wm{height:23px}}
+        a.lg img.lk{display:block;height:38px;width:auto}
+        @media (max-width:720px){a.lg img.lk{height:32px}}
         a.lg,button.b{transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1),border-color .4s ease,padding .5s cubic-bezier(.16,1,.3,1)}
         :host([pre]:not([open])) a.lg,:host([pre]:not([open])) button.b{opacity:0;transform:translateY(-10px);pointer-events:none}
         @media (max-width:720px){a.lg{left:20px;top:22px;font-size:19px}}
@@ -71,7 +70,7 @@
         @media (max-height:620px),(max-width:720px) and (max-height:760px){.t{display:none}}
         @media (prefers-reduced-motion:reduce){.o,.row,.f{transition:none}}
       </style>
-      <a class="lg" href="/" aria-label="High Elm Studio, home"><svg width="16" height="27" viewBox="0 0 60 100" aria-hidden="true"><path d="M30,4 Q42,9 50,20 Q58,32 59,47 Q60,62 55,74 Q48,86 30,93 Q12,86 5,74 Q0,62 1,47 Q2,32 10,20 Q18,9 30,4Z" fill="#fff"></path><g stroke="#000" stroke-linecap="round"><line x1="30" y1="5" x2="30" y2="92" stroke-width="2.4"></line><g stroke-width="1.5"><line x1="30" y1="25" x2="44" y2="32"></line><line x1="30" y1="40" x2="49" y2="48"></line><line x1="30" y1="55" x2="50" y2="62"></line><line x1="30" y1="70" x2="46" y2="76"></line><line x1="30" y1="25" x2="16" y2="32"></line><line x1="30" y1="40" x2="11" y2="48"></line><line x1="30" y1="55" x2="10" y2="62"></line><line x1="30" y1="70" x2="14" y2="76"></line></g></g></svg><img class="wm" src="/assets/brand/wordmark-white.svg" alt="" width="142" height="26"></a>
+      <a class="lg" href="/" aria-label="High Elm Studio, home"><img class="lk" src="/assets/brand/high-elm-lockup-flat-white.svg" alt="" width="146" height="38"></a>
       <button class="b" aria-label="Open menu" aria-expanded="false"><span class="lbl"><b>Menu</b><b>Close</b></span><span class="lines"><span></span><span></span></span></button>
       <div class="o" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true"><div class="in">
         <span></span>

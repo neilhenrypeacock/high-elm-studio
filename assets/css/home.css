@@ -107,10 +107,12 @@
 }
 
 /* New logo (16 Dec 2026): painted leaf + hand-lettered wordmark artwork.
-   Leaf top meets the tall letters, leaf tip meets the bottom of the g. */
-.hero__mark { --wmh: clamp(30px, 3.4vw, 46px); gap: calc(var(--wmh) * 0.2); align-items: flex-start; }
-.hero__leaf { display: block; height: calc(var(--wmh) * 0.98); width: auto; margin-top: calc(var(--wmh) * 0.06); }
-.hero__wordmark { display: block; height: var(--wmh); width: auto; }
+   Pairing rule (locked 16 Dec): --b is the leaf body height. The name's
+   tall letters measure 0.36 x --b, its middle sits just below the leaf's
+   centre, and the gap is 0.232 x --b. */
+.hero__mark { --b: clamp(32px, 3.6vw, 50px); gap: calc(var(--b) * 0.232); align-items: flex-start; }
+.hero__leaf { display: block; height: calc(var(--b) * 1.0707); width: auto; }
+.hero__wordmark { display: block; height: calc(var(--b) * 0.5616); width: auto; margin-top: calc(var(--b) * 0.3016); }
 
 /* The tagline and the sound button share one quiet voice: the display face,
    sentence case, no tracking to speak of. */
