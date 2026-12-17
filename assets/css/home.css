@@ -13,6 +13,7 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100lvh;
   z-index: 40;
   pointer-events: none;
   mix-blend-mode: difference;
@@ -25,6 +26,7 @@
 .hero {
   position: relative;
   height: 100vh;
+  height: 100svh;
   min-height: 560px;
   background: var(--ink);
   overflow: hidden;
@@ -102,8 +104,9 @@
   gap: 18px;
   opacity: 0;
   transform: translateY(14px);
-  filter: blur(8px);
-  transition: opacity 1600ms ease, transform 1800ms var(--ease), filter 1600ms ease;
+  /* No blur on the way in: a filtered layer over the film is costly on
+     phones and made the painted leaf render with a box behind it in Safari. */
+  transition: opacity 1600ms ease, transform 1800ms var(--ease);
 }
 
 /* New logo (16 Dec 2026): painted leaf + hand-lettered wordmark artwork.
@@ -131,7 +134,7 @@
   transition: opacity 1600ms ease 900ms;
 }
 
-.hero.is-in .hero__mark { opacity: 1; transform: none; filter: blur(0); }
+.hero.is-in .hero__mark { opacity: 1; transform: none; }
 .hero.is-in .hero__line { opacity: 1; }
 
 .hero__sound {
@@ -159,8 +162,6 @@
 
 @media (max-width: 599px) {
   .hero__intro { gap: 18px; }
-  .hero__mark { gap: 14px; }
-  .hero__mark svg { width: 24px; height: 40px; }
   .hero__line, .hero__sound { font-size: 13px; }
   .hero__sound { min-height: 44px; }
 }
@@ -529,7 +530,7 @@
 @media (min-width: 820px) {
   .steps__in     { padding: 0 40px; }
   .steps__track  { height: 480vh; }
-  .steps__sticky { height: 100vh; }
+  .steps__sticky { height: 100vh; height: 100svh; }
   .steps__grid   { gap: 48px 96px; }
   .steps__panels { min-height: 260px; }
 
@@ -1636,7 +1637,7 @@
 
 .press__logos {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 24px;
   margin-top: 80px;
   border-top: 1px solid rgba(250, 248, 244, 0.14);
@@ -1667,32 +1668,34 @@
 
 /* --- Awards wall -------------------------------------------------------- */
 
-.awards { border-top: 1px solid rgba(250, 248, 244, 0.1); padding: 104px 0 128px; }
+/* Press and awards are one section (17 Dec 2026): no rule between them,
+   and the count sits on one line with its label. */
+.awards { padding: 72px 0 128px; }
 .awards__head {
   max-width: var(--container);
   margin: 0 auto;
   padding: 0 var(--side-pad);
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 16px 48px;
+  align-items: baseline;
+  gap: 8px 18px;
 }
 .awards__count {
   margin: 0;
   font-family: var(--hd);
-  font-size: clamp(112px, 15vw, 220px);
-  line-height: 0.8;
+  font-size: clamp(56px, 6vw, 88px);
+  line-height: 0.9;
   letter-spacing: -0.04em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .awards__title {
-  margin: 0 0 10px;
-  max-width: 24ch;
+  margin: 0;
+  max-width: 30ch;
   font-family: var(--hd);
   font-weight: var(--hdw);
-  font-size: clamp(22px, 2.2vw, 32px);
-  line-height: 1.15;
+  font-size: clamp(19px, 1.8vw, 26px);
+  line-height: 1.2;
   color: var(--bone);
 }
 .awards__sub { margin: 0; max-width: 46ch; font-size: 14px; line-height: 1.7; color: var(--on-dark); }
@@ -1745,10 +1748,10 @@
   .press__in { padding: 88px var(--side-pad) 72px; }
   .press__head { margin-bottom: 44px; }
   .press__mark { height: calc(48px / sqrt(var(--r))); }
-  .press__logos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 10px; margin-top: 56px; }
+  .press__logos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; margin-top: 56px; }
   .press__logo { min-height: 64px; padding: 14px 0 6px; }
   .press__lm { height: calc(28px / sqrt(var(--r))); }
-  .awards { padding: 72px 0 88px; }
+  .awards { padding: 48px 0 88px; }
   .awards__rows { margin-top: 48px; gap: 14px; }
   .award { width: 240px; min-height: 210px; padding: 22px; }
   .award__name { font-size: 18px; }
