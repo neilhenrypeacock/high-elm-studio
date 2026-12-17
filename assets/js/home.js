@@ -90,6 +90,28 @@
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const cl = (v) => Math.max(0, Math.min(1, v));
   const isMobile = () => innerWidth < MOBILE;
+  const touch = matchMedia('(pointer: coarse)').matches;
+
+  // A steady viewport. On a phone the browser bar grows and shrinks as you
+  // scroll, which changes innerHeight mid-scroll and made the pinned
+  // sections and the dot field jump. Scroll maths uses the small viewport
+  // (what 100svh is); the field canvas uses the large one. Both are only
+  // measured again when the width changes (a turn of the phone).
+  function vpProbe(unit) {
+    const d = document.createElement('div');
+    d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = 'position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:100vh;height:100' + unit;
+    document.body.appendChild(d);
+    return d;
+  }
+  const vpS = vpProbe('svh'), vpL = vpProbe('lvh');
+  const VP = { w: 0, h: 0, l: 0 };
+  function measureVP() {
+    VP.w = innerWidth;
+    VP.h = vpS.offsetHeight || innerHeight;
+    VP.l = Math.max(VP.h, vpL.offsetHeight || innerHeight);
+  }
+  measureVP();
 
   // Scroll-linked state the canvas field reads.
   const state = { stage: 0, stage2: 0, apP: 0, aiQ: 0, closeP: 0, energy: 0 };
@@ -711,7 +733,7 @@
 
   function tick() {
     raf = null;
-    const vh = innerHeight, sy = scrollY;
+    const vh = VP.h, sy = scrollY;
     if (!reduced) releaseReveals(vh);
     body(vh, sy);
   }
@@ -803,7 +825,9 @@
 
   function settleWho() {
     const g = state.who;
-    if (!g || reduced || settle.busy) return;
+    // On a phone the page never scrolls itself: it fought the thumb and
+    // read as jitter. Touch scrolling keeps its own momentum.
+    if (!g || reduced || touch || settle.busy) return;
     const sy = scrollY, raw = (sy - g.y0) / g.step;
     if (raw < -0.02 || raw > g.n + 0.02) { settle.phase = null; return; }
 
@@ -886,7 +910,7 @@
       else { const k = cl(z); sc = 1 + k * k * 2.4; op = cl(1 - k * 1.7); bl = k * 14; }
       el.style.opacity = op.toFixed(3);
       el.style.transform = 'translateY(calc(-50% + ' + ((z < 0 ? -z * 36 : -z * 18) + (extra || 0)).toFixed(1) + 'px)) scale(' + sc.toFixed(3) + ')';
-      el.style.filter = bl > 0.1 ? 'blur(' + bl.toFixed(1) + 'px)' : 'none';
+      el.style.filter = bl > 0.1 && !touch ? 'blur(' + bl.toFixed(1) + 'px)' : 'none';
       return z;
     };
 
@@ -902,7 +926,7 @@
       el.style.opacity = (op * (0.35 + d * 0.45)).toFixed(3);
       el.style.transform = 'translate(-50%,-50%) translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
       const bl = Math.abs(z) * 5 + (d < 0.6 ? 1 : 0);
-      el.style.filter = bl > 0.2 ? 'blur(' + bl.toFixed(1) + 'px)' : 'none';
+      el.style.filter = bl > 0.2 && !touch ? 'blur(' + bl.toFixed(1) + 'px)' : 'none';
       const st = $('i', el); if (st) st.style.transform = 'scaleX(' + ez(sg(tj - 0.06, tj - 0.01)).toFixed(3) + ')';
     });
 
@@ -1046,7 +1070,7 @@
     const loop = (now) => {
       requestAnimationFrame(loop);
 
-      const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
+      const dpr = Math.min(touch ? 1.5 : 2, devicePixelRatio || 1), W = Math.round(VP.w * dpr), H = Math.round(VP.l * dpr);
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
 
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1070,7 +1094,17 @@
       if (!R) return;
       if (best > 0) f = 'hidden';
 
-      if (f !== key) { key = f; t0 = t; fE = 0; P.forEach((p) => { p.sx = p.x; p.sy = p.y; }); }
+      if (f !== key) {
+        // Coming in from off screen, the dots used to rise up through the
+        // copy. Now they open out from the middle of their own frame.
+        const fromOff = key === 'hidden' && f !== 'hidden';
+        const mx = R.left + R.width / 2, my = R.top + R.height / 2;
+        key = f; t0 = t; fE = 0;
+        P.forEach((p) => {
+          if (fromOff) { p.x = mx + (p.rx - 0.5) * 24; p.y = my + (p.ry - 0.5) * 24; }
+          p.sx = p.x; p.sy = p.y;
+        });
+      }
 
       const tE = Math.min(1, (t - t0) / DUR);
       fE += (tE - fE) * 0.08;
@@ -1328,7 +1362,13 @@
 
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('load', schedule);
-  addEventListener('resize', () => { sizeHero(); mountHeroFilm(); placeCards(); sizeJargon(); schedule(); });
+  // The browser bar showing or hiding fires resize on a phone. Only a real
+  // change of width (or a big change of height on a computer) redoes layout.
+  addEventListener('resize', () => {
+    const wide = innerWidth !== VP.w, tall = !touch && Math.abs(innerHeight - VP.h) > 1;
+    if (!wide && !tall) return;
+    measureVP(); sizeHero(); mountHeroFilm(); placeCards(); sizeJargon(); schedule();
+  });
 
   if (!reduced) setTimeout(prime, 30); else prime();
   schedule();
@@ -1337,7 +1377,7 @@
   // Safety net: catch anything the scroll handler missed.
   setInterval(() => {
     tick();
-    if (!reduced) releaseReveals(innerHeight);
+    if (!reduced) releaseReveals(VP.h);
   }, 1500);
 
   // The dot field runs under reduced motion too. It is a slow, dim backdrop
