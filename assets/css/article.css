@@ -607,3 +607,12 @@ html:not(.js) .orbit__list { margin: 0; padding: 0 12px; list-style: none; color
 .art-page .signoff .signoff__name { font-family: var(--hd); font-size: 26px; line-height: 1.3; color: var(--ink); }
 .art-page .signoff .signoff__mail { margin-top: 14px; font-size: 15px; }
 .art-page .signoff .signoff__mail a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* Captions always sit under the photo, never on it (Neil, 18 Dec 2026). */
+.art .bleed { height: auto; min-height: 0; overflow: visible; background: none; }
+.art .bleed::after { display: none; }
+.art .bleed__img { display: block; width: 100%; height: min(80svh, 720px); min-height: 380px; object-fit: cover; }
+.art .bleed__cap { position: static; max-width: var(--container); margin: 12px auto 0; padding: 0 var(--side-pad); text-align: right; font-size: 13px; color: var(--muted); text-shadow: none; }
+.art .framed--over figcaption { position: static; margin-top: 12px; text-align: right; color: var(--muted); text-shadow: none; }
+@media (max-width: 819px) { .art .bleed { height: auto; min-height: 0; } .art .bleed__img { height: min(60svh, 420px); min-height: 280px; } }
+.art .bleed--yacht, .art .bleed--fjord { aspect-ratio: auto; max-height: none; }
