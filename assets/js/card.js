@@ -188,7 +188,8 @@
     });
     var total = 0;
     plan.forEach(function (pl) { total += pl[1] ? pl[1].length * pl[2] + 900 : 900; });
-    var k = Math.min(1, (D * 600 - t) / total);
+    /* On the line-drawing page the words keep a reading pace: the last one lands a little over half way through. */
+    var k = LINES ? Math.max(0.8, Math.min(2.4, (D * 560 - t) / total)) : Math.min(1, (D * 600 - t) / total);
     plan.forEach(function (pl) {
       if (!pl[1]) { pl[0].style.setProperty('--d', Math.round(t) + 'ms'); return; }
       pl[1].forEach(function (w, i) { w.style.setProperty('--d', Math.round(t + i * pl[2] * k) + 'ms'); });
@@ -673,6 +674,9 @@
     raf: 0, beat: 0, elapsed: 0, last: 0, playing: true, P: null, col: null,
     start: function () {
       this.P = null; this.last = 0; this.play(true);
+      /* Let the browser see the first slide hidden before it is shown, so its words arrive one by one too. */
+      beatEls.forEach(function (e) { e.classList.remove('is-on'); });
+      void film.offsetWidth;
       this.go(0);
       cancelAnimationFrame(this.raf);
       this.raf = requestAnimationFrame(this.tick.bind(this));
@@ -969,7 +973,7 @@
     var lastF = 0;
     setInterval(function () {
       var f = Film.frames || 0, fps = f - lastF; lastF = f;
-      dbg.textContent = 'v15  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
+      dbg.textContent = 'v16  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
         '\n' + (Film.err || 'no errors') + '\n' + window.innerWidth + 'x' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) +
         '\n' + navigator.userAgent.replace(/^.*?\((.*?)\).*$/, '$1').slice(0, 44);
     }, 1000);
