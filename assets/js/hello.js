@@ -134,6 +134,7 @@
   const sent = $('#sent');
   if (!form) return;
 
+  const isLetter = !!$('#interlude');
   const INBOX = (window.HES && window.HES.leadInbox) || 'neil@highelmstudio.com';
 
   form.addEventListener('submit', (e) => {
@@ -142,7 +143,7 @@
     const name = form.name.value.trim();
     const email = form.email.value.trim();
     if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      err.textContent = 'Please add your name and a valid email address so I can reply.';
+      err.textContent = 'Please add your name and a valid email address so ' + (isLetter ? 'I' : 'Neil') + ' can reply.';
       err.hidden = false;
       (!name ? form.name : form.email).focus();
       return;
@@ -153,7 +154,7 @@
       name,
       email,
       company: form.company.value.trim(),
-      message: ['From the business card page (/hello/).', msg, phone ? 'Phone: ' + phone : ''].filter(Boolean).join('\n\n')
+      message: ['From the business card page (' + location.pathname + ').', msg, phone ? 'Phone: ' + phone : ''].filter(Boolean).join('\n\n')
     };
 
     const submit = window.HES && window.HES.submitLead
@@ -173,7 +174,7 @@
         sent.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
       })
       .catch(() => {
-        err.innerHTML = 'Something went wrong sending that. Please email <a href="mailto:' + INBOX + '">' + INBOX + '</a> and I’ll pick it up.';
+        err.innerHTML = 'Something went wrong sending that. Please email <a href="mailto:' + INBOX + '">' + INBOX + '</a>' + (isLetter ? ' and I’ll pick it up.' : ' and Neil will pick it up.');
         err.hidden = false;
       })
       .finally(() => { send.disabled = false; });
