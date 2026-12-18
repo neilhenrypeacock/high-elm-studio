@@ -134,7 +134,7 @@
   const sent = $('#sent');
   if (!form) return;
 
-  const isLetter = !!$('#interlude');
+  const isLetter = !!$('#interlude') || !!$('#v-contact');
   const INBOX = (window.HES && window.HES.leadInbox) || 'neil@highelmstudio.com';
 
   form.addEventListener('submit', (e) => {
@@ -181,6 +181,67 @@
   });
 })();
 
+/* Two views (?review shows everything at once, for /hello/compare/). */
+(function () {
+  'use strict';
+  const arrive = document.getElementById('arrive');
+  const bar = document.getElementById('bar');
+  const views = { welcome: document.getElementById('v-welcome'), contact: document.getElementById('v-contact') };
+  if (!arrive || !bar || !views.welcome || !views.contact) return;
+  const body = document.body;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const video = () => arrive.querySelector('video');
+
+  if (/[?&]review\b/.test(location.search)) {
+    Object.values(views).forEach((v) => { v.hidden = false; v.classList.add('is-in'); });
+    return;
+  }
+
+  let current = 'home';
+  function show(name, instant) {
+    if (!views[name]) name = 'home';
+    if (name === current) return;
+    const fade = instant || reduced ? 0 : 700;
+    const from = current;
+    current = name;
+    const out = from === 'home' ? arrive : views[from];
+    if (out) { out.classList.add('is-leaving'); out.classList.remove('is-in'); }
+    setTimeout(() => {
+      if (from === 'home') { arrive.hidden = true; arrive.classList.remove('is-leaving'); if (video()) video().pause(); }
+      else views[from].hidden = true;
+      body.classList.toggle('at-home', name === 'home');
+      scrollTo(0, 0);
+      if (name === 'home') {
+        bar.classList.remove('is-in'); bar.hidden = true;
+        arrive.hidden = false;
+        const v = video(); if (v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        return;
+      }
+      bar.hidden = false;
+      bar.querySelectorAll('[data-open]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.open === name)));
+      const view = views[name];
+      view.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => { view.classList.add('is-in'); bar.classList.add('is-in'); }));
+      dispatchEvent(new Event('scroll'));
+    }, fade);
+  }
+
+  body.classList.add('at-home');
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-open]');
+    if (!a) return;
+    e.preventDefault();
+    const name = a.dataset.open;
+    if (name === current) { scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); return; }
+    history.pushState(null, '', name === 'home' ? location.pathname : '#' + name);
+    show(name);
+    if (window.umami) umami.track('Card page: ' + name);
+  });
+  addEventListener('popstate', () => show(location.hash.slice(1) || 'home'));
+  const start = location.hash.slice(1);
+  if (views[start]) show(start, true);
+})();
+
 /* Review mode (?review): small codes on each section, so Neil can give
    feedback as "A3" or "B6". Used by /hello/compare/. Costs nothing otherwise. */
 (function () {
@@ -193,7 +254,7 @@
        ['.letter > .sec:nth-of-type(5)', 'B7'], ['.letter > .sec:nth-of-type(5) .photo', 'B8'],
        ['.letter > .sec:nth-of-type(6)', 'B9'], ['#talk', 'B10'], ['.end', 'B11']]
     : [['.arrive', 'A1'], ['#meet', 'A2'], ['.meet__photo', 'A3'], ['.facts', 'A4'], ['.press', 'A5'],
-       ['.do', 'A6'], ['.how', 'A7'], ['.stack', 'A8'], ['#talk', 'A9'], ['.end', 'A10']];
+       ['.do', 'A6'], ['.how', 'A7'], ['.stack', 'A8'], ['.contact', 'A9'], ['#talk', 'A10'], ['.end', 'A11']];
   if (!letter) document.querySelectorAll('#deck .card').forEach((c, i) => map.push([c, 'A8.' + (i + 1)]));
 
   const css = document.createElement('style');

@@ -468,3 +468,116 @@
 @media (prefers-reduced-motion: reduce) {
   .interlude__line .w { opacity: 1; }
 }
+
+/* ==========================================================================
+   Two buttons (18 Dec 2026): Welcome and Contact details
+   ========================================================================== */
+.arrive__go {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(36px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 12px;
+  width: min(100% - var(--pad) * 2, 360px);
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: rise 1400ms var(--ease) 1700ms forwards;
+}
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+.go--solid { background: var(--bone); color: var(--ink); }
+.go--solid:hover { background: #fff; color: var(--ink); }
+.go--line { border: 1px solid rgba(250, 248, 244, 0.6); color: var(--bone); background: rgba(12, 21, 32, 0.2); }
+.go--line:hover { border-color: var(--bone); color: var(--bone); }
+
+/* Leaving the arrival, and a view fading in */
+.arrive { transition: opacity 700ms ease; }
+.arrive.is-leaving { opacity: 0; }
+.view { opacity: 0; transition: opacity 900ms ease; }
+.view.is-in { opacity: 1; }
+.hello.at-home .end { display: none; }
+
+/* Top bar inside a view */
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(10px + env(safe-area-inset-top)) var(--pad) 10px;
+  background: rgba(12, 21, 32, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.bar[hidden] { display: none; }
+.bar.is-in { opacity: 1; }
+.bar__home { display: flex; align-items: flex-start; gap: 5px; min-height: 44px; padding-top: 10px; }
+.bar__home img:first-child { height: 23px; width: auto; }
+.bar__home img:last-child { height: 12px; width: auto; margin-top: 6px; }
+.bar__tabs { display: flex; gap: 4px; }
+.bar__tabs a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--on-dark-lo);
+  transition: background 300ms ease, color 300ms ease;
+}
+.bar__tabs a[aria-current="true"] { background: rgba(250, 248, 244, 0.12); color: var(--bone); }
+.view > .sec:first-child { padding-top: 136px; }
+
+/* Contact details */
+.clist { list-style: none; margin: 40px 0 0; padding: 0; }
+.clist li { border-top: 1px solid var(--hair); }
+.clist li:last-child { border-bottom: 1px solid var(--hair); }
+.clist a {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  color: var(--ink);
+}
+.clist span { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.clist b { font-weight: 400; font-size: 16px; overflow-wrap: anywhere; }
+.clist i { font-style: normal; color: var(--muted); transition: transform 400ms var(--ease); }
+.clist a:hover i { transform: translateX(4px); }
+
+.save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: 28px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bone);
+  font-size: 15px;
+}
+.save:hover { color: var(--bone); }
+.contact__where { margin-top: 18px !important; text-align: center; font-size: 13px !important; color: var(--muted) !important; letter-spacing: 0.06em; }
+.talk { padding-top: 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arrive__go { animation: none; opacity: 1; transform: none; }
+  .arrive, .view, .bar { transition: none; }
+}
