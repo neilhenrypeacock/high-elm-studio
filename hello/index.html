@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/card.css">
+<link rel="stylesheet" href="/assets/css/card.css?v=6">
 <link rel="preload" as="image" href="/assets/images/candide-ai/neil.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
@@ -117,44 +117,97 @@
   </div>
 </div>
 
-<!-- 03 Start here: tap-through screens over colour and the dot field -->
+<!-- 03 Start here: a story that plays by itself, over colour and the dot field -->
 <section class="cp-film" id="film" aria-label="Start here" aria-roledescription="slideshow" hidden>
   <canvas class="cp-film__bg" aria-hidden="true"></canvas>
   <div class="cp-film__grain" aria-hidden="true"></div>
   <canvas class="cp-film__dots" aria-hidden="true"></canvas>
 
   <!-- Tap zones: the left third goes back, the rest goes on. -->
-  <button class="cp-tap cp-tap--back" type="button" data-step="-1" aria-label="Previous screen"></button>
-  <button class="cp-tap cp-tap--next" type="button" data-step="1" aria-label="Next screen"><span class="cp-tap__glow" aria-hidden="true"></span><span class="cp-tap__hint" aria-hidden="true">Tap</span></button>
+  <button class="cp-tap cp-tap--back" type="button" data-step="-1" aria-label="Previous chapter"></button>
+  <button class="cp-tap cp-tap--next" type="button" data-step="1" aria-label="Next chapter"></button>
 
-  <div class="cp-film__beats" aria-live="polite">
-    <div class="cp-beat cp-beat--welcome" data-beat="0"><p class="cp-beat__h" data-type>Welcome to High Elm Studio.</p><p class="cp-beat__k">For luxury travel brands</p></div>
-    <div class="cp-beat cp-beat--list" data-beat="1">
-      <p class="cp-beat__h">We market luxury travel brands.</p>
-      <ul class="cp-places cp-places--col"><li>Strategy</li><li>Film and video production</li><li>Cinematography and photography</li><li>Paid media</li><li>SEO</li><li>Website design and development</li><li>Email marketing</li></ul>
-    </div>
-    <div class="cp-beat" data-beat="2"><p class="cp-beat__h">We tell your story.</p><p class="cp-beat__s">We understand what makes you unique, then share that story with the right people at the right moments.</p></div>
-    <div class="cp-beat cp-beat--three" data-beat="3">
-      <p class="cp-beat__h"><span>Find.</span> <span>Win.</span> <span>Keep.</span></p>
-      <p class="cp-beat__s">A knowledge loop that keeps finding, winning and keeping your ideal clients and guests, over months and years.</p>
-    </div>
-    <div class="cp-beat" data-beat="4"><p class="cp-beat__h">Then we build the systems that carry it.</p><p class="cp-beat__s">Websites, enquiry journeys, email and the data behind them.</p></div>
-    <div class="cp-beat" data-beat="5"><p class="cp-beat__h">We build secure, independent codebases for brands.</p><p class="cp-beat__s">Yours to own, for long-term value and security.</p></div>
-    <div class="cp-beat" data-beat="6"><p class="cp-beat__k">Founder&rsquo;s story &middot; Neil Peacock</p><p class="cp-beat__h">I grew up on a farm in rural Norfolk.</p><p class="cp-beat__s">Surrounded by books, films, and the daily work with my brother and our dogs.</p></div>
-    <div class="cp-beat" data-beat="7"><p class="cp-beat__h">Six years at Black Tomato.</p><p class="cp-beat__s">One of the world&rsquo;s most renowned experiential luxury travel agencies.</p></div>
-    <div class="cp-beat" data-beat="8"><p class="cp-beat__h">Then I travelled the globe.</p><p class="cp-beat__s">Working with influential inbound travel agencies and specialist operators, festivals and retreats, alongside figures such as Gabor Mat&eacute; and Esther Perel.</p></div>
-    <div class="cp-beat cp-beat--list" data-beat="9">
-      <p class="cp-beat__h">Twelve years of work across</p>
-      <ul class="cp-places"><li>the UK</li><li>the Netherlands</li><li>Portugal</li><li>France</li><li>Indonesia</li><li>Japan</li><li class="cp-places__last">and now South Africa.</li></ul>
-    </div>
-    <div class="cp-beat" data-beat="10"><p class="cp-beat__h">Now I&rsquo;m based in Cape Town.</p><p class="cp-beat__s">Looking for long-term partnerships with unique luxury tourism, travel and hospitality brands across South Africa and the African continent.</p></div>
-    <div class="cp-beat cp-beat--end" data-beat="11">
-      <p class="cp-beat__h">Let&rsquo;s talk.</p>
-      <div class="cp-beat__go">
-        <button class="cp-btn cp-btn--solid" type="button" data-open="contact">Contact details</button>
+  <!-- The story. It plays by itself: each chapter holds for fifteen
+       seconds, its lines arriving one at a time, then the page turns. -->
+  <div class="cp-film__beats">
+    <article class="cp-beat cp-ch">
+      <p class="cp-ch__k"><span>High Elm Studio</span><span class="cp-ch__n">01 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">Welcome.</p>
+      <p class="cp-ln">Our work is devoted to the places people travel a long way to find,</p>
+      <p class="cp-ln">and never quite leave behind.</p>
+    </article>
+    <article class="cp-beat cp-ch">
+      <p class="cp-ch__k"><span>One &middot; What we do</span><span class="cp-ch__n">02 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">We market luxury travel brands.</p>
+      <p class="cp-ln">Some places stay with people for the rest of their lives.</p>
+      <p class="cp-ln">Our work is to make sure the right people find those places, and that finding them feels as exciting and easy as arriving does.</p>
+    </article>
+    <article class="cp-beat cp-ch cp-ch--list">
+      <p class="cp-ch__k"><span>Two &middot; The craft</span><span class="cp-ch__n">03 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">Everything a brand needs, made under one roof.</p>
+      <p class="cp-ln">Marketing &amp; Sales Strategy</p>
+      <p class="cp-ln">AI Strategy &amp; Implementation</p>
+      <p class="cp-ln">Film and Video Production</p>
+      <p class="cp-ln">Paid Media</p>
+      <p class="cp-ln">Social Media</p>
+      <p class="cp-ln">SEO &amp; PPC</p>
+      <p class="cp-ln">Press &amp; PR</p>
+      <p class="cp-ln">Website Design &amp; Development</p>
+      <p class="cp-ln">Email Marketing</p>
+      <p class="cp-ln">Graphic Design</p>
+      <p class="cp-ln">Copy Writing</p>
+    </article>
+    <article class="cp-beat cp-ch">
+      <p class="cp-ch__k"><span>Three &middot; The story</span><span class="cp-ch__n">04 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">We tell your story.</p>
+      <p class="cp-ln">We begin with questions, then by listening. We do this until you feel understood.</p>
+      <p class="cp-ln">Then we seek those you will resonate with, those who you can inspire and those you can help.</p>
+      <p class="cp-ln">We seek them in the places and in the moments in which they are ready to receive you.</p>
+    </article>
+    <article class="cp-beat cp-ch">
+      <p class="cp-ch__k"><span>Four &middot; The loop</span><span class="cp-ch__n">05 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">Find. Win. Keep.</p>
+      <p class="cp-ln">A great story is told more than once.</p>
+      <p class="cp-ln">So we build a loop that keeps learning: who came, what moved them, what brought them back.</p>
+      <p class="cp-ln">Month after month,</p>
+      <p class="cp-ln">year after year,</p>
+      <p class="cp-ln">it finds, learns, wins and keeps the clients and guests you most want.</p>
+    </article>
+    <article class="cp-beat cp-ch">
+      <p class="cp-ch__k"><span>Five &middot; Built to last</span><span class="cp-ch__n">06 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">What we build is yours.</p>
+      <p class="cp-ln">Secure, independent code that belongs to your brand.</p>
+      <p class="cp-ln">Made to keep its value, and keep you safe in an ever changing digital landscape, for years to come.</p>
+    </article>
+    <article class="cp-beat cp-ch">
+      <p class="cp-ch__k"><span>The founder &middot; Neil Peacock</span><span class="cp-ch__n">07 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">I grew up on High Elm Farm.</p>
+      <p class="cp-ln">There was a loving family, endless animals and adventure, books and films, my brother, our dogs, and the work of each day. It is where I learned to notice things.</p>
+      <p class="cp-ln">It&rsquo;s without doubt, the most important thing I wish to share.</p>
+    </article>
+    <article class="cp-beat cp-ch">
+      <p class="cp-ch__k"><span>The founder &middot; Neil Peacock</span><span class="cp-ch__n">08 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">Before High Elm Studio there was six years at Black Tomato and a global experiment.</p>
+      <p class="cp-ln">One of the most renowned names in experiential luxury travel.</p>
+      <p class="cp-ln">After that I went to see the world for myself, working with inbound agencies, specialist operators, festivals and retreats, alongside people such as Gabor Mat&eacute; and Esther Perel.</p>
+    </article>
+    <article class="cp-beat cp-ch cp-ch--list">
+      <p class="cp-ch__k"><span>The founder &middot; Neil Peacock</span><span class="cp-ch__n">09 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">Twelve years of work, in six countries.</p>
+      <p class="cp-ln">The UK. The Netherlands. Portugal.</p>
+      <p class="cp-ln">France. Indonesia.</p>
+      <p class="cp-ln cp-ln--lead">And now South Africa.</p>
+    </article>
+    <article class="cp-beat cp-ch cp-beat--end">
+      <p class="cp-ch__k"><span>The founder &middot; Neil Peacock</span><span class="cp-ch__n">10 / 10</span></p>
+      <p class="cp-ln cp-ln--lead">How we can help.</p>
+      <p class="cp-ln">I am looking for a few long-term partnerships with luxury tourism, travel and hospitality brands, across South Africa and the African continent.</p>
+      <p class="cp-ln">If you would like to see what working together looks like&hellip;</p>
+      <div class="cp-ln cp-beat__go">
+        <button class="cp-btn cp-btn--solid" type="button" data-open="contact">Get in touch</button>
         <a class="cp-btn cp-btn--line" href="/">Visit highelmstudio.com</a>
       </div>
-    </div>
+    </article>
   </div>
 
   <!-- Top: progress, the site, the menu -->
@@ -168,8 +221,8 @@
 
   <!-- Bottom: back and forward -->
   <div class="cp-film__nav">
-    <button class="cp-arrow cp-arrow--back" type="button" data-step="-1" aria-label="Previous screen"></button>
-    <span class="cp-count" aria-hidden="true"><b>1</b> / 12</span>
+    <button class="cp-arrow cp-arrow--back" type="button" data-step="-1" aria-label="Previous chapter"></button>
+    <button class="cp-play" type="button" data-play aria-label="Pause the story">Pause</button>
     <button class="cp-arrow cp-arrow--next" type="button" data-step="1" aria-label="Next screen"></button>
   </div>
 
@@ -185,6 +238,6 @@
 </main>
 
 <script src="/assets/js/lead.js" defer></script>
-<script src="/assets/js/card.js" defer></script>
+<script src="/assets/js/card.js?v=6" defer></script>
 </body>
 </html>

@@ -25,6 +25,7 @@
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+  height: 100vh;
   height: 100svh;
 }
 .cp em, .cp i { font-style: normal; }
@@ -67,17 +68,17 @@
 
 .cp-arrive {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 0 24px calc(28px + var(--cp-safe));
 }
-.cp-arrive__bg, .cp-arrive__scrim { position: absolute; inset: 0; }
+.cp-arrive__bg, .cp-arrive__scrim { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
 .cp-arrive__bg { overflow: hidden; }
 .cp-arrive__poster, .cp-arrive__film {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -97,6 +98,7 @@
 
 .cp-arrive__mark {
   position: relative;
+  margin-top: 30vh;
   margin-top: 30svh;
   display: flex;
   flex-direction: column;
@@ -138,11 +140,11 @@
 
 /* --- 02 Contact: the floating card ---------------------------------------- */
 
-.cp-sheet { position: fixed; inset: 0; z-index: 20; }
+.cp-sheet { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; }
 .cp-sheet[hidden] { display: none; }
 .cp-sheet__shade {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   background: rgba(12, 21, 32, 0.45);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -154,6 +156,7 @@
   left: 10px; right: 10px; bottom: calc(10px + var(--cp-safe));
   max-width: 460px;
   margin: 0 auto;
+  max-height: calc(100vh - 40px);
   max-height: calc(100svh - 40px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -278,24 +281,21 @@
 
 /* --- 03 Meet Neil: the film ------------------------------------------------ */
 
-.cp-film { --fg: 250, 248, 244; position: fixed; inset: 0; z-index: 10; background: #1E3442; color: rgb(var(--fg)); opacity: 0; transition: opacity 1000ms var(--cp-ease); }
+.cp-film { --fg: 250, 248, 244; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; background: #1E3442; color: rgb(var(--fg)); opacity: 0; transition: opacity 1000ms var(--cp-ease); }
 .cp-film.is-light { --fg: 12, 21, 32; }
-.cp-film__bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cp-film__bg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
 /* A faint paper grain over the colour, so it feels made rather than flat. */
 .cp-film__grain {
   position: absolute;
-  inset: -50%;
-  opacity: 0.16;
-  mix-blend-mode: soft-light;
+  top: 0; right: 0; bottom: 0; left: 0;
+  opacity: 0.07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: cp-grain 9s steps(6) infinite;
   pointer-events: none;
 }
-@keyframes cp-grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } 100% { transform: translate(0, 0); } }
 .cp-film[hidden] { display: none; }
 .cp-film.is-open { opacity: 1; }
 
-.cp-film__dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cp-film__dots { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
 
 .cp-film__beats { position: absolute; left: 0; right: 0; top: 96px; bottom: calc(96px + var(--cp-safe)); pointer-events: none; }
 .cp-beat {
@@ -406,8 +406,7 @@
 .cp-film__top { position: absolute; left: 0; right: 0; top: 0; padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 0; }
 .cp-segs { display: flex; gap: 4px; }
 .cp-segs i { flex: 1; height: 2px; border-radius: 2px; background: rgba(var(--fg), 0.2); overflow: hidden; position: relative; }
-.cp-segs i::after { content: ''; position: absolute; inset: 0; background: rgb(var(--fg)); transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--cp-ease); }
-.cp-segs i.is-done::after { transform: scaleX(1); }
+.cp-segs i b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgb(var(--fg)); }
 .cp-film__row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
 .cp-film__site { display: inline-flex; align-items: center; gap: 8px; color: rgba(var(--fg), 0.85); font-size: 12px; letter-spacing: 0.04em; text-decoration: none; }
 .cp-film__site img { width: 14px; height: auto; }
@@ -417,8 +416,6 @@
   border: 1px solid rgba(var(--fg), 0.45);
   border-radius: 999px;
   background: rgba(var(--fg), 0.06);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
   color: rgb(var(--fg));
   font: 500 11px/1 'Plus Jakarta Sans', sans-serif;
   letter-spacing: 0.18em;
@@ -437,7 +434,8 @@
   justify-content: space-between;
   padding: 0 16px;
 }
-.cp-count { font-size: 12px; letter-spacing: 0.12em; color: rgba(var(--fg), 0.55); }
+.cp-play { border: 0; background: none; padding: 12px 16px; font: 500 11px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(var(--fg), 0.6); cursor: pointer; }
+.cp-film.is-last .cp-play { visibility: hidden; }
 .cp-count b { font-weight: 500; color: rgb(var(--fg)); }
 .cp-arrow {
   position: relative;
@@ -458,7 +456,7 @@
 
 .cp-menu {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -492,15 +490,77 @@
   .cp-arrive { padding-bottom: 56px; }
   .cp-arrive__word { width: 320px; }
   .cp-arrive__line { font-size: 20px; }
-  .cp-sheet__card { bottom: 50%; transform: translateY(calc(50% + 40px)); max-height: calc(100svh - 80px); }
+  .cp-sheet__card { bottom: 50%; transform: translateY(calc(50% + 40px)); max-height: calc(100vh - 80px); max-height: calc(100svh - 80px); }
   .cp-sheet.is-open .cp-sheet__card { transform: translateY(50%); }
   .cp-film__beats { bottom: 140px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cp *, .cp *::before, .cp *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+  /* Reduce Motion on the phone: nothing moves about, but the gentle fades stay.
+     (Shortening every animation made the looping ones flicker.) */
+  .cp-arrive__poster, .cp-arrive__film, .cp-film__grain { animation: none !important; }
+  .cp-ln { transform: none !important; }
 }
 
 /* On a light screen the end buttons swap to ink. */
 .cp-film.is-light .cp-beat__go .cp-btn--solid { background: var(--cp-ink); color: var(--cp-bone); }
 .cp-film.is-light .cp-beat__go .cp-btn--line { background: transparent; color: var(--cp-ink); border-color: rgba(12, 21, 32, 0.5); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+
+/* --- The story: chapters that read like a page -------------------------------
+   Every chapter is set the same way: its name and number on a hairline at the
+   same height, one larger line, then small prose, all ranged left. */
+
+.cp-film__beats { top: 0; bottom: 0; }
+.cp-ch {
+  left: 32px; right: 32px;
+  top: calc(env(safe-area-inset-top, 0px) + 19vh);
+  max-width: 21em;
+  margin: 0 auto;
+  text-align: left;
+  filter: none;
+  transform: none;
+  transition: opacity 1400ms var(--cp-ease);
+}
+.cp-ch.is-on { transform: none; transition-delay: 500ms; }
+.cp-ch.is-out { filter: none; transform: none; transition: opacity 1000ms var(--cp-ease); }
+.cp-ch__k {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 26px;
+  padding-bottom: 13px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(var(--fg), 0.62);
+  position: relative;
+}
+.cp-ch__n { letter-spacing: 0.14em; color: rgba(var(--fg), 0.42); font-variant-numeric: tabular-nums; }
+/* The hairline draws across slowly, for as long as the chapter is read. */
+.cp-ch__k::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: rgba(var(--fg), 0.3); transform: scaleX(0); transform-origin: left; transition: transform 0ms linear 1000ms; }
+.cp-ch.is-on .cp-ch__k::after { transform: scaleX(1); transition: transform 3200ms var(--cp-ease) 700ms; }
+.cp-ln {
+  margin: 0 0 11px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(var(--fg), 0.76);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 800ms var(--cp-ease), transform 0ms linear 1000ms;
+}
+.cp-ch.is-on .cp-ln { opacity: 1; transform: none; transition: opacity 2200ms var(--cp-ease), transform 2600ms var(--cp-ease); transition-delay: var(--d, 0ms); }
+.cp-ln--lead { margin-bottom: 18px; max-width: 15em; font: 400 22px/1.32 'Tenor Sans', sans-serif; letter-spacing: 0.005em; color: rgb(var(--fg)); }
+.cp-ch--list .cp-ln { margin-bottom: 4px; }
+.cp-ch--list .cp-ln--lead { margin-bottom: 18px; }
+.cp-ch--list .cp-ln + .cp-ln--lead { margin-top: 18px; }
+.cp-ch .cp-beat__go { margin-top: 24px; }
+.cp-tap { top: 84px; bottom: 84px; }
+@media (min-width: 700px) {
+  .cp-ch { top: 24vh; }
+  .cp-ln { font-size: 15px; }
+  .cp-ln--lead { font-size: 26px; }
+}
+
+/* Add ?debug to the address to see what the phone is doing. */
+.cp-debug { position: fixed; left: 8px; bottom: 70px; z-index: 99; padding: 6px 8px; background: rgba(0, 0, 0, 0.75); color: #fff; font: 11px/1.4 monospace; white-space: pre; pointer-events: none; }
