@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hello · High Elm Studio</title>
-<meta name="description" content="High Elm Studio: stories and systems for luxury travel brands. Who we are, what we can do for you, how we work, and a quick way to reach Neil.">
+<meta name="description" content="Neil Peacock, founder of High Elm Studio: stories and systems for luxury travel brands. A short introduction and a quick way to reach Neil.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://highelmstudio.com/hello/">
 <meta property="og:type" content="website">
@@ -27,262 +27,135 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/hello.css">
+<link rel="stylesheet" href="/assets/css/card.css">
+<link rel="preload" as="image" href="/assets/images/candide-ai/neil.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
 </head>
-<body class="hello">
-
-<header class="bar" id="bar" hidden>
-  <a class="bar__home" href="#" data-open="home" aria-label="Back to the start">
-    <img src="/assets/brand/leaf-painted-solid.png" alt="" width="180" height="282">
-    <img src="/assets/brand/wordmark-bone.svg" alt="high elm studio." width="2711" height="445">
-  </a>
-  <nav class="bar__tabs" aria-label="Views">
-    <a href="#welcome" data-open="welcome">Welcome</a>
-    <a href="#contact" data-open="contact">Contact</a>
-  </nav>
-</header>
+<body class="cp">
 
 <main id="main">
 
-<!-- 01 Arrival: the still first, the film fades in behind once the page has loaded -->
-<section class="arrive" id="arrive" aria-label="High Elm Studio">
-  <img class="arrive__poster" id="arrive-poster" src="/assets/video/hero-poster.jpg" alt="" aria-hidden="true" width="1920" height="816" fetchpriority="high" decoding="async">
-  <div class="arrive__scrim" aria-hidden="true"></div>
+<!-- 01 Welcome: the photo first, the film fades in behind once loaded -->
+<section class="cp-arrive" id="arrive" aria-label="Welcome to High Elm Studio">
+  <div class="cp-arrive__bg" aria-hidden="true">
+    <img class="cp-arrive__poster" src="/assets/video/hero-poster.jpg" alt="" width="1920" height="816" fetchpriority="high" decoding="async">
+    <video class="cp-arrive__film" id="arrive-film" muted playsinline loop preload="none" poster="/assets/video/hero-poster.jpg">
+      <source data-src="/assets/video/hero-720.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="cp-arrive__scrim" aria-hidden="true"></div>
 
-  <div class="arrive__in">
-    <div class="arrive__mark">
-      <img class="arrive__leaf" src="/assets/brand/leaf-painted-solid.png" alt="" width="180" height="282">
-      <img class="arrive__word" src="/assets/brand/wordmark-bone.svg" alt="high elm studio." width="2711" height="445">
-    </div>
-    <h1 class="arrive__line">Stories and systems for luxury travel&nbsp;brands.</h1>
+  <div class="cp-arrive__mark">
+    <img class="cp-arrive__leaf" src="/assets/brand/leaf-painted-solid.png" alt="" width="180" height="282">
+    <img class="cp-arrive__word" src="/assets/brand/wordmark-bone.svg" alt="high elm studio." width="2711" height="445">
+    <h1 class="cp-arrive__line">Stories and systems for luxury travel&nbsp;brands.</h1>
   </div>
 
-  <nav class="arrive__go" aria-label="Choose where to start">
-    <a class="go go--solid" href="#welcome" data-open="welcome">Welcome</a>
-    <a class="go go--line" href="#contact" data-open="contact">Contact details</a>
+  <nav class="cp-go" aria-label="Choose where to start">
+    <button class="cp-btn cp-btn--solid" type="button" data-open="film">
+      <span>Meet Neil</span><span class="cp-btn__play" aria-hidden="true"></span>
+    </button>
+    <button class="cp-btn cp-btn--line" type="button" data-open="contact">Contact details</button>
   </nav>
 </section>
 
-<!-- Welcome: who we are, opened by the Welcome button -->
-<div class="view" id="v-welcome" hidden>
+<!-- 02 Contact details: the floating card -->
+<div class="cp-sheet" id="contact" role="dialog" aria-modal="true" aria-labelledby="cp-name" hidden>
+  <div class="cp-sheet__shade" data-close></div>
+  <div class="cp-sheet__card" tabindex="-1">
+    <span class="cp-sheet__grip" aria-hidden="true"></span>
+    <button class="cp-x" type="button" data-close aria-label="Close"></button>
 
-<!-- 02 Who we are -->
-<section class="sec meet" id="meet" aria-labelledby="meet-h">
-  <h2 class="h" id="meet-h" data-reveal>Good to meet you.</h2>
-  <p class="kicker" data-reveal data-delay="150"><i aria-hidden="true"></i>Who we are</p>
+    <div class="cp-who">
+      <img class="cp-who__ph" src="/assets/images/candide-ai/neil.jpg" alt="Neil Peacock" width="72" height="72">
+      <div>
+        <h2 class="cp-who__name" id="cp-name">Neil Peacock</h2>
+        <p class="cp-who__role">Founder, High Elm Studio</p>
+        <p class="cp-who__where">Cape Town &middot; UK</p>
+      </div>
+    </div>
 
-  <p class="lede" data-reveal data-delay="250">High Elm Studio is a founder-led marketing and AI studio for luxury travel. We tell your story, then build the systems that carry it to the right&nbsp;people.</p>
-  <p data-reveal>Our founder, Neil Peacock, has spent fourteen years in luxury travel marketing, across nine countries. Five of them directing content at Black Tomato, then building the Harvest Series with thinkers like Gabor Maté and Esther&nbsp;Perel.</p>
+    <ul class="cp-acts">
+      <li><a href="tel:+447786572258" data-umami-event="Card call"><span class="cp-ic cp-ic--call" aria-hidden="true"></span><span>Call</span></a></li>
+      <li><a href="https://wa.me/447786572258" rel="noopener" data-umami-event="Card WhatsApp"><span class="cp-ic cp-ic--wa" aria-hidden="true"></span><span>WhatsApp</span></a></li>
+      <li><a href="mailto:neil@highelmstudio.com" data-umami-event="Card email"><span class="cp-ic cp-ic--mail" aria-hidden="true"></span><span>Email</span></a></li>
+      <li><a href="https://www.linkedin.com/in/neilpeacock/" rel="noopener" data-umami-event="Card LinkedIn"><span class="cp-ic cp-ic--in" aria-hidden="true"></span><span>LinkedIn</span></a></li>
+    </ul>
 
-  <figure class="meet__photo" data-reveal>
-    <img src="/assets/images/thinking/seo-for-travel-agencies/neil-everest-trail-nepal-nov-2025-1280.webp" srcset="/assets/images/thinking/seo-for-travel-agencies/neil-everest-trail-nepal-nov-2025-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/neil-everest-trail-nepal-nov-2025-1280.webp 1280w" sizes="(max-width: 699px) 100vw, 620px" width="1800" height="1013" alt="Neil Peacock on a trail with Everest and the Himalaya behind him" loading="lazy" decoding="async">
-    <figcaption>Neil on the Everest trail &middot; Khumbu, Nepal &middot; November 2025</figcaption>
-  </figure>
+    <ul class="cp-rows">
+      <li><span>Mobile and WhatsApp</span><a href="tel:+447786572258">+44 7786 572258</a></li>
+      <li><span>Email</span><a href="mailto:neil@highelmstudio.com">neil@highelmstudio.com</a></li>
+      <li><span>Website</span><a href="/">highelmstudio.com</a></li>
+    </ul>
 
-  <dl class="facts">
-    <div data-reveal><dt><span data-count="14">14</span></dt><dd>Years in luxury travel</dd></div>
-    <div data-reveal data-delay="120"><dt><span data-count="9">9</span></dt><dd>Countries worked in</dd></div>
-    <div data-reveal data-delay="240"><dt><span data-count="1">1</span></dt><dd>Founder on every project</dd></div>
-  </dl>
+    <a class="cp-save" href="/hello/neil-peacock.vcf" download data-umami-event="Card save contact">Save my contact to your phone</a>
 
-  <blockquote class="press" data-reveal>
-    <p>&ldquo;The coolest thing alive.&rdquo;</p>
-    <cite>GQ, on Black Tomato</cite>
-  </blockquote>
-  <blockquote class="press" data-reveal>
-    <p>&ldquo;Modelled as a blend of Burning Man and the World Economic Forum.&rdquo;</p>
-    <cite>Financial Times, on Harvest Series</cite>
-  </blockquote>
-</section>
+    <div class="cp-leave">
+      <h3 class="cp-leave__h">Leave your details</h3>
+      <p class="cp-leave__p">I&rsquo;ll save them, and you&rsquo;ll get an email from me with all of my details, so you have them too.</p>
 
-<!-- 03 What we can do for you -->
-<section class="sec dark do" aria-labelledby="do-h">
-  <h2 class="h" id="do-h" data-reveal>What we can do for&nbsp;you.</h2>
-  <p class="kicker kicker--dark" data-reveal data-delay="150"><i aria-hidden="true"></i>Three moves, one system</p>
+      <form class="cp-form" id="lead" novalidate>
+        <label class="cp-f"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="cp-f"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+        <div class="cp-f2">
+          <label class="cp-f"><span>Company</span><input name="company" autocomplete="organization"></label>
+          <label class="cp-f"><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <label class="cp-f"><span>A message, if you like</span><textarea name="message" rows="3"></textarea></label>
+        <input class="cp-hp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="cp-err" id="lead-err" role="alert" hidden></p>
+        <button class="cp-btn cp-btn--ink" type="submit" id="lead-send">Send</button>
+        <p class="cp-note">Used only to stay in touch. <a href="/legal/#privacy">Privacy</a></p>
+      </form>
 
-  <ol class="moves">
-    <li data-reveal><span class="moves__n">01</span><h3>Acquisition</h3><p>We find your audience and bring them into your world. SEO and AI search, paid media, social, film and press.</p></li>
-    <li data-reveal><span class="moves__n">02</span><h3>Conversion</h3><p>We turn their curiosity into a booking. Websites built for enquiries, and an AI concierge that answers guests day and night.</p></li>
-    <li data-reveal><span class="moves__n">03</span><h3>Retention</h3><p>We keep them close, long after they&rsquo;ve checked out. Email, CRM and guest journeys before and after the trip.</p></li>
-    <li data-reveal><span class="moves__n">+</span><h3>AI systems</h3><p>Running through all three. We join up the tools you already use, so the work gets faster and the care stays.</p></li>
-  </ol>
-</section>
-
-<!-- 04 How we work -->
-<section class="sec how" aria-labelledby="how-h">
-  <h2 class="h" id="how-h" data-reveal>How we work.</h2>
-  <p class="kicker" data-reveal data-delay="150"><i aria-hidden="true"></i>Founder-led, start to finish</p>
-
-  <p class="lede" data-reveal data-delay="250">One studio, end to end, across all of your marketing and AI. Nothing is lost between agencies, because there is only&nbsp;one.</p>
-
-  <ol class="steps" id="steps">
-    <li data-reveal><span class="steps__dot" aria-hidden="true"></span><span class="steps__n">01</span><h3>A first conversation</h3><p>Neil, you, and what matters most right now. No pitch.</p></li>
-    <li data-reveal><span class="steps__dot" aria-hidden="true"></span><span class="steps__n">02</span><h3>A clear look</h3><p>We study how guests find you, choose you and book, the way they see it.</p></li>
-    <li data-reveal><span class="steps__dot" aria-hidden="true"></span><span class="steps__n">03</span><h3>A plan on your numbers</h3><p>Where enquiries leak, where time is lost, and what to fix first.</p></li>
-    <li data-reveal><span class="steps__dot" aria-hidden="true"></span><span class="steps__n">04</span><h3>Build, launch, report</h3><p>We do the work end to end, and you see every result each week.</p></li>
-  </ol>
-</section>
-
-<!-- 05 The value stack: cards that settle on top of each other as you scroll -->
-<section class="sec dark stack" aria-labelledby="stack-h">
-  <h2 class="h" id="stack-h" data-reveal>Everything you&nbsp;get.</h2>
-  <p class="kicker kicker--dark" data-reveal data-delay="150"><i aria-hidden="true"></i>The value stack</p>
-
-  <div class="deck" id="deck">
-    <article class="card" style="--i:0">
-      <header><span>01</span><h3>Founder-led</h3></header>
-      <ul>
-        <li>Neil on every call, from first conversation to launch and beyond</li>
-        <li>One point of contact, with no account managers in between</li>
-        <li>Fourteen years of luxury travel marketing behind every decision</li>
-      </ul>
-    </article>
-    <article class="card" style="--i:1">
-      <header><span>02</span><h3>Strategy</h3></header>
-      <ul>
-        <li>A full look at how guests find you, choose you and book</li>
-        <li>A plan built on your numbers: enquiries, booking value, cost to serve</li>
-        <li>Every channel working as one system, measured against revenue</li>
-      </ul>
-    </article>
-    <article class="card" style="--i:2">
-      <header><span>03</span><h3>Story and content</h3></header>
-      <ul>
-        <li>Films, reels and photography</li>
-        <li>Articles written from real interviews with your team</li>
-        <li>A clear brand voice your whole team can use</li>
-      </ul>
-    </article>
-    <article class="card" style="--i:3">
-      <header><span>04</span><h3>Acquisition</h3></header>
-      <ul>
-        <li>SEO and AI search, so Google and ChatGPT recommend you</li>
-        <li>Paid media on Meta and Google</li>
-        <li>Organic social, YouTube, film, press and PR</li>
-      </ul>
-    </article>
-    <article class="card" style="--i:4">
-      <header><span>05</span><h3>Conversion</h3></header>
-      <ul>
-        <li>Websites built to turn a visit into an enquiry</li>
-        <li>An AI concierge that answers guests day and night</li>
-        <li>Enquiry journeys that follow up at the right moment</li>
-      </ul>
-    </article>
-    <article class="card" style="--i:5">
-      <header><span>06</span><h3>Retention</h3></header>
-      <ul>
-        <li>Email automation</li>
-        <li>CRM, set up and kept clean</li>
-        <li>Guest journeys before and after the trip</li>
-      </ul>
-    </article>
-    <article class="card" style="--i:6">
-      <header><span>07</span><h3>AI systems</h3></header>
-      <ul>
-        <li>Connect: we join up the tools you already use</li>
-        <li>Talk: your team asks it questions in their choice of AI</li>
-        <li>Change: the work gets faster, and the care stays</li>
-      </ul>
-    </article>
-    <article class="card" style="--i:7">
-      <header><span>08</span><h3>How you see it all</h3></header>
-      <ul>
-        <li>A private client room for requests and approvals</li>
-        <li>A review board for every article, email and post</li>
-        <li>A weekly report on enquiries, bookings and spend</li>
-        <li>Everything we build is yours to keep</li>
-      </ul>
-    </article>
-    <article class="card card--total" style="--i:8">
-      <p class="card__total">All of it, from one studio, led by its&nbsp;founder.</p>
-      <a class="card__go" href="#contact" data-open="contact">Contact details <span aria-hidden="true">&rarr;</span></a>
-    </article>
+      <div class="cp-sent" id="sent" hidden aria-live="polite" tabindex="-1">
+        <span class="cp-sent__tick" aria-hidden="true"></span>
+        <p class="cp-sent__h" id="sent-h">Thank you. Lovely to meet you.</p>
+        <p class="cp-sent__p" id="sent-p">Your details are with me, and mine are on their way to your inbox.</p>
+      </div>
+    </div>
   </div>
-</section>
 </div>
 
-<!-- Contact details, opened by the Contact details button -->
-<div class="view" id="v-contact" hidden>
-
-<section class="sec contact" aria-labelledby="contact-h">
-  <h2 class="h" id="contact-h" data-reveal>Neil Peacock</h2>
-  <p class="kicker" data-reveal data-delay="150"><i aria-hidden="true"></i>Founder, High Elm Studio</p>
-
-  <ul class="clist">
-    <li data-reveal><a href="tel:+447786572258"><span>Call</span><b>+44 7786 572258</b><i aria-hidden="true">&rarr;</i></a></li>
-    <li data-reveal><a href="https://wa.me/447786572258" rel="noopener"><span>WhatsApp</span><b>Send me a message</b><i aria-hidden="true">&rarr;</i></a></li>
-    <li data-reveal><a href="mailto:neil@highelmstudio.com"><span>Email</span><b>neil@highelmstudio.com</b><i aria-hidden="true">&rarr;</i></a></li>
-    <li data-reveal><a href="/"><span>Website</span><b>highelmstudio.com</b><i aria-hidden="true">&rarr;</i></a></li>
-    <li data-reveal><a href="https://www.linkedin.com/company/high-elm-studio" rel="noopener"><span>LinkedIn</span><b>High Elm Studio</b><i aria-hidden="true">&rarr;</i></a></li>
-  </ul>
-
-  <a class="save" href="/hello/neil-peacock.vcf" download data-reveal>Save my contact to your phone</a>
-  <p class="contact__where" data-reveal>Cape Town &middot; London</p>
-</section>
-
-<!-- 06 Leave your details -->
-<section class="sec talk" id="talk" aria-labelledby="talk-h">
-  <h2 class="h" id="talk-h" data-reveal>Send me your&nbsp;details.</h2>
-  <p class="kicker" data-reveal data-delay="150"><i aria-hidden="true"></i>And a message, if you like</p>
-  <p class="lede" data-reveal data-delay="250">Leave your name and how to reach you, and I&rsquo;ll have them saved. Add a line about what you have in mind and I&rsquo;ll come back to you myself, usually within a&nbsp;day.</p>
-
-  <form class="lead" id="lead" novalidate data-reveal>
-    <label class="lead__f">
-      <span>Name</span>
-      <input name="name" autocomplete="name" placeholder="Your name" required>
-    </label>
-    <label class="lead__f">
-      <span>Email</span>
-      <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourbrand.com" required>
-    </label>
-    <label class="lead__f">
-      <span>Phone <em>optional</em></span>
-      <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+27 or +44">
-    </label>
-    <label class="lead__f">
-      <span>Company <em>optional</em></span>
-      <input name="company" autocomplete="organization" placeholder="Where you work">
-    </label>
-    <label class="lead__f">
-      <span>Message</span>
-      <textarea name="message" rows="4" placeholder="What would you like to talk about?"></textarea>
-    </label>
-
-    <p class="lead__err" id="lead-err" role="alert" hidden></p>
-
-    <button class="lead__send" type="submit" id="lead-send">
-      <span>Send to me</span><span aria-hidden="true">&rarr;</span>
-    </button>
-    <p class="lead__note">We only use your details to reply. <a href="/legal/#privacy">Privacy</a></p>
-  </form>
-
-  <div class="sent" id="sent" hidden aria-live="polite" tabindex="-1">
-    <span class="sent__tick" aria-hidden="true"></span>
-    <p class="sent__h">Thank you. Your details are with me.</p>
-    <p class="sent__line" id="sent-line">I&rsquo;ll be in touch soon.</p>
+<!-- 03 Meet Neil: a short film, built from text, photos and the dot field -->
+<section class="cp-film" id="film" aria-label="Meet Neil" hidden>
+  <div class="cp-film__ph" aria-hidden="true">
+    <img data-ph="0" src="/assets/images/thinking/seo-for-travel-agencies/neil-everest-trail-nepal-nov-2025-1280.webp" alt="" loading="lazy">
+    <img data-ph="1" src="/assets/images/thinking/seo-for-travel-agencies/hero-lofoten-norway-feb-2019-1280.webp" alt="" loading="lazy">
+    <img data-ph="2" src="/assets/images/thinking/seo-for-travel-agencies/fynbos-trail-west-coast-south-africa-nov-2026-1280.webp" alt="" loading="lazy">
   </div>
-</section>
+  <div class="cp-film__scrim" aria-hidden="true"></div>
+  <canvas class="cp-film__dots" aria-hidden="true"></canvas>
 
-</div>
+  <div class="cp-film__beats">
+    <div class="cp-beat" data-beat="0"><p class="cp-beat__h">Hi, I&rsquo;m Neil.</p><p class="cp-beat__s">Founder of High Elm Studio.</p></div>
+    <div class="cp-beat" data-beat="1"><p class="cp-beat__h">Fourteen years in luxury travel.</p><p class="cp-beat__s">Black Tomato. The Harvest Series. Nine countries.</p></div>
+    <div class="cp-beat" data-beat="2"><p class="cp-beat__h">Now I tell the stories of luxury travel brands.</p><p class="cp-beat__s">Tour operators, travel designers and boutique hotels.</p></div>
+    <div class="cp-beat" data-beat="3"><p class="cp-beat__h">Then I build the systems that carry them to the right people.</p></div>
+    <div class="cp-beat cp-beat--three" data-beat="4">
+      <p class="cp-beat__h"><span>Find.</span> <span>Win.</span> <span>Keep.</span></p>
+      <p class="cp-beat__s">We find your guests, turn their curiosity into a booking, and keep them close long after they&rsquo;ve checked out.</p>
+    </div>
+    <div class="cp-beat" data-beat="5"><p class="cp-beat__h">With AI running through all of it.</p><p class="cp-beat__s">So your team spends its time on guests, not admin.</p></div>
+    <div class="cp-beat" data-beat="6"><p class="cp-beat__h">One founder, start to finish.</p><p class="cp-beat__s">Cape Town &middot; UK &middot; working worldwide</p></div>
+    <div class="cp-beat cp-beat--end" data-beat="7">
+      <p class="cp-beat__h">Let&rsquo;s talk.</p>
+      <div class="cp-beat__go">
+        <button class="cp-btn cp-btn--solid" type="button" data-open="contact">Contact details</button>
+        <a class="cp-btn cp-btn--line" href="/">See our website</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cp-film__bar" aria-hidden="true"><i></i></div>
+  <button class="cp-film__close" type="button" data-close-film aria-label="Close the film"></button>
+  <button class="cp-film__pause" type="button" aria-label="Pause"></button>
+</section>
 
 </main>
 
-<footer class="end">
-  <img class="end__leaf" src="/assets/brand/leaf-painted-solid.png" alt="" width="180" height="282" loading="lazy">
-  <p class="end__name">Neil Peacock &middot; Founder</p>
-  <ul class="end__links">
-    <li><a href="mailto:neil@highelmstudio.com">neil@highelmstudio.com</a></li>
-    <li><a href="tel:+447786572258">+44 7786 572258</a></li>
-    <li><a href="https://www.linkedin.com/company/high-elm-studio" rel="noopener">LinkedIn</a></li>
-    <li><a href="/">highelmstudio.com &rarr;</a></li>
-  </ul>
-  <p class="end__small">High Elm Productions Ltd &middot; Cape Town and the UK</p>
-</footer>
-
 <script src="/assets/js/lead.js" defer></script>
-<script src="/assets/js/hello.js" defer></script>
+<script src="/assets/js/card.js" defer></script>
 </body>
 </html>
