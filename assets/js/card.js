@@ -3,8 +3,8 @@
    01 Welcome: the homepage film fades in behind the photo once loaded.
    02 Contact: the floating card and the details form (lead.js sends it;
       the website-lead function saves it and emails both of us).
-   03 Start here: tap-through screens. Twelve screens of text, three of
-      Neil's own photos, and 90 dots that draw a shape for each screen.
+   03 Start here: a story that plays by itself. Eleven chapters of ten to
+      fifteen seconds, colour that turns, and 90 dots drawing a shape for each.
    ========================================================================== */
 (function () {
   'use strict';
@@ -130,36 +130,33 @@
      light ground, and the shape the dots draw. It opens in the dusk blue of
      the welcome film, then warms and lightens: glacier, sand, sage, amber. */
   var BEATS = [
-    { c: ['#16262F', '#2B4957'], light: 0, sh: 'drift' },
-    { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'scatter' },
-    { c: ['#F1E1CC', '#FAF4EA'], light: 1, sh: 'route' },
-    { c: ['#E8DBC7', '#FAF6EF'], light: 1, sh: 'three' },
-    { c: ['#D6E5EA', '#F6F4EF'], light: 1, sh: 'ring' },
-    { c: ['#24404F', '#4E7A8A'], light: 0, sh: 'hub' },
-    { c: ['#DCE8EA', '#F4EFE6'], light: 1, sh: 'drift' },
-    { c: ['#EDE2D0', '#F8F2E8'], light: 1, sh: 'drift' },
-    { c: ['#C9DCD9', '#EEF3F0'], light: 1, sh: 'scatter' },
-    { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'route' },
-    { c: ['#EADBC6', '#FAF6EF'], light: 1, sh: 'ring' },
-    { c: ['#FAF8F4', '#E3EEF0'], light: 1, sh: 'leaf' }
+    { c: ['#1B2F3B', '#35596A'], light: 0, sh: 'drift', dur: 10 },
+    { c: ['#F1E1CC', '#FAF4EA'], light: 1, sh: 'route', dur: 13 },
+    { c: ['#D6E5EA', '#F6F4EF'], light: 1, sh: 'scatter', dur: 14 },
+    { c: ['#EDE2D0', '#F8F2E8'], light: 1, sh: 'ring', dur: 13 },
+    { c: ['#E3ECE6', '#F7F3EA'], light: 1, sh: 'three', dur: 15 },
+    { c: ['#24404F', '#4E7A8A'], light: 0, sh: 'hub', dur: 12 },
+    { c: ['#F3E6D4', '#FAF6EF'], light: 1, sh: 'drift', dur: 12 },
+    { c: ['#DCE8EA', '#F4EFE6'], light: 1, sh: 'scatter', dur: 15 },
+    { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'route', dur: 13 },
+    { c: ['#EADBC6', '#FAF6EF'], light: 1, sh: 'ring', dur: 13 },
+    { c: ['#FAF8F4', '#E3EEF0'], light: 1, sh: 'leaf', dur: 0 }
   ];
   var LAST = BEATS.length - 1;
-  /* The welcome line types itself: one span per letter, each a beat later. */
-  $$('[data-type]', document).forEach(function (el) {
-    var t = el.textContent; el.setAttribute('aria-label', t); el.textContent = '';
-    t.split('').forEach(function (ch, i) {
-      var sp = document.createElement('span'); sp.setAttribute('aria-hidden', 'true');
-      sp.textContent = ch === ' ' ? '\u00a0' : ch; sp.style.animationDelay = (500 + i * 85) + 'ms'; el.appendChild(sp);
-    });
-  });
   var hex = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); };
   var rgb = function (c, o) { return 'rgb(' + Math.round(c[o]) + ',' + Math.round(c[o + 1]) + ',' + Math.round(c[o + 2]) + ')'; };
   var beatEls = $$('.cp-beat', film), bgCv = $('.cp-film__bg', film);
   var cv = $('.cp-film__dots', film), segsEl = $('.cp-segs', film);
-  var countEl = $('.cp-count b', film), menu = $('#cp-menu');
+  var playBtn = $('[data-play]', film), menu = $('#cp-menu');
   var backBtn = $('.cp-arrow--back', film), nextBtn = $('.cp-arrow--next', film);
   segsEl.innerHTML = BEATS.map(function () { return '<i></i>'; }).join('');
   var segs = $$('i', segsEl);
+  /* Each chapter's lines arrive one at a time, spread over its first half. */
+  beatEls.forEach(function (ch, k) {
+    var lines = $$('.cp-ln', ch), dur = BEATS[k].dur || 8;
+    var gap = Math.min(2400, dur * 1000 * 0.55 / Math.max(1, lines.length));
+    lines.forEach(function (ln, i) { ln.style.setProperty('--d', Math.round(700 + i * gap) + 'ms'); });
+  });
 
   var N = 90;
   var cl = function (v) { return Math.max(0, Math.min(1, v)); };
@@ -207,20 +204,24 @@
   }
 
   var Film = {
-    raf: 0, beat: 0, shown: 0, taps: 0, P: null, col: null,
+    raf: 0, beat: 0, elapsed: 0, last: 0, playing: true, P: null, col: null,
     start: function () {
-      this.P = null; this.taps = 0;
-      film.classList.remove('is-learnt');
+      this.P = null; this.last = 0; this.play(true);
       this.go(0);
       cancelAnimationFrame(this.raf);
       this.raf = requestAnimationFrame(this.tick.bind(this));
     },
     stop: function () { cancelAnimationFrame(this.raf); this.raf = 0; showMenu(false); },
     pause: function () {},
+    play: function (on) {
+      this.playing = on;
+      playBtn.textContent = on ? 'Pause' : 'Play';
+      playBtn.setAttribute('aria-label', on ? 'Pause the story' : 'Play the story');
+    },
     go: function (b) {
       b = Math.max(0, Math.min(LAST, b));
       this.beat = b;
-      this.shown = performance.now();
+      this.elapsed = 0;
       beatEls.forEach(function (e, k) {
         var was = e.classList.contains('is-on');
         e.classList.remove('is-out');
@@ -229,30 +230,33 @@
       beatEls.forEach(function (e, k) { e.classList.toggle('is-on', k === b); e.setAttribute('aria-hidden', k === b ? 'false' : 'true'); });
       film.classList.toggle('is-light', !!BEATS[b].light);
       segs.forEach(function (e, k) { e.classList.toggle('is-done', k <= b); });
-      countEl.textContent = b + 1;
       backBtn.disabled = b === 0;
       nextBtn.disabled = b === LAST;
       film.classList.toggle('is-last', b === LAST);
     },
     step: function (d) {
       if (d > 0 && this.beat === LAST) return;
-      this.taps++;
-      if (this.taps >= 2) film.classList.add('is-learnt');
       this.go(this.beat + d);
     },
     tick: function (now) {
       this.raf = requestAnimationFrame(this.tick.bind(this));
-      var since = (now - this.shown) / 1000;
+      var dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0;
+      this.last = now;
+      var held = !this.playing || !menu.hidden || !sheet.hidden || document.hidden;
+      if (!held) this.elapsed += dt;
+      var since = this.elapsed, dur = BEATS[this.beat].dur, b = this.beat;
+      segs.forEach(function (e, k) { e.style.setProperty('--p', k < b ? 1 : k > b ? 0 : (dur ? Math.min(1, since / dur) : 1)); });
+      if (dur && since >= dur) { this.go(b + 1); return; }
       var lit = BEATS[this.beat].sh === 'three' ? Math.min(2, Math.floor(since - 0.5)) : -1;
-      this.paint(BEATS[this.beat]);
-      this.draw(BEATS[this.beat].sh, lit, now / 1000);
+      try { this.paint(BEATS[this.beat]); this.draw(BEATS[this.beat].sh, lit, now / 1000); } catch (err) {}
     },
     /* The ground: two colours eased towards the screen's own, slowly. */
     paint: function (B) {
       var tgt = hex(B.c[0]).concat(hex(B.c[1]), B.light ? [12, 21, 32] : [250, 248, 244]);
       if (!this.col) this.col = tgt.slice();
-      for (var k = 0; k < 9; k++) this.col[k] += (tgt[k] - this.col[k]) * (RM ? 1 : 0.035);
-      var W = bgCv.clientWidth, H = bgCv.clientHeight;
+      for (var k = 0; k < 9; k++) this.col[k] += (tgt[k] - this.col[k]) * 0.035;
+      /* Painted small and stretched by the browser: soft, and light on a phone. */
+      var W = 36, H = 72;
       if (bgCv.width !== W) { bgCv.width = W; bgCv.height = H; }
       var g = bgCv.getContext('2d'), c = this.col;
       var gr = g.createLinearGradient(0, 0, W * 0.3, H);
@@ -270,14 +274,15 @@
       var g = cv.getContext('2d');
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
-      var G = { W: W, H: H, cx: W / 2, cy: H * 0.5, M: Math.min(W * 0.92, H * 0.5) };
+      /* The shapes sit low on the page, under the words. */
+      var G = { W: W, H: H, cx: W / 2, cy: H * 0.76, M: Math.min(W * 0.8, H * 0.3) };
       var c = this.col || [0, 0, 0, 0, 0, 0, 250, 248, 244], ink = Math.round(c[6]) + ',' + Math.round(c[7]) + ',' + Math.round(c[8]);
       if (!this.P) this.P = [];
       var pts = [];
       for (var i = 0; i < N; i++) {
-        var tg = target(sh, i, G, RM ? 0 : t, lit), q = this.P[i];
+        var tg = target(sh, i, G, t, lit), q = this.P[i];
         if (!q) q = this.P[i] = [tg[0], tg[1], 0];
-        var sp = RM ? 1 : 0.025 + rnd(i + 9)[0] * 0.02;
+        var sp = 0.025 + rnd(i + 9)[0] * 0.02;
         q[0] += (tg[0] - q[0]) * sp; q[1] += (tg[1] - q[1]) * sp; q[2] += (tg[2] - q[2]) * 0.05;
         pts.push(q);
         g.fillStyle = 'rgba(' + ink + ',' + (q[2] * 0.32).toFixed(3) + ')';
@@ -305,8 +310,9 @@
   film.addEventListener('click', function (e) {
     var s = e.target.closest('[data-step]');
     if (s) { e.preventDefault(); Film.step(+s.dataset.step); return; }
+    if (e.target.closest('[data-play]')) { e.preventDefault(); Film.play(!Film.playing); return; }
     if (e.target.closest('[data-menu]')) { e.preventDefault(); showMenu(menu.hidden); return; }
-    if (e.target.closest('[data-menu-go]')) { e.preventDefault(); showMenu(false); Film.go(0); return; }
+    if (e.target.closest('[data-menu-go]')) { e.preventDefault(); showMenu(false); Film.play(true); Film.go(0); return; }
     if (e.target.closest('#cp-menu [data-open]')) showMenu(false);
   });
   document.addEventListener('keydown', function (e) {
