@@ -554,7 +554,23 @@
 
 /* The only control left on screen. */
 .cp-film > .cp-pill { position: absolute; right: 18px; top: calc(14px + env(safe-area-inset-top, 0px)); min-height: 30px; padding: 0 13px; font-size: 10px; border-color: rgba(var(--fg), 0.28); background: none; color: rgba(var(--fg), 0.7); }
-.cp-tap { top: 60px; bottom: 0; }
+.cp-tap { top: 0; bottom: 76px; }
+.cp-bar { position: absolute; left: 14px; right: 14px; bottom: calc(10px + var(--cp-safe)); display: flex; align-items: center; gap: 10px; }
+.cp-bar__btn { position: relative; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: rgb(var(--fg)); opacity: 0.75; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-bar__play::before, .cp-bar__play::after { content: ''; position: absolute; top: 16px; width: 2px; height: 12px; background: currentColor; }
+.cp-bar__play::before { left: 18px; }
+.cp-bar__play::after { left: 24px; }
+.cp-film.is-paused .cp-bar__play::before { left: 18px; top: 15px; width: 0; height: 0; background: none; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: currentColor; }
+.cp-film.is-paused .cp-bar__play::after { display: none; }
+.cp-bar__menu span, .cp-bar__menu span::before, .cp-bar__menu span::after { position: absolute; left: 14px; width: 16px; height: 1.5px; background: currentColor; }
+.cp-bar__menu span { top: 21px; }
+.cp-bar__menu span::before, .cp-bar__menu span::after { content: ''; left: 0; }
+.cp-bar__menu span::before { top: -5px; }
+.cp-bar__menu span::after { top: 5px; }
+.cp-bar__line { flex: 1; display: flex; gap: 4px; }
+.cp-bar__line i { flex: 1; height: 2px; border-radius: 2px; background: rgba(var(--fg), 0.2); position: relative; overflow: hidden; }
+.cp-bar__line i b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(var(--fg), 0.85); }
+.cp-film.is-last .cp-beat--end { margin-top: -24px; }
 
 /* How to move, shown on the first two slides and never again. */
 .cp-hint { position: absolute; top: 42%; margin: 0; font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgb(var(--fg)); opacity: 0; pointer-events: none; }
