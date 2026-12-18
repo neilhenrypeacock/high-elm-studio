@@ -3,8 +3,8 @@
    01 Welcome: the homepage film fades in behind the photo once loaded.
    02 Contact: the floating card and the details form (lead.js sends it;
       the website-lead function saves it and emails both of us).
-   03 Start here: a story that plays by itself. Eleven chapters of ten to
-      fifteen seconds, colour that turns, and 90 dots drawing a shape for each.
+   03 Start here: a story that plays by itself. Ten chapters of fifteen
+      seconds, colour that turns, and 90 dots drawing a shape for each.
    ========================================================================== */
 (function () {
   'use strict';
@@ -130,17 +130,16 @@
      light ground, and the shape the dots draw. It opens in the dusk blue of
      the welcome film, then warms and lightens: glacier, sand, sage, amber. */
   var BEATS = [
-    { c: ['#1B2F3B', '#35596A'], light: 0, sh: 'drift', dur: 10 },
-    { c: ['#F1E1CC', '#FAF4EA'], light: 1, sh: 'route', dur: 13 },
-    { c: ['#D6E5EA', '#F6F4EF'], light: 1, sh: 'scatter', dur: 14 },
-    { c: ['#EDE2D0', '#F8F2E8'], light: 1, sh: 'ring', dur: 13 },
-    { c: ['#E3ECE6', '#F7F3EA'], light: 1, sh: 'three', dur: 15 },
-    { c: ['#24404F', '#4E7A8A'], light: 0, sh: 'hub', dur: 12 },
-    { c: ['#F3E6D4', '#FAF6EF'], light: 1, sh: 'drift', dur: 12 },
-    { c: ['#DCE8EA', '#F4EFE6'], light: 1, sh: 'scatter', dur: 15 },
-    { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'route', dur: 13 },
-    { c: ['#EADBC6', '#FAF6EF'], light: 1, sh: 'ring', dur: 13 },
-    { c: ['#FAF8F4', '#E3EEF0'], light: 1, sh: 'leaf', dur: 0 }
+    { c: ['#1B2F3B', '#35596A'], light: 0, sh: 'drift', dur: 15 },
+    { c: ['#4A7181', '#9BBFC8'], light: 0, sh: 'route', dur: 15 },
+    { c: ['#C4DADF', '#EAF0EE'], light: 1, sh: 'scatter', dur: 15 },
+    { c: ['#DCE8E6', '#F4F1E8'], light: 1, sh: 'ring', dur: 15 },
+    { c: ['#E6EBE0', '#F8F3E8'], light: 1, sh: 'three', dur: 15 },
+    { c: ['#EFE8D8', '#FAF5EA'], light: 1, sh: 'hub', dur: 15 },
+    { c: ['#F3E6D2', '#FAF5EC'], light: 1, sh: 'drift', dur: 15 },
+    { c: ['#F1DFC8', '#FAF3E8'], light: 1, sh: 'route', dur: 15 },
+    { c: ['#EEDCC6', '#FAF6EF'], light: 1, sh: 'ring', dur: 15 },
+    { c: ['#FAF8F4', '#E6EFEF'], light: 1, sh: 'leaf', dur: 0 }
   ];
   var LAST = BEATS.length - 1;
   var hex = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); };
@@ -153,9 +152,9 @@
   var segs = $$('i', segsEl);
   /* Each chapter's lines arrive one at a time, spread over its first half. */
   beatEls.forEach(function (ch, k) {
-    var lines = $$('.cp-ln', ch), dur = BEATS[k].dur || 8;
-    var gap = Math.min(2400, dur * 1000 * 0.55 / Math.max(1, lines.length));
-    lines.forEach(function (ln, i) { ln.style.setProperty('--d', Math.round(700 + i * gap) + 'ms'); });
+    var lines = $$('.cp-ln', ch);
+    var gap = Math.min(2200, 8500 / Math.max(1, lines.length));
+    lines.forEach(function (ln, i) { ln.style.setProperty('--d', Math.round(1100 + i * gap) + 'ms'); });
   });
 
   var N = 90;
@@ -240,7 +239,7 @@
     },
     tick: function (now) {
       this.raf = requestAnimationFrame(this.tick.bind(this));
-      var dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0;
+      var dt = this.last ? Math.min(0.5, (now - this.last) / 1000) : 0;
       this.last = now;
       var held = !this.playing || !menu.hidden || !sheet.hidden || document.hidden;
       if (!held) this.elapsed += dt;
@@ -275,7 +274,7 @@
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
       /* The shapes sit low on the page, under the words. */
-      var G = { W: W, H: H, cx: W / 2, cy: H * 0.76, M: Math.min(W * 0.8, H * 0.3) };
+      var G = { W: W, H: H, cx: W / 2, cy: H * 0.8, M: Math.min(W * 0.72, H * 0.24) };
       var c = this.col || [0, 0, 0, 0, 0, 0, 250, 248, 244], ink = Math.round(c[6]) + ',' + Math.round(c[7]) + ',' + Math.round(c[8]);
       if (!this.P) this.P = [];
       var pts = [];
