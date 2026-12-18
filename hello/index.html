@@ -54,7 +54,7 @@
 
   <nav class="cp-go" aria-label="Choose where to start">
     <button class="cp-btn cp-btn--solid" type="button" data-open="film">
-      <span>Meet Neil</span><span class="cp-btn__play" aria-hidden="true"></span>
+      <span>Start here</span><span class="cp-btn__play" aria-hidden="true"></span>
     </button>
     <button class="cp-btn cp-btn--line" type="button" data-open="contact">Contact details</button>
   </nav>
@@ -118,8 +118,8 @@
   </div>
 </div>
 
-<!-- 03 Meet Neil: tap-through screens over photos and the dot field -->
-<section class="cp-film" id="film" aria-label="Meet Neil" aria-roledescription="slideshow" hidden>
+<!-- 03 Start here: tap-through screens over colour and the dot field -->
+<section class="cp-film" id="film" aria-label="Start here" aria-roledescription="slideshow" hidden>
   <canvas class="cp-film__bg" aria-hidden="true"></canvas>
   <div class="cp-film__grain" aria-hidden="true"></div>
   <canvas class="cp-film__dots" aria-hidden="true"></canvas>
@@ -129,23 +129,24 @@
   <button class="cp-tap cp-tap--next" type="button" data-step="1" aria-label="Next screen"><span class="cp-tap__glow" aria-hidden="true"></span><span class="cp-tap__hint" aria-hidden="true">Tap</span></button>
 
   <div class="cp-film__beats" aria-live="polite">
-    <div class="cp-beat" data-beat="0"><p class="cp-beat__k">High Elm Studio</p><p class="cp-beat__h">We&rsquo;re always looking to work with the world&rsquo;s most experiential travel brands.</p></div>
-    <div class="cp-beat cp-beat--list" data-beat="1">
+    <div class="cp-beat cp-beat--welcome" data-beat="0"><p class="cp-beat__h">Welcome to High Elm Studio.</p></div>
+    <div class="cp-beat" data-beat="1"><p class="cp-beat__h">We&rsquo;re always looking to work with the world&rsquo;s most experiential travel brands.</p></div>
+    <div class="cp-beat cp-beat--list" data-beat="2">
       <p class="cp-beat__h">For the last twelve years, I&rsquo;ve been designing and producing strategy across</p>
       <ul class="cp-places"><li>the UK</li><li>the Netherlands</li><li>Portugal</li><li>France</li><li>Indonesia</li><li>Japan</li><li class="cp-places__last">and South Africa.</li></ul>
     </div>
-    <div class="cp-beat" data-beat="2"><p class="cp-beat__h">Perhaps you&rsquo;re a brand, or work with one, and feel your marketing could do more.</p></div>
-    <div class="cp-beat" data-beat="3"><p class="cp-beat__h">Or you&rsquo;re not sure how to bring AI into your business.</p></div>
-    <div class="cp-beat" data-beat="4"><p class="cp-beat__k">High Elm Studio</p><p class="cp-beat__h">This is what we&rsquo;re doing today.</p></div>
-    <div class="cp-beat" data-beat="5"><p class="cp-beat__h">We tell your story.</p><p class="cp-beat__s">Film, social, search and press, all in one voice, so the trip begins long before anyone books.</p></div>
-    <div class="cp-beat" data-beat="6"><p class="cp-beat__h">Then we build the systems that carry it to the right people.</p><p class="cp-beat__s">Websites, enquiry journeys, email and the data behind them.</p></div>
-    <div class="cp-beat cp-beat--three" data-beat="7">
+    <div class="cp-beat" data-beat="3"><p class="cp-beat__h">Perhaps you&rsquo;re a brand, or work with one, and feel your marketing could do more.</p></div>
+    <div class="cp-beat" data-beat="4"><p class="cp-beat__h">Or you&rsquo;re not sure how to bring AI into your business.</p></div>
+    <div class="cp-beat" data-beat="5"><p class="cp-beat__k">High Elm Studio</p><p class="cp-beat__h">This is what we&rsquo;re doing today.</p></div>
+    <div class="cp-beat" data-beat="6"><p class="cp-beat__h">We tell your story.</p><p class="cp-beat__s">Film, social, search and press, all in one voice, so the trip begins long before anyone books.</p></div>
+    <div class="cp-beat" data-beat="7"><p class="cp-beat__h">Then we build the systems that carry it to the right people.</p><p class="cp-beat__s">Websites, enquiry journeys, email and the data behind them.</p></div>
+    <div class="cp-beat cp-beat--three" data-beat="8">
       <p class="cp-beat__h"><span>Find.</span> <span>Win.</span> <span>Keep.</span></p>
       <p class="cp-beat__s">We find your guests, turn their curiosity into a booking, and keep them close long after they&rsquo;ve checked out.</p>
     </div>
-    <div class="cp-beat" data-beat="8"><p class="cp-beat__h">With AI running through all of it.</p><p class="cp-beat__s">We connect the tools you already use, so your team spends its time on guests, not admin.</p></div>
-    <div class="cp-beat" data-beat="9"><p class="cp-beat__h">One founder, start to finish.</p><p class="cp-beat__s">Cape Town &middot; UK &middot; working worldwide</p></div>
-    <div class="cp-beat cp-beat--end" data-beat="10">
+    <div class="cp-beat" data-beat="9"><p class="cp-beat__h">With AI running through all of it.</p><p class="cp-beat__s">We connect the tools you already use, so your team spends its time on guests, not admin.</p></div>
+    <div class="cp-beat" data-beat="10"><p class="cp-beat__h">One founder, start to finish.</p><p class="cp-beat__s">Cape Town &middot; UK &middot; working worldwide</p></div>
+    <div class="cp-beat cp-beat--end" data-beat="11">
       <p class="cp-beat__h">Let&rsquo;s talk.</p>
       <div class="cp-beat__go">
         <button class="cp-btn cp-btn--solid" type="button" data-open="contact">Contact details</button>
@@ -166,7 +167,7 @@
   <!-- Bottom: back and forward -->
   <div class="cp-film__nav">
     <button class="cp-arrow cp-arrow--back" type="button" data-step="-1" aria-label="Previous screen"></button>
-    <span class="cp-count" aria-hidden="true"><b>1</b> / 11</span>
+    <span class="cp-count" aria-hidden="true"><b>1</b> / 12</span>
     <button class="cp-arrow cp-arrow--next" type="button" data-step="1" aria-label="Next screen"></button>
   </div>
 

@@ -312,6 +312,9 @@
 }
 .cp-beat.is-on { opacity: 1; filter: none; transform: translateY(-50%); }
 .cp-beat--end.is-on { pointer-events: auto; }
+/* The welcome: one line, arriving very slowly. */
+.cp-beat--welcome.is-on { animation: cp-welcome 5200ms var(--cp-ease) 400ms both; }
+@keyframes cp-welcome { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: none; } }
 .cp-beat__h { margin: 0; font: 400 clamp(30px, 8.4vw, 46px)/1.12 'Tenor Sans', sans-serif; letter-spacing: -0.01em; color: rgb(var(--fg)); transition: color 1200ms var(--cp-ease); }
 .cp-beat__s { margin: 18px auto 0; font-size: 16px; line-height: 1.6; color: rgba(var(--fg), 0.75); max-width: 26em; transition: color 1200ms var(--cp-ease); }
 .cp-beat--three .cp-beat__h span { opacity: 0.25; transition: opacity 1200ms var(--cp-ease); }

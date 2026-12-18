@@ -130,6 +130,7 @@
      light ground, and the shape the dots draw. It opens in the dusk blue of
      the welcome film, then warms and lightens: glacier, sand, sage, amber. */
   var BEATS = [
+    { c: ['#16262F', '#2B4957'], light: 0, sh: 'drift' },
     { c: ['#1E3442', '#3E6474'], light: 0, sh: 'drift' },
     { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'route' },
     { c: ['#DCE8EA', '#F4EFE6'], light: 1, sh: 'drift' },
