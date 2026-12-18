@@ -3,7 +3,7 @@
    01 Welcome: the homepage film fades in behind the photo once loaded.
    02 Contact: the floating card and the details form (lead.js sends it;
       the website-lead function saves it and emails both of us).
-   03 Meet Neil: tap-through screens. Eleven screens of text, three of
+   03 Start here: tap-through screens. Twelve screens of text, three of
       Neil's own photos, and 90 dots that draw a shape for each screen.
    ========================================================================== */
 (function () {
@@ -123,7 +123,7 @@
     });
   });
 
-  /* ---- 03 Meet Neil: tap-through screens ------------------------------- */
+  /* ---- 03 Start here: tap-through screens ------------------------------- */
   /* Each screen: which photo sits behind it (-1 none) and the shape the dots
      draw. The words are in the markup. */
   /* Each screen: its two colours (top, bottom), whether the words sit on a
@@ -131,19 +131,27 @@
      the welcome film, then warms and lightens: glacier, sand, sage, amber. */
   var BEATS = [
     { c: ['#16262F', '#2B4957'], light: 0, sh: 'drift' },
-    { c: ['#1E3442', '#3E6474'], light: 0, sh: 'drift' },
-    { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'route' },
-    { c: ['#DCE8EA', '#F4EFE6'], light: 1, sh: 'drift' },
-    { c: ['#EDE2D0', '#F8F2E8'], light: 1, sh: 'scatter' },
-    { c: ['#C9DCD9', '#EEF3F0'], light: 1, sh: 'ring' },
+    { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'scatter' },
     { c: ['#F1E1CC', '#FAF4EA'], light: 1, sh: 'route' },
-    { c: ['#D6E5EA', '#F6F4EF'], light: 1, sh: 'one' },
     { c: ['#E8DBC7', '#FAF6EF'], light: 1, sh: 'three' },
+    { c: ['#D6E5EA', '#F6F4EF'], light: 1, sh: 'ring' },
     { c: ['#24404F', '#4E7A8A'], light: 0, sh: 'hub' },
+    { c: ['#DCE8EA', '#F4EFE6'], light: 1, sh: 'drift' },
+    { c: ['#EDE2D0', '#F8F2E8'], light: 1, sh: 'drift' },
+    { c: ['#C9DCD9', '#EEF3F0'], light: 1, sh: 'scatter' },
+    { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'route' },
     { c: ['#EADBC6', '#FAF6EF'], light: 1, sh: 'ring' },
     { c: ['#FAF8F4', '#E3EEF0'], light: 1, sh: 'leaf' }
   ];
   var LAST = BEATS.length - 1;
+  /* The welcome line types itself: one span per letter, each a beat later. */
+  $$('[data-type]', document).forEach(function (el) {
+    var t = el.textContent; el.setAttribute('aria-label', t); el.textContent = '';
+    t.split('').forEach(function (ch, i) {
+      var sp = document.createElement('span'); sp.setAttribute('aria-hidden', 'true');
+      sp.textContent = ch === ' ' ? '\u00a0' : ch; sp.style.animationDelay = (500 + i * 85) + 'ms'; el.appendChild(sp);
+    });
+  });
   var hex = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); };
   var rgb = function (c, o) { return 'rgb(' + Math.round(c[o]) + ',' + Math.round(c[o + 1]) + ',' + Math.round(c[o + 2]) + ')'; };
   var beatEls = $$('.cp-beat', film), bgCv = $('.cp-film__bg', film);
@@ -213,6 +221,11 @@
       b = Math.max(0, Math.min(LAST, b));
       this.beat = b;
       this.shown = performance.now();
+      beatEls.forEach(function (e, k) {
+        var was = e.classList.contains('is-on');
+        e.classList.remove('is-out');
+        if (was && k !== b) { e.classList.add('is-out'); setTimeout(function () { e.classList.remove('is-out'); }, 1500); }
+      });
       beatEls.forEach(function (e, k) { e.classList.toggle('is-on', k === b); e.setAttribute('aria-hidden', k === b ? 'false' : 'true'); });
       film.classList.toggle('is-light', !!BEATS[b].light);
       segs.forEach(function (e, k) { e.classList.toggle('is-done', k <= b); });
@@ -267,7 +280,7 @@
         var sp = RM ? 1 : 0.025 + rnd(i + 9)[0] * 0.02;
         q[0] += (tg[0] - q[0]) * sp; q[1] += (tg[1] - q[1]) * sp; q[2] += (tg[2] - q[2]) * 0.05;
         pts.push(q);
-        g.fillStyle = 'rgba(' + ink + ',' + (q[2] * 0.55).toFixed(3) + ')';
+        g.fillStyle = 'rgba(' + ink + ',' + (q[2] * 0.32).toFixed(3) + ')';
         g.beginPath(); g.arc(q[0], q[1], 1.6, 0, 7); g.fill();
       }
       if (sh !== 'drift') {
@@ -277,7 +290,7 @@
           if (d2 > 1600) continue;
           var al = (1 - Math.sqrt(d2) / 40) * Math.min(pts[m][2], pts[c][2]) * 0.35;
           if (al < 0.02) continue;
-          g.strokeStyle = 'rgba(' + ink + ',' + (al * 0.6).toFixed(3) + ')';
+          g.strokeStyle = 'rgba(' + ink + ',' + (al * 0.3).toFixed(3) + ')';
           g.beginPath(); g.moveTo(pts[m][0], pts[m][1]); g.lineTo(pts[c][0], pts[c][1]); g.stroke();
         }
       }
