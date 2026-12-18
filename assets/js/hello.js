@@ -86,12 +86,24 @@
     items.forEach((el) => el.setAttribute('data-shown', ''));
   }
 
-  /* --- Scroll-linked: the steps thread and the stacking cards ------------ */
+  /* --- Scroll-linked: the interlude, the steps thread, the stacking cards - */
+  const line = $('#interlude');
+  let words = [];
+  if (line && !reduced) {
+    line.innerHTML = line.innerHTML.split(/(\s+)/).map((w) => /^\s+$/.test(w) || !w ? w : '<span class="w">' + w + '</span>').join('');
+    words = $$('.w', line);
+  }
   const steps = $('#steps');
   const cards = $$('#deck .card');
 
   function onScroll() {
     const vh = innerHeight;
+    if (words.length) {
+      const r = line.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const lit = p * words.length;
+      words.forEach((w, i) => w.style.setProperty('--wo', (0.18 + 0.82 * Math.min(1, Math.max(0, lit - i))).toFixed(3)));
+    }
     if (steps) {
       const r = steps.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / r.height));
@@ -130,7 +142,7 @@
     const name = form.name.value.trim();
     const email = form.email.value.trim();
     if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      err.textContent = 'Please add your name and a valid email address so Neil can reply.';
+      err.textContent = 'Please add your name and a valid email address so I can reply.';
       err.hidden = false;
       (!name ? form.name : form.email).focus();
       return;
@@ -141,7 +153,7 @@
       name,
       email,
       company: form.company.value.trim(),
-      message: ['From the business card page.', msg, phone ? 'Phone: ' + phone : ''].filter(Boolean).join('\n\n')
+      message: ['From the business card page (/hello/).', msg, phone ? 'Phone: ' + phone : ''].filter(Boolean).join('\n\n')
     };
 
     const submit = window.HES && window.HES.submitLead
@@ -161,7 +173,7 @@
         sent.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
       })
       .catch(() => {
-        err.innerHTML = 'Something went wrong sending that. Please email <a href="mailto:' + INBOX + '">' + INBOX + '</a> and Neil will pick it up.';
+        err.innerHTML = 'Something went wrong sending that. Please email <a href="mailto:' + INBOX + '">' + INBOX + '</a> and I’ll pick it up.';
         err.hidden = false;
       })
       .finally(() => { send.disabled = false; });
