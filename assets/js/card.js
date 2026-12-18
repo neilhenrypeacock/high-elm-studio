@@ -9,6 +9,7 @@
 (function () {
   'use strict';
 
+  var SCENES = document.documentElement.getAttribute('data-anim') === 'scenes';
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -152,6 +153,8 @@
     { c: ['#EEDCC6', '#FAF6EF'], light: 1, sh: ['line', 'route', 'six'], dur: 15 },
     { c: ['#FAF8F4', '#E6EFEF'], light: 1, sh: ['ellipses', 'halo', 'halo'], dur: 0 }
   ];
+  if (SCENES) [['scatter', 'line', 'horizon'], ['spiral', 'pin', 'pin'], ['scatter', 'roof', 'roof'], ['line', 'speaker', 'speaker'], ['ring', 'groups', 'groups'],
+    ['scatter', 'keys', 'keys'], ['scatter', 'tree', 'leaf'], ['spiral', 'globe', 'globe'], ['line', 'route', 'six'], ['ellipses', 'halo', 'halo']].forEach(function (f, k) { BEATS[k].sh = f; });
   var LAST = BEATS.length - 1;
   var hex = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); };
   var rgb = function (c, o) { return 'rgb(' + Math.round(c[o]) + ',' + Math.round(c[o + 1]) + ',' + Math.round(c[o + 2]) + ')'; };
@@ -185,7 +188,7 @@
     });
   });
 
-  var N = 90;
+  var N = SCENES ? 150 : 90;
   var cl = function (v) { return Math.max(0, Math.min(1, v)); };
   var rnd = function (i) { var a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12345.678; return [a - Math.floor(a), b - Math.floor(b)]; };
 
@@ -199,9 +202,136 @@
     }
     for (var m = 0; m < 18; m++) pts.push([30, 8 + m / 17 * 82]);
     var V = [[30, 25, 44, 32], [30, 40, 49, 48], [30, 55, 50, 62], [30, 70, 46, 76], [30, 25, 16, 32], [30, 40, 11, 48], [30, 55, 10, 62], [30, 70, 14, 76]];
-    for (var q = 0; pts.length < N; q++) { var vv = V[q % 8], fv = (Math.floor(q / 8) + 1) / 4; pts.push([vv[0] + (vv[2] - vv[0]) * fv, vv[1] + (vv[3] - vv[1]) * fv]); }
+    for (var q = 0; pts.length < N; q++) { var vv = V[q % 8], lv = Math.floor(q / 8), fv = lv < 4 ? (lv + 1) / 4 : ((lv - 4) % 4 + 0.5) / 4; pts.push([vv[0] + (vv[2] - vv[0]) * fv, vv[1] + (vv[3] - vv[1]) * fv]); }
     return pts;
   })();
+
+  /* ---- The picture scenes (the /hello/travel/ version) ---------------------
+     Each scene is a few lines drawn in a box one unit wide (x and y from -0.5
+     to 0.5), with the dots spread evenly along them. A scene can keep some
+     dots back as "actors" that move: a rising sun, a key changing hands. */
+  function circ(x, y, r, n, a0, a1, wob) {
+    var p = [], A = a0 == null ? 0 : a0, B = a1 == null ? 6.283 : a1;
+    for (var k = 0; k <= n; k++) { var a = A + (B - A) * k / n, rr = r * (wob ? 1 + 0.07 * Math.cos(7 * a) : 1); p.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); }
+    return p;
+  }
+  function ell(x, y, rx, ry, n) { var p = []; for (var k = 0; k <= n; k++) { var a = 6.283 * k / n; p.push([x + Math.cos(a) * rx, y + Math.sin(a) * ry]); } return p; }
+  /* A standing person, feet at (x, y), h tall. arm: 1 raised to the right, -1 raised to the left, 0 at rest. */
+  function person(x, y, h, arm) {
+    var sh = y - 0.62 * h, hip = y - 0.3 * h;
+    return [
+      circ(x, y - 0.85 * h, 0.13 * h, 8),
+      [[x, y - 0.71 * h], [x, hip]],
+      [[x - 0.13 * h, y], [x, hip], [x + 0.13 * h, y]],
+      arm > 0 ? [[x - 0.17 * h, y - 0.36 * h], [x, sh], [x + 0.26 * h, y - 0.74 * h]]
+        : arm < 0 ? [[x - 0.26 * h, y - 0.74 * h], [x, sh], [x + 0.17 * h, y - 0.36 * h]]
+        : [[x - 0.17 * h, y - 0.36 * h], [x, sh], [x + 0.17 * h, y - 0.36 * h]]
+    ];
+  }
+  /* Someone in a crowd: a head and shoulders. */
+  function listener(x, y, s) { return [circ(x, y, 0.03 * s, 6), [[x - 0.055 * s, y + 0.085 * s], [x - 0.035 * s, y + 0.048 * s], [x, y + 0.04 * s], [x + 0.035 * s, y + 0.048 * s], [x + 0.055 * s, y + 0.085 * s]]]; }
+  function house(x, y, w, h) {
+    /* (x, y) is the middle of the floor. */
+    return [
+      [[x - w * 0.62, y - h * 0.55], [x, y - h], [x + w * 0.62, y - h * 0.55]],
+      [[x - w * 0.5, y - h * 0.55], [x - w * 0.5, y], [x + w * 0.5, y], [x + w * 0.5, y - h * 0.55]]
+    ];
+  }
+  function sample(paths, n) {
+    var segs = [], total = 0, i, k;
+    paths.forEach(function (p) { for (k = 0; k < p.length - 1; k++) { var d = Math.sqrt(Math.pow(p[k + 1][0] - p[k][0], 2) + Math.pow(p[k + 1][1] - p[k][1], 2)); segs.push([p[k], p[k + 1], d]); total += d; } });
+    var out = [], si = 0, acc = 0;
+    for (i = 0; i < n; i++) {
+      var want = (i + 0.5) / n * total;
+      while (si < segs.length - 1 && acc + segs[si][2] < want) { acc += segs[si][2]; si++; }
+      var s = segs[si], f = s[2] ? (want - acc) / s[2] : 0;
+      out.push([s[0][0] + (s[1][0] - s[0][0]) * f, s[0][1] + (s[1][1] - s[0][1]) * f]);
+    }
+    return out;
+  }
+  var flat = function (a) { return [].concat.apply([], a); };
+  var sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+  var KEY = sample([circ(-0.05, 0, 0.032, 8), [[-0.018, 0], [0.075, 0]], [[0.045, 0], [0.045, 0.028]], [[0.07, 0], [0.07, 0.022]]], 14);
+  var WALKER = sample(person(0, 0, 0.3, 1), 26);
+  var SPOTS = [[-0.33, 0.2], [0, -0.06], [0.33, 0.2]];
+  var SC = {
+    /* The far place: mountains on a horizon, and the sun coming up behind. */
+    horizon: {
+      k: 16,
+      paths: [[[-0.52, 0.2], [0.52, 0.2]], [[-0.5, 0.2], [-0.3, -0.06], [-0.2, 0.06], [0.0, -0.26], [0.13, -0.04], [0.24, -0.14], [0.5, 0.2]], [[-0.07, -0.16], [0, -0.26], [0.045, -0.18]], [[-0.4, 0.29], [-0.1, 0.29]], [[0.05, 0.33], [0.42, 0.33]]],
+      act: function (j, K, t, e) { var a = j / K * 6.283 + t * 0.1, y = 0.12 - 0.5 * sm(e * 1.5); return [0.27 + Math.cos(a) * 0.075, y + Math.sin(a) * 0.075, y < 0.1 ? 0.95 : 0]; }
+    },
+    /* The place on the map, and the right people finding their way to it. */
+    pin: {
+      k: 40,
+      paths: [circ(0, -0.14, 0.19, 22, 2.75, 6.68), [[-0.176, -0.068], [0, 0.26], [0.176, -0.068]], circ(0, -0.14, 0.065, 10), ell(0, 0.27, 0.11, 0.025, 12)],
+      act: function (j, K, t, e) {
+        var road = j % 5, f = ((Math.floor(j / 5) / 8) + t * 0.05) % 1, a = -2.6 + road * 1.05, far = 0.62;
+        var sx = Math.cos(a) * far, sy = 0.1 + Math.sin(a) * far * 0.7, g = sm(f), bend = Math.sin(f * 3.14) * 0.12 * (road % 2 ? 1 : -1);
+        return [sx + (0 - sx) * g + bend, sy + (0.26 - sy) * g, 0.85 * Math.sin(f * 3.14) * sm(e * 3)];
+      }
+    },
+    /* Everything under one roof: the house, and each craft coming in to its place. */
+    roof: {
+      k: 44,
+      paths: flat([house(0, 0.36, 0.72, 0.8), [[[-0.07, 0.36], [-0.07, 0.17], [0.07, 0.17], [0.07, 0.36]]], [[[-0.5, 0.36], [0.5, 0.36]]]]),
+      act: function (j, K, t, e) {
+        var s = j % 11, m = Math.floor(j / 11), col = s % 4, row = Math.floor(s / 4), r = rnd(s + 200);
+        var hx = -0.24 + col * 0.16 + (row === 2 ? 0.08 : 0), hy = -0.04 + row * 0.1;
+        var a = m / 4 * 6.283 + t * 0.6 + s, home = [hx + Math.cos(a) * 0.022, hy + Math.sin(a) * 0.022];
+        var from = [(r[0] - 0.5) * 1.5, -0.75 - r[1] * 0.3], g = sm((e * 15 - s * 0.8 - 4) / 2.5);
+        return [from[0] + (home[0] - from[0]) * g, from[1] + (home[1] - from[1]) * g, 0.2 + 0.75 * g];
+      }
+    },
+    /* Telling your story: one person speaking, and the people it reaches. */
+    speaker: {
+      k: 36,
+      paths: flat([person(-0.33, 0.3, 0.42, 1), [[[-0.46, 0.3], [-0.2, 0.3]]],
+        listener(0.08, 0.1, 1), listener(0.22, 0.06, 1), listener(0.36, 0.1, 1), listener(0.01, 0.24, 1), listener(0.15, 0.21, 1), listener(0.29, 0.21, 1), listener(0.43, 0.24, 1)]),
+      act: function (j, K, t, e) {
+        var arc = j % 4, m = Math.floor(j / 4), f = ((arc / 4) + t * 0.16) % 1, r = 0.07 + f * 0.36, a = -0.62 + (m / 8) * 1.1;
+        return [-0.27 + Math.cos(a) * r, -0.04 + Math.sin(a) * r, 0.9 * Math.sin(f * 3.14)];
+      }
+    },
+    /* Told more than once: the storyteller going from one group to the next. */
+    groups: {
+      k: 26,
+      paths: flat([listener(-0.46, 0.02, 0.9), listener(-0.36, -0.04, 0.9), listener(-0.24, -0.02, 0.9), listener(-0.16, 0.06, 0.9),
+        listener(-0.13, -0.26, 0.9), listener(-0.02, -0.31, 0.9), listener(0.09, -0.3, 0.9), listener(0.17, -0.22, 0.9),
+        listener(0.18, 0.06, 0.9), listener(0.27, -0.02, 0.9), listener(0.39, -0.04, 0.9), listener(0.47, 0.03, 0.9),
+        [[[-0.33, 0.24], [-0.16, 0.06], [-0.04, -0.03]], [[0.04, -0.03], [0.16, 0.06], [0.33, 0.24]]]]),
+      act: function (j, K, t, e) {
+        var ph = (t * 0.11) % 3, a = Math.floor(ph), g = sm((ph - a - 0.45) / 0.5), A = SPOTS[a], B = SPOTS[(a + 1) % 3];
+        var x = A[0] + (B[0] - A[0]) * g, y = A[1] + (B[1] - A[1]) * g - Math.sin(g * 3.14) * 0.03, w = WALKER[j];
+        return [x + w[0], y + w[1] + 0.06, 1];
+      }
+    },
+    /* What we build is yours: the house, and its key handed over. */
+    keys: {
+      k: 14,
+      paths: flat([house(-0.31, 0.3, 0.3, 0.42), [[[-0.34, 0.3], [-0.34, 0.2], [-0.28, 0.2], [-0.28, 0.3]]], person(0.0, 0.3, 0.36, 1), person(0.34, 0.3, 0.36, -1), [[[-0.5, 0.3], [0.5, 0.3]]]]),
+      act: function (j, K, t, e) {
+        var g = sm((e - 0.45) / 0.3), p = KEY[j], bob = Math.sin(t * 1.6) * 0.006;
+        return [0.105 + 0.13 * g + p[0] * 0.9, 0.02 - Math.sin(g * 3.14) * 0.07 + bob + p[1] * 0.9 + (g > 0.98 ? 0 : 0), 1];
+      }
+    },
+    /* High Elm Farm: the elm, the barn and the land. */
+    tree: {
+      k: 0,
+      paths: [circ(-0.1, -0.14, 0.25, 40, 0, 6.283, 1), [[-0.13, 0.1], [-0.14, 0.36]], [[-0.07, 0.1], [-0.06, 0.36]], [[-0.1, 0.12], [-0.1, -0.12]], [[-0.1, 0.02], [-0.21, -0.12]], [[-0.1, -0.04], [0.02, -0.18]],
+        [[-0.52, 0.36], [0.52, 0.36]], [[0.2, 0.2], [0.31, 0.11], [0.42, 0.2]], [[0.22, 0.2], [0.22, 0.36]], [[0.4, 0.2], [0.4, 0.36]], [[0.29, 0.36], [0.29, 0.27], [0.33, 0.27], [0.33, 0.36]], [[-0.45, 0.43], [-0.2, 0.43]], [[0.05, 0.45], [0.35, 0.45]]]
+    },
+    /* The world, and a long way round it. */
+    globe: {
+      k: 18,
+      paths: [circ(0, 0, 0.36, 40), ell(0, 0, 0.36, 0.1, 30), ell(0, 0, 0.15, 0.36, 30), [[-0.31, -0.18], [0.31, -0.18]], [[-0.31, 0.18], [0.31, 0.18]]],
+      act: function (j, K, t, e) {
+        var a = t * 0.45 - j * 0.07, x = Math.cos(a) * 0.5, y = Math.sin(a) * 0.17, c = Math.cos(-0.45), s = Math.sin(-0.45);
+        return [x * c - y * s, x * s + y * c, (Math.sin(a) > 0 ? 1 : 0.12) * (1 - j / K * 0.85)];
+      }
+    }
+  };
+  Object.keys(SC).forEach(function (k) { SC[k].pts = sample(SC[k].paths, N - SC[k].k); });
 
   /* Where dot i wants to be in form s: [x, y, alpha]. These are the forms
      of the homepage dot field (the scatter, the line, the orbits that close
@@ -214,6 +344,11 @@
   function shape(s, i, G, t, lit, e) {
     var r = rnd(i), u = r[0], v = r[1], ph = rnd(i + 50)[0] * 6.283;
     var cx = G.cx, cy = G.cy, M = G.M, W = G.W, H = G.H, P = 6.283, k, an, rr;
+    if (SC[s]) {
+      var sc = SC[s], nb = N - sc.k, U = M * 1.06, q;
+      if (i < nb) { q = sc.pts[i]; return [cx + q[0] * U + Math.sin(t * 0.9 + ph) * 0.9, cy + q[1] * U + Math.cos(t * 0.8 + ph) * 0.9, 0.9]; }
+      q = sc.act(i - nb, sc.k, t, e); return [cx + q[0] * U, cy + q[1] * U, q[2]];
+    }
     if (s === 'scatter') return [u * W + Math.sin(t * 1.7 + ph * 9) * 30, v * H * 0.72 + Math.cos(t * 1.3 + ph * 7) * 30, 0.5];
     if (s === 'line') return [W * (0.08 + 0.84 * u), cy + Math.sin(u * 14 + t * 0.5) * 5, 0.9];
     if (s === 'ellipses') {
@@ -425,9 +560,10 @@
       g.strokeStyle = 'rgba(' + ink + ',' + (base * 0.2).toFixed(3) + ')';
       g.beginPath();
       var P = this.P, lines = 0;
-      for (var m = 0; m < N && lines < 900; m++) for (var k = m + 1; k < N; k++) {
+      var near = SCENES ? 330 : 1500, cap = SCENES ? 2600 : 900;
+      for (var m = 0; m < N && lines < cap; m++) for (var k = m + 1; k < N; k++) {
         var dx = P[m][0] - P[k][0], dy = P[m][1] - P[k][1];
-        if (dx * dx + dy * dy < 1500 && P[m][2] > 0.3 && P[k][2] > 0.3) { g.moveTo(P[m][0], P[m][1]); g.lineTo(P[k][0], P[k][1]); lines++; }
+        if (dx * dx + dy * dy < near && P[m][2] > 0.3 && P[k][2] > 0.3) { g.moveTo(P[m][0], P[m][1]); g.lineTo(P[k][0], P[k][1]); lines++; }
       }
       g.stroke();
     }
@@ -463,7 +599,7 @@
     var lastF = 0;
     setInterval(function () {
       var f = Film.frames || 0, fps = f - lastF; lastF = f;
-      dbg.textContent = 'v7  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
+      dbg.textContent = 'v8  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
         '\n' + (Film.err || 'no errors') + '\n' + window.innerWidth + 'x' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) +
         '\n' + navigator.userAgent.replace(/^.*?\((.*?)\).*$/, '$1').slice(0, 44);
     }, 1000);
