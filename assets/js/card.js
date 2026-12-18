@@ -153,8 +153,8 @@
     { c: ['#EEDCC6', '#FAF6EF'], light: 1, sh: ['line', 'route', 'six'], dur: 15 },
     { c: ['#FAF8F4', '#E6EFEF'], light: 1, sh: ['ellipses', 'halo', 'halo'], dur: 0 }
   ];
-  if (SCENES) [['hz', 'coast', 'coast'], ['hz', 'compass', 'compass'], ['hz', 'lodge', 'lodge'], ['hz', 'fire', 'fire'], ['hz', 'camps', 'camps'],
-    ['hz', 'keys', 'keys'], ['hz', 'elm', 'leaf'], ['hz', 'globe', 'globe'], ['hz', 'map', 'map'], ['hz', 'halo', 'halo']].forEach(function (f, k) { BEATS[k].sh = f; });
+  if (SCENES) [['coast'], ['compass'], ['lodge'], ['fire'], ['camps'], ['keys'], ['elm', 'elm', 'leaf'], ['globe'], ['map'], ['halo']].forEach(function (f, k) { BEATS[k].sh = f; });
+  var FADE = 1;
   var LAST = BEATS.length - 1;
   var hex = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); };
   var rgb = function (c, o) { return 'rgb(' + Math.round(c[o]) + ',' + Math.round(c[o + 1]) + ',' + Math.round(c[o + 2]) + ')'; };
@@ -188,6 +188,8 @@
     });
   });
 
+  var segs = [];
+  (function () { var line = $('.cp-bar__line', film); if (!line) return; BEATS.forEach(function () { var i = document.createElement('i'), b = document.createElement('b'); i.appendChild(b); line.appendChild(i); segs.push(b); }); })();
   var N = SCENES ? 150 : 90;
   var cl = function (v) { return Math.max(0, Math.min(1, v)); };
   var rnd = function (i) { var a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12345.678; return [a - Math.floor(a), b - Math.floor(b)]; };
@@ -287,7 +289,7 @@
       k: 22,
       paths: [circ(0, -0.06, 0.3, 44), [[0, -0.36], [0, -0.3]], [[0, 0.18], [0, 0.24]], [[-0.3, -0.06], [-0.24, -0.06]], [[0.24, -0.06], [0.3, -0.06]], circ(0.263, -0.392, 0.03, 8)],
       act: function (j, K, t, e) {
-        var a = NEEDLE(t, e), f = Math.floor(j / 2) / 10, r = -0.11 + 0.35 * f, w = (j % 2 ? 1 : -1) * 0.016 * (1 - Math.abs(f - 0.3) * 1.4);
+        var a = NEEDLE(t, e), f = (j < 11 ? j : 21 - j) / 10, r = -0.11 + 0.35 * f, w = (j < 11 ? 1 : -1) * 0.016 * (1 - Math.abs(f - 0.3) * 1.4);
         return [Math.cos(a) * r - Math.sin(a) * w, -0.06 + Math.sin(a) * r + Math.cos(a) * w, 1];
       },
       trav: function (t, e) { var a = NEEDLE(t, e); return [Math.cos(a) * 0.25, -0.06 + Math.sin(a) * 0.25]; }
@@ -378,12 +380,13 @@
     var r = rnd(i), u = r[0], v = r[1], ph = rnd(i + 50)[0] * 6.283;
     var cx = G.cx, cy = G.cy, M = G.M, W = G.W, H = G.H, P = 6.283, k, an, rr;
     if (SC[s]) {
-      var sc = SC[s], U = M * 1.06, q, sx = Math.sin(t * 0.9 + ph) * 0.9, sy = Math.cos(t * 0.8 + ph) * 0.9;
-      /* The first thirty dots are the horizon, and stay where they are. */
-      if (i < 30) return [cx + (-0.56 + 1.12 * i / 29) * U, cy + HZ * U + Math.sin(i * 0.9 + t * 0.6) * 1.2, 0.8];
+      /* The horizon (the first thirty dots) never moves. The picture draws
+         itself along its lines, holds, and fades before the next. */
+      var sc = SC[s], U = M * 1.06, q, on = e / 0.2;
+      if (i < 30) return [cx + (-0.56 + 1.12 * i / 29) * U, cy + HZ * U, 0.75];
       var nb = N - 30 - sc.k;
-      if (i - 30 < nb) { q = sc.pts[i - 30]; return [cx + q[0] * U + sx, cy + q[1] * U + sy, 0.9]; }
-      q = sc.act(i - 30 - nb, sc.k, t, e); return [cx + q[0] * U, cy + q[1] * U, q[2]];
+      if (i - 30 < nb) { q = sc.pts[i - 30]; return [cx + q[0] * U, cy + q[1] * U, 0.9 * sm((on * 1.35 - (i - 30) / nb) * 4) * FADE]; }
+      q = sc.act(i - 30 - nb, sc.k, t, e); return [cx + q[0] * U, cy + q[1] * U, q[2] * sm(on - 0.7) * FADE];
     }
     if (s === 'scatter') return [u * W + Math.sin(t * 1.7 + ph * 9) * 30, v * H * 0.72 + Math.cos(t * 1.3 + ph * 7) * 30, 0.5];
     if (s === 'line') return [W * (0.08 + 0.84 * u), cy + Math.sin(u * 14 + t * 0.5) * 5, 0.9];
@@ -481,6 +484,8 @@
     pause: function () {},
     play: function (on) {
       this.playing = on;
+      film.classList.toggle('is-paused', !on);
+      var pb = $('[data-play]', film); if (pb) pb.setAttribute('aria-label', on ? 'Pause' : 'Play');
     },
     go: function (b) {
       b = Math.max(0, Math.min(LAST, b));
@@ -520,6 +525,8 @@
       this.clock();
       var B = BEATS[this.beat], pr = B.dur ? Math.min(1, this.elapsed / B.dur) : Math.min(1, this.elapsed / 12);
       var lit = Math.floor((pr - 0.42) * 12);
+      for (var sg = 0; sg < segs.length; sg++) segs[sg].style.width = (sg < this.beat ? 100 : sg === this.beat ? pr * 100 : 0).toFixed(1) + '%';
+      FADE = B.dur ? 1 - sm((pr - 0.94) / 0.06) : 1;
       try { this.paint(B, pr); this.draw(B.sh, lit, pr); } catch (err) { this.err = String(err); }
     },
     /* The ground: two colours eased towards the screen's own, slowly. */
@@ -562,7 +569,12 @@
       /* The shape is the picture: large, in the upper part, above the words. */
       var sm = H < 700, G = { W: W, H: H, cx: W / 2, cy: H * (sm ? 0.22 : 0.25), M: Math.min(W * 0.84, H * (sm ? 0.3 : 0.36)) };
       if (!this.P) { this.P = []; for (i = 0; i < N; i++) this.P.push([W / 2 + (rnd(i)[0] - 0.5) * 24, G.cy + (rnd(i)[1] - 0.5) * 24, 0, 0, 0]); this.moved = true; }
-      if (this.moved) { this.moved = false; this.t0 = t; for (i = 0; i < N; i++) { q = this.P[i]; q[3] = q[0]; q[4] = q[1]; } }
+      if (this.moved) {
+        this.moved = false; this.t0 = t;
+        for (i = 0; i < N; i++) { q = this.P[i]; q[3] = q[0]; q[4] = q[1]; }
+        /* A picture does not crawl into the next one: it goes, and the new one is drawn. */
+        if (SCENES) { this.t0 = -99; var keep = SC[forms[0]] ? 30 : 0; for (i = keep; i < N; i++) this.P[i][2] = 0; }
+      }
       var ez = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
       var gl = Math.min(1, (t - this.t0) / 2.8), ge = ez(gl);
 
@@ -574,7 +586,7 @@
       var g = cv.getContext('2d');
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.globalCompositeOperation = 'destination-out';
-      g.fillStyle = 'rgba(0,0,0,0.2)';
+      g.fillStyle = SCENES ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.2)';
       g.fillRect(0, 0, cv.width, cv.height);
       g.globalCompositeOperation = 'source-over';
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -604,15 +616,25 @@
         g.fillStyle = 'rgba(' + ink + ',' + (T[2] * 0.16).toFixed(3) + ')'; g.beginPath(); g.arc(T[0], T[1], 8, 0, 6.283); g.fill();
         g.fillStyle = 'rgba(' + ink + ',' + T[2].toFixed(3) + ')'; g.beginPath(); g.arc(T[0], T[1], 3.1, 0, 6.283); g.fill();
       }
-      /* Neighbour threads. */
-      g.lineWidth = 0.6;
-      g.strokeStyle = 'rgba(' + ink + ',' + (base * 0.2).toFixed(3) + ')';
+      /* Threads. In the pictures a dot joins only the next dot on its own
+         line, so the drawing reads as fine lines, not webs. */
+      g.lineWidth = SCENES ? 0.8 : 0.6;
+      g.strokeStyle = 'rgba(' + ink + ',' + (base * (SCENES ? 0.5 : 0.2)).toFixed(3) + ')';
       g.beginPath();
-      var P = this.P, lines = 0;
-      var near = SCENES ? 470 : 1500, cap = SCENES ? 2600 : 900;
-      for (var m = 0; m < N && lines < cap; m++) for (var k = m + 1; k < N; k++) {
-        var dx = P[m][0] - P[k][0], dy = P[m][1] - P[k][1];
-        if (dx * dx + dy * dy < near && P[m][2] > 0.3 && P[k][2] > 0.3) { g.moveTo(P[m][0], P[m][1]); g.lineTo(P[k][0], P[k][1]); lines++; }
+      var P = this.P, lines = 0, dx, dy;
+      if (SCENES && SC[forms[j0]] && ee === 0) {
+        var lim = N - 1;
+        for (var m2 = 0; m2 < lim; m2++) {
+          if (m2 === 29) continue;
+          dx = P[m2][0] - P[m2 + 1][0]; dy = P[m2][1] - P[m2 + 1][1];
+          if (dx * dx + dy * dy < 500 && P[m2][2] > 0.25 && P[m2 + 1][2] > 0.25) { g.moveTo(P[m2][0], P[m2][1]); g.lineTo(P[m2 + 1][0], P[m2 + 1][1]); }
+        }
+      } else {
+        var near = SCENES ? 470 : 1500, cap = SCENES ? 2600 : 900;
+        for (var m = 0; m < N && lines < cap; m++) for (var k = m + 1; k < N; k++) {
+          dx = P[m][0] - P[k][0]; dy = P[m][1] - P[k][1];
+          if (dx * dx + dy * dy < near && P[m][2] > 0.3 && P[k][2] > 0.3) { g.moveTo(P[m][0], P[m][1]); g.lineTo(P[m][0] - dx, P[m][1] - dy); lines++; }
+        }
       }
       g.stroke();
     }
@@ -626,6 +648,7 @@
   film.addEventListener('click', function (e) {
     var s = e.target.closest('[data-step]');
     if (s) { e.preventDefault(); Film.step(+s.dataset.step); return; }
+    if (e.target.closest('[data-play]')) { e.preventDefault(); Film.play(!Film.playing); return; }
     if (e.target.closest('[data-menu]')) { e.preventDefault(); showMenu(menu.hidden); return; }
     if (e.target.closest('[data-menu-go]')) { e.preventDefault(); showMenu(false); Film.play(true); Film.go(0); return; }
     if (e.target.closest('#cp-menu [data-open]')) showMenu(false);
@@ -648,7 +671,7 @@
     var lastF = 0;
     setInterval(function () {
       var f = Film.frames || 0, fps = f - lastF; lastF = f;
-      dbg.textContent = 'v9  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
+      dbg.textContent = 'v10  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
         '\n' + (Film.err || 'no errors') + '\n' + window.innerWidth + 'x' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) +
         '\n' + navigator.userAgent.replace(/^.*?\((.*?)\).*$/, '$1').slice(0, 44);
     }, 1000);

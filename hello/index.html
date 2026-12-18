@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/card.css?v=10">
+<link rel="stylesheet" href="/assets/css/card.css?v=11">
 <link rel="preload" as="image" href="/assets/images/candide-ai/neil.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
@@ -192,8 +192,12 @@
     </article>
   </div>
 
-  <!-- Only the menu stays, small, in the corner. -->
-  <button class="cp-pill" type="button" data-menu aria-expanded="false" aria-controls="cp-menu">Menu</button>
+  <!-- The bar at the foot: pause, progress (this slide and the whole story), menu. -->
+  <div class="cp-bar">
+    <button class="cp-bar__btn cp-bar__play" type="button" data-play aria-label="Pause"></button>
+    <div class="cp-bar__line" aria-hidden="true"></div>
+    <button class="cp-bar__btn cp-bar__menu" type="button" data-menu aria-expanded="false" aria-controls="cp-menu" aria-label="Menu"><span></span></button>
+  </div>
 
   <!-- Shown on the first two slides only: how to move. -->
   <p class="cp-hint cp-hint--back" aria-hidden="true">Back</p>
@@ -217,6 +221,6 @@
 </main>
 
 <script src="/assets/js/lead.js" defer></script>
-<script src="/assets/js/card.js?v=10" defer></script>
+<script src="/assets/js/card.js?v=11" defer></script>
 </body>
 </html>
