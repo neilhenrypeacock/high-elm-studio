@@ -126,21 +126,26 @@
   /* ---- 03 Meet Neil: tap-through screens ------------------------------- */
   /* Each screen: which photo sits behind it (-1 none) and the shape the dots
      draw. The words are in the markup. */
+  /* Each screen: its two colours (top, bottom), whether the words sit on a
+     light ground, and the shape the dots draw. It opens in the dusk blue of
+     the welcome film, then warms and lightens: glacier, sand, sage, amber. */
   var BEATS = [
-    { ph: 0, sh: 'drift' },
-    { ph: 1, sh: 'drift' },
-    { ph: 2, sh: 'drift' },
-    { ph: -1, sh: 'drift' },
-    { ph: -1, sh: 'ring' },
-    { ph: -1, sh: 'route' },
-    { ph: -1, sh: 'one' },
-    { ph: -1, sh: 'three' },
-    { ph: -1, sh: 'hub' },
-    { ph: -1, sh: 'ring' },
-    { ph: -1, sh: 'leaf' }
+    { c: ['#1E3442', '#3E6474'], light: 0, sh: 'drift' },
+    { c: ['#3E6474', '#86AFBA'], light: 0, sh: 'route' },
+    { c: ['#DCE8EA', '#F4EFE6'], light: 1, sh: 'drift' },
+    { c: ['#EDE2D0', '#F8F2E8'], light: 1, sh: 'scatter' },
+    { c: ['#C9DCD9', '#EEF3F0'], light: 1, sh: 'ring' },
+    { c: ['#F1E1CC', '#FAF4EA'], light: 1, sh: 'route' },
+    { c: ['#D6E5EA', '#F6F4EF'], light: 1, sh: 'one' },
+    { c: ['#E8DBC7', '#FAF6EF'], light: 1, sh: 'three' },
+    { c: ['#24404F', '#4E7A8A'], light: 0, sh: 'hub' },
+    { c: ['#EADBC6', '#FAF6EF'], light: 1, sh: 'ring' },
+    { c: ['#FAF8F4', '#E3EEF0'], light: 1, sh: 'leaf' }
   ];
   var LAST = BEATS.length - 1;
-  var beatEls = $$('.cp-beat', film), phEls = $$('.cp-film__ph img', film);
+  var hex = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); };
+  var rgb = function (c, o) { return 'rgb(' + Math.round(c[o]) + ',' + Math.round(c[o + 1]) + ',' + Math.round(c[o + 2]) + ')'; };
+  var beatEls = $$('.cp-beat', film), bgCv = $('.cp-film__bg', film);
   var cv = $('.cp-film__dots', film), segsEl = $('.cp-segs', film);
   var countEl = $('.cp-count b', film), menu = $('#cp-menu');
   var backBtn = $('.cp-arrow--back', film), nextBtn = $('.cp-arrow--next', film);
@@ -168,7 +173,7 @@
   /* Target [x, y, alpha] for dot i in shape s, at time t. */
   function target(s, i, G, t, lit) {
     var r = rnd(i), cx = G.cx, cy = G.cy, M = G.M, P = Math.PI * 2;
-    if (s === 'drift') return [r[0] * G.W + Math.sin(t * 0.25 + i) * 18, r[1] * G.H * 0.62 + Math.cos(t * 0.22 + i) * 18, 0.22];
+    if (s === 'drift') return [r[0] * G.W + Math.sin(t * 0.25 + i) * 24, r[1] * G.H + Math.cos(t * 0.22 + i) * 24, 0.55];
     if (s === 'ring') { var a = i / N * P + t * 0.05; return [cx + Math.cos(a) * M * 0.42, cy + Math.sin(a) * M * 0.42, 0.55]; }
     if (s === 'route') {
       var u = i / (N - 1), x = cx - M * 0.5 + u * M;
@@ -186,13 +191,14 @@
       if (i < 42) { var ak = r[0] * P + t * 0.4, rk = M * 0.04 * Math.sqrt(r[1]); return [nd[0] + Math.cos(ak) * rk, nd[1] + Math.sin(ak) * rk, 0.8]; }
       var fl = (r[0] + t * 0.12) % 1; return [cx + (nd[0] - cx) * fl, cy + (nd[1] - cy) * fl, 0.25 + 0.5 * Math.sin(fl * Math.PI)];
     }
+    if (s === 'scatter') { var sa = r[0] * P + t * (0.05 + r[1] * 0.1), sr = M * (0.15 + 0.5 * r[1]); return [cx + Math.cos(sa) * sr * 1.1 + Math.sin(t * 0.7 + i) * 10, cy + Math.sin(sa) * sr + Math.cos(t * 0.6 + i) * 10, 0.5]; }
     if (s === 'one') { var ao = r[0] * P + t * 0.2, ro = M * 0.16 * Math.sqrt(r[1]); return [cx + Math.cos(ao) * ro, cy + Math.sin(ao) * ro, 0.75]; }
     if (s === 'leaf') { var L = LEAF[i], sc = M * 0.8 / 89; return [cx + (L[0] - 30) * sc + Math.sin(t * 0.8 + i) * 0.6, cy + (L[1] - 48.5) * sc, 0.9]; }
     return [cx, cy, 0];
   }
 
   var Film = {
-    raf: 0, beat: 0, shown: 0, taps: 0, P: null,
+    raf: 0, beat: 0, shown: 0, taps: 0, P: null, col: null,
     start: function () {
       this.P = null; this.taps = 0;
       film.classList.remove('is-learnt');
@@ -207,7 +213,7 @@
       this.beat = b;
       this.shown = performance.now();
       beatEls.forEach(function (e, k) { e.classList.toggle('is-on', k === b); e.setAttribute('aria-hidden', k === b ? 'false' : 'true'); });
-      phEls.forEach(function (e, k) { e.classList.toggle('is-on', k === BEATS[b].ph); });
+      film.classList.toggle('is-light', !!BEATS[b].light);
       segs.forEach(function (e, k) { e.classList.toggle('is-done', k <= b); });
       countEl.textContent = b + 1;
       backBtn.disabled = b === 0;
@@ -224,7 +230,25 @@
       this.raf = requestAnimationFrame(this.tick.bind(this));
       var since = (now - this.shown) / 1000;
       var lit = BEATS[this.beat].sh === 'three' ? Math.min(2, Math.floor(since - 0.5)) : -1;
+      this.paint(BEATS[this.beat]);
       this.draw(BEATS[this.beat].sh, lit, now / 1000);
+    },
+    /* The ground: two colours eased towards the screen's own, slowly. */
+    paint: function (B) {
+      var tgt = hex(B.c[0]).concat(hex(B.c[1]), B.light ? [12, 21, 32] : [250, 248, 244]);
+      if (!this.col) this.col = tgt.slice();
+      for (var k = 0; k < 9; k++) this.col[k] += (tgt[k] - this.col[k]) * (RM ? 1 : 0.035);
+      var W = bgCv.clientWidth, H = bgCv.clientHeight;
+      if (bgCv.width !== W) { bgCv.width = W; bgCv.height = H; }
+      var g = bgCv.getContext('2d'), c = this.col;
+      var gr = g.createLinearGradient(0, 0, W * 0.3, H);
+      gr.addColorStop(0, rgb(c, 0)); gr.addColorStop(1, rgb(c, 3));
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      /* A soft light that drifts, like sun through a window. */
+      var t = performance.now() / 1000, lx = W * (0.5 + 0.25 * Math.sin(t * 0.07)), ly = H * (0.32 + 0.1 * Math.cos(t * 0.05));
+      var rg = g.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * 0.7);
+      rg.addColorStop(0, 'rgba(255,250,240,0.22)'); rg.addColorStop(1, 'rgba(255,250,240,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, W, H);
     },
     draw: function (sh, lit, t) {
       var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -232,7 +256,8 @@
       var g = cv.getContext('2d');
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
-      var G = { W: W, H: H, cx: W / 2, cy: H * (W < 700 ? 0.3 : 0.33), M: Math.min(W * 0.74, H * 0.36) };
+      var G = { W: W, H: H, cx: W / 2, cy: H * 0.5, M: Math.min(W * 0.92, H * 0.5) };
+      var c = this.col || [0, 0, 0, 0, 0, 0, 250, 248, 244], ink = Math.round(c[6]) + ',' + Math.round(c[7]) + ',' + Math.round(c[8]);
       if (!this.P) this.P = [];
       var pts = [];
       for (var i = 0; i < N; i++) {
@@ -241,7 +266,7 @@
         var sp = RM ? 1 : 0.025 + rnd(i + 9)[0] * 0.02;
         q[0] += (tg[0] - q[0]) * sp; q[1] += (tg[1] - q[1]) * sp; q[2] += (tg[2] - q[2]) * 0.05;
         pts.push(q);
-        g.fillStyle = 'rgba(250,248,244,' + q[2].toFixed(3) + ')';
+        g.fillStyle = 'rgba(' + ink + ',' + (q[2] * 0.55).toFixed(3) + ')';
         g.beginPath(); g.arc(q[0], q[1], 1.6, 0, 7); g.fill();
       }
       if (sh !== 'drift') {
@@ -251,7 +276,7 @@
           if (d2 > 1600) continue;
           var al = (1 - Math.sqrt(d2) / 40) * Math.min(pts[m][2], pts[c][2]) * 0.35;
           if (al < 0.02) continue;
-          g.strokeStyle = 'rgba(250,248,244,' + al.toFixed(3) + ')';
+          g.strokeStyle = 'rgba(' + ink + ',' + (al * 0.6).toFixed(3) + ')';
           g.beginPath(); g.moveTo(pts[m][0], pts[m][1]); g.lineTo(pts[c][0], pts[c][1]); g.stroke();
         }
       }
