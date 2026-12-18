@@ -105,24 +105,23 @@
   align-items: center;
   text-align: center;
 }
-.cp-arrive__leaf, .cp-arrive__word {
-  opacity: 0;
-  filter: blur(8px);
-  transform: translateY(14px);
-  animation: cp-in 1800ms var(--cp-ease) forwards;
-}
-.cp-arrive__leaf { width: 44px; height: auto; animation-delay: 300ms; }
-.cp-arrive__word { width: min(64vw, 260px); height: auto; margin-top: 18px; animation-delay: 550ms; }
+/* The same lockup as the homepage, at the same sizes (pairing rule: --b is
+   the leaf body height). */
+.cp-lockup { --b: clamp(32px, 3.6vw, 50px); display: flex; align-items: flex-start; gap: calc(var(--b) * 0.232); opacity: 0; transform: translateY(14px); animation: cp-in 1800ms var(--cp-ease) 300ms forwards; }
+.cp-lockup__leaf { display: block; height: calc(var(--b) * 1.0707); width: auto; }
+.cp-lockup__word { display: block; height: calc(var(--b) * 0.5616); width: auto; margin-top: calc(var(--b) * 0.3016); }
 .cp-arrive__line {
-  margin: 22px 0 0;
-  max-width: 18em;
-  font: 400 17px/1.45 'Tenor Sans', sans-serif;
+  margin: 18px 0 0;
+  font: 400 13px/1.5 'Tenor Sans', sans-serif;
   letter-spacing: 0.01em;
-  color: rgba(250, 248, 244, 0.92);
+  white-space: nowrap;
+  color: #C9CDD2;
+  text-shadow: 0 1px 14px rgba(12, 21, 32, 0.7), 0 0 3px rgba(12, 21, 32, 0.35);
   opacity: 0;
   animation: cp-fade 1600ms var(--cp-ease) 1400ms forwards;
 }
-@keyframes cp-in { to { opacity: 1; filter: blur(0); transform: none; } }
+@media (min-width: 600px) { .cp-arrive__line { font-size: 14px; } }
+@keyframes cp-in { to { opacity: 1; transform: none; } }
 @keyframes cp-fade { to { opacity: 1; } }
 
 .cp-go {
@@ -488,8 +487,6 @@
 
 @media (min-width: 700px) {
   .cp-arrive { padding-bottom: 56px; }
-  .cp-arrive__word { width: 320px; }
-  .cp-arrive__line { font-size: 20px; }
   .cp-sheet__card { bottom: 50%; transform: translateY(calc(50% + 40px)); max-height: calc(100vh - 80px); max-height: calc(100svh - 80px); }
   .cp-sheet.is-open .cp-sheet__card { transform: translateY(50%); }
   .cp-film__beats { bottom: 140px; }
@@ -499,7 +496,6 @@
   /* Reduce Motion on the phone: nothing moves about, but the gentle fades stay.
      (Shortening every animation made the looping ones flicker.) */
   .cp-arrive__poster, .cp-arrive__film, .cp-film__grain { animation: none !important; }
-  .cp-ln { transform: none !important; }
 }
 
 /* On a light screen the end buttons swap to ink. */
@@ -507,59 +503,91 @@
 .cp-film.is-light .cp-beat__go .cp-btn--line { background: transparent; color: var(--cp-ink); border-color: rgba(12, 21, 32, 0.5); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 
-/* --- The story: chapters that read like a page -------------------------------
-   Every chapter is set the same way: its name and number on a hairline at the
-   same height, one larger line, then small prose, all ranged left. */
+/* --- The story -----------------------------------------------------------------
+   Nothing on screen but the moving shape above and the words below it. */
 
 .cp-film__beats { top: 0; bottom: 0; }
 .cp-ch {
   left: 32px; right: 32px;
-  top: calc(env(safe-area-inset-top, 0px) + 19vh);
+  top: 51%;
   max-width: 21em;
   margin: 0 auto;
   text-align: left;
   filter: none;
   transform: none;
-  transition: opacity 1400ms var(--cp-ease);
+  opacity: 1;
+  transition: none;
 }
-.cp-ch.is-on { transform: none; transition-delay: 500ms; }
-.cp-ch.is-out { filter: none; transform: none; transition: opacity 1000ms var(--cp-ease); }
-.cp-ch__k {
-  display: flex;
-  justify-content: space-between;
-  margin: 0 0 26px;
-  padding-bottom: 13px;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(var(--fg), 0.62);
-  position: relative;
-}
-.cp-ch__n { letter-spacing: 0.14em; color: rgba(var(--fg), 0.42); font-variant-numeric: tabular-nums; }
-/* The hairline draws across slowly, for as long as the chapter is read. */
-.cp-ch__k::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: rgba(var(--fg), 0.3); transform: scaleX(0); transform-origin: left; transition: transform 0ms linear 1000ms; }
-.cp-ch.is-on .cp-ch__k::after { transform: scaleX(1); transition: transform 3200ms var(--cp-ease) 700ms; }
-.cp-ln {
-  margin: 0 0 11px;
-  font-size: 14px;
-  line-height: 1.75;
-  color: rgba(var(--fg), 0.76);
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 800ms var(--cp-ease), transform 0ms linear 1000ms;
-}
-.cp-ch.is-on .cp-ln { opacity: 1; transform: none; transition: opacity 2200ms var(--cp-ease), transform 2600ms var(--cp-ease); transition-delay: var(--d, 0ms); }
-.cp-ln--lead { margin-bottom: 18px; max-width: 15em; font: 400 22px/1.32 'Tenor Sans', sans-serif; letter-spacing: 0.005em; color: rgb(var(--fg)); }
+.cp-ch.is-on { filter: none; transform: none; transition: none; }
+/* A slide that is leaving comes towards you and past, as the lines do at the
+   foot of the homepage. */
+.cp-ch.is-out { opacity: 0; transform: scale(2.3); filter: blur(10px); transform-origin: 50% 30%; transition: opacity 1000ms ease-in, transform 1500ms ease-in, filter 1200ms ease-in; }
+/* The first line of each slide arrives from far off, then settles. */
+.cp-ln--lead { transform-origin: 0 70%; transform: scale(0.6); transition: transform 400ms; }
+.cp-ch.is-on .cp-ln--lead { transform: none; transition: transform 5200ms var(--cp-ease) 1900ms; }
+.cp-ln { margin: 0 0 11px; font-size: 14px; line-height: 1.75; color: rgba(var(--fg), 0.78); }
+.cp-ln--lead { margin-bottom: 16px; max-width: 15em; font: 400 22px/1.32 'Tenor Sans', sans-serif; letter-spacing: 0.005em; color: rgb(var(--fg)); }
 .cp-ch--list .cp-ln { margin-bottom: 4px; }
-.cp-ch--list .cp-ln--lead { margin-bottom: 18px; }
-.cp-ch--list .cp-ln + .cp-ln--lead { margin-top: 18px; }
-.cp-ch .cp-beat__go { margin-top: 24px; }
-.cp-tap { top: 84px; bottom: 84px; }
+.cp-ch--list .cp-ln--lead { margin-bottom: 16px; }
+.cp-ch--list .cp-ln + .cp-ln--lead { margin-top: 16px; }
+.cp-ln--run { line-height: 2; }
+.cp-ln--run .cp-w { white-space: nowrap; }
+.cp-dot { display: inline-block; margin: 0 0 0 6px; opacity: 0; color: rgba(var(--fg), 0.45); transition: opacity 500ms; }
+.cp-ch.is-on .cp-dot { opacity: 1; transition: opacity 1200ms var(--cp-ease); transition-delay: var(--d, 0ms); }
+
+/* Each word rises out of a soft blur into place, one after another; a slide
+   that is leaving lifts away and fades. */
+.cp-w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.9em);
+  filter: blur(5px);
+  transition: opacity 900ms var(--cp-ease), transform 1100ms var(--cp-ease), filter 900ms var(--cp-ease);
+}
+.cp-ch.is-on .cp-w {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 1800ms var(--cp-ease), transform 2200ms var(--cp-ease), filter 1800ms var(--cp-ease);
+  transition-delay: var(--d, 0ms);
+}
+.cp-ch .cp-beat__go { margin-top: 22px; opacity: 0; transform: translateY(12px); transition: opacity 600ms; }
+.cp-ch.is-on .cp-beat__go { opacity: 1; transform: none; transition: opacity 2000ms var(--cp-ease), transform 2200ms var(--cp-ease); transition-delay: var(--d, 0ms); }
+
+/* The only control left on screen. */
+.cp-film > .cp-pill { position: absolute; right: 18px; top: calc(14px + env(safe-area-inset-top, 0px)); min-height: 30px; padding: 0 13px; font-size: 10px; border-color: rgba(var(--fg), 0.28); background: none; color: rgba(var(--fg), 0.7); }
+.cp-tap { top: 60px; bottom: 0; }
+
+/* How to move, shown on the first two slides and never again. */
+.cp-hint { position: absolute; top: 42%; margin: 0; font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgb(var(--fg)); opacity: 0; pointer-events: none; }
+.cp-hint--back { left: 16px; }
+.cp-hint--next { right: 16px; }
+.cp-hint--next::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border: solid rgb(var(--fg)); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg) translateY(-1px); }
+.cp-hint--back::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border: solid rgb(var(--fg)); border-width: 0 0 1.5px 1.5px; transform: rotate(45deg) translateY(-1px); }
+.cp-film.is-hinting .cp-hint { animation: cp-hint 15s ease-in-out both; }
+@keyframes cp-hint { 0%, 40% { opacity: 0; } 48%, 58% { opacity: 0.85; } 66%, 74% { opacity: 0; } 80%, 90% { opacity: 0.85; } 100% { opacity: 0; } }
+
+/* The mark on the last slide: painted leaf and name, inside the ring of dots. */
+.cp-endmark { position: absolute; left: 0; right: 0; top: 27%; display: flex; flex-direction: column; align-items: center; transform: translateY(-50%) scale(0.94); opacity: 0; transition: opacity 800ms; pointer-events: none; }
+.cp-endmark__leaf { width: 76px; height: auto; }
+.cp-endmark__word { width: 190px; height: auto; margin-top: 18px; }
+.cp-film.is-last .cp-endmark { opacity: 1; transform: translateY(-50%); transition: opacity 3200ms var(--cp-ease) 1200ms, transform 6000ms var(--cp-ease) 1200ms; }
+
 @media (min-width: 700px) {
-  .cp-ch { top: 24vh; }
   .cp-ln { font-size: 15px; }
   .cp-ln--lead { font-size: 26px; }
+}
+@media (max-height: 700px) {
+  .cp-ch { top: 47%; }
+  .cp-ln { font-size: 13px; margin-bottom: 8px; }
+  .cp-ln--lead { font-size: 20px; margin-bottom: 12px; }
+  .cp-beat--end { top: 44%; }
+  .cp-beat--end .cp-btn { min-height: 46px; }
+  .cp-endmark { top: 22%; }
+  .cp-endmark__leaf { width: 54px; }
+  .cp-endmark__word { width: 150px; margin-top: 12px; }
+}
+/* Phones draw blur slowly, so (as on the homepage) they go without it. */
+@media (hover: none) {
+  .cp-w, .cp-ch.is-out { filter: none !important; }
 }
 
 /* Add ?debug to the address to see what the phone is doing. */

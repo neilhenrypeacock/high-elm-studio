@@ -16,13 +16,24 @@
   /* ---- 01 The welcome film, after the page has loaded ------------------- */
   window.addEventListener('load', function () {
     var v = $('#arrive-film');
-    if (!v || RM) return;
+    if (!v) return;
     var conn = navigator.connection;
     if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
-    var s = v.querySelector('source');
-    s.src = s.dataset.src;
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    var show = function () { v.classList.add('is-on'); };
+    v.addEventListener('playing', show);
+    /* Phones in Low Power Mode refuse a film that starts by itself but allow
+       one started from a touch: so try now, and again on the first touch. */
+    var tryPlay = function () {
+      if (!v.paused) return;
+      try { var a = v.play(); if (a && a.catch) a.catch(function () { if (v.readyState >= 2) show(); }); } catch (e) {}
+    };
+    v.src = v.querySelector('source').getAttribute('data-src');
     v.load();
-    v.addEventListener('canplay', function () { v.play().then(function () { v.classList.add('is-on'); }).catch(function () {}); }, { once: true });
+    tryPlay();
+    v.addEventListener('canplay', tryPlay);
+    ['touchstart', 'touchend', 'click'].forEach(function (t) { window.addEventListener(t, tryPlay, { passive: true }); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
   });
 
   /* ---- Views: open, close, and the back button -------------------------- */
@@ -130,31 +141,48 @@
      light ground, and the shape the dots draw. It opens in the dusk blue of
      the welcome film, then warms and lightens: glacier, sand, sage, amber. */
   var BEATS = [
-    { c: ['#1B2F3B', '#35596A'], light: 0, sh: 'drift', dur: 15 },
-    { c: ['#4A7181', '#9BBFC8'], light: 0, sh: 'route', dur: 15 },
-    { c: ['#C4DADF', '#EAF0EE'], light: 1, sh: 'scatter', dur: 15 },
-    { c: ['#DCE8E6', '#F4F1E8'], light: 1, sh: 'ring', dur: 15 },
-    { c: ['#E6EBE0', '#F8F3E8'], light: 1, sh: 'three', dur: 15 },
-    { c: ['#EFE8D8', '#FAF5EA'], light: 1, sh: 'hub', dur: 15 },
-    { c: ['#F3E6D2', '#FAF5EC'], light: 1, sh: 'drift', dur: 15 },
-    { c: ['#F1DFC8', '#FAF3E8'], light: 1, sh: 'route', dur: 15 },
-    { c: ['#EEDCC6', '#FAF6EF'], light: 1, sh: 'ring', dur: 15 },
-    { c: ['#FAF8F4', '#E6EFEF'], light: 1, sh: 'leaf', dur: 0 }
+    { c: ['#1B2F3B', '#35596A'], light: 0, sh: ['scatter', 'line', 'ellipses'], dur: 15 },
+    { c: ['#4A7181', '#9BBFC8'], light: 0, sh: ['spiral', 'ring', 'rose'], dur: 15 },
+    { c: ['#C4DADF', '#EAF0EE'], light: 1, sh: ['rings3', 'hub', 'hub'], dur: 15 },
+    { c: ['#DCE8E6', '#F4F1E8'], light: 1, sh: ['line', 'wave', 'wave'], dur: 15 },
+    { c: ['#E6EBE0', '#F8F3E8'], light: 1, sh: ['ring', 'three', 'three'], dur: 15 },
+    { c: ['#EFE8D8', '#FAF5EA'], light: 1, sh: ['scatter', 'rings3', 'hub'], dur: 15 },
+    { c: ['#F3E6D2', '#FAF5EC'], light: 1, sh: ['scatter', 'leaf', 'leaf'], dur: 15 },
+    { c: ['#F1DFC8', '#FAF3E8'], light: 1, sh: ['spiral', 'ellipses', 'rose'], dur: 15 },
+    { c: ['#EEDCC6', '#FAF6EF'], light: 1, sh: ['line', 'route', 'six'], dur: 15 },
+    { c: ['#FAF8F4', '#E6EFEF'], light: 1, sh: ['ellipses', 'halo', 'halo'], dur: 0 }
   ];
   var LAST = BEATS.length - 1;
   var hex = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); };
   var rgb = function (c, o) { return 'rgb(' + Math.round(c[o]) + ',' + Math.round(c[o + 1]) + ',' + Math.round(c[o + 2]) + ')'; };
   var beatEls = $$('.cp-beat', film), bgCv = $('.cp-film__bg', film);
-  var cv = $('.cp-film__dots', film), segsEl = $('.cp-segs', film);
-  var playBtn = $('[data-play]', film), menu = $('#cp-menu');
-  var backBtn = $('.cp-arrow--back', film), nextBtn = $('.cp-arrow--next', film);
-  segsEl.innerHTML = BEATS.map(function () { return '<i><b></b></i>'; }).join('');
-  var segs = $$('i', segsEl);
-  /* Each chapter's lines arrive one at a time, spread over its first half. */
-  beatEls.forEach(function (ch, k) {
-    var lines = $$('.cp-ln', ch);
-    var gap = Math.min(2200, 8500 / Math.max(1, lines.length));
-    lines.forEach(function (ln, i) { ln.style.setProperty('--d', Math.round(1100 + i * gap) + 'ms'); });
+  var cv = $('.cp-film__dots', film), menu = $('#cp-menu');
+  /* The words arrive one at a time, slowly, each line after the one before.
+     Everything has landed by about eleven seconds, leaving time to read. */
+  beatEls.forEach(function (ch) {
+    var plan = [], t = 2200;
+    $$('.cp-ln', ch).forEach(function (ln) {
+      if (ln.classList.contains('cp-beat__go')) { plan.push([ln, null]); return; }
+      var words;
+      if (ln.hasAttribute('data-pre')) words = $$('.cp-w, .cp-dot', ln);
+      else {
+        var parts = ln.textContent.split(/\s+/).filter(Boolean);
+        ln.setAttribute('aria-label', ln.textContent); ln.textContent = ''; words = [];
+        parts.forEach(function (w, i) {
+          var sp = document.createElement('span'); sp.className = 'cp-w'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = w;
+          ln.appendChild(sp); if (i < parts.length - 1) ln.appendChild(document.createTextNode(' ')); words.push(sp);
+        });
+      }
+      plan.push([ln, words, ln.classList.contains('cp-ln--lead') ? 230 : ln.hasAttribute('data-pre') ? 260 : 95]);
+    });
+    var total = 0;
+    plan.forEach(function (pl) { total += pl[1] ? pl[1].length * pl[2] + 900 : 900; });
+    var k = Math.min(1, 9000 / total);
+    plan.forEach(function (pl) {
+      if (!pl[1]) { pl[0].style.setProperty('--d', Math.round(t) + 'ms'); return; }
+      pl[1].forEach(function (w, i) { w.style.setProperty('--d', Math.round(t + i * pl[2] * k) + 'ms'); });
+      t += (pl[1].length * pl[2] + 900) * k;
+    });
   });
 
   var N = 90;
@@ -175,30 +203,96 @@
     return pts;
   })();
 
-  /* Target [x, y, alpha] for dot i in shape s, at time t. */
-  function target(s, i, G, t, lit) {
-    var r = rnd(i), cx = G.cx, cy = G.cy, M = G.M, P = Math.PI * 2;
-    if (s === 'drift') return [r[0] * G.W + Math.sin(t * 0.25 + i) * 24, r[1] * G.H + Math.cos(t * 0.22 + i) * 24, 0.55];
-    if (s === 'ring') { var a = i / N * P + t * 0.05; return [cx + Math.cos(a) * M * 0.42, cy + Math.sin(a) * M * 0.42, 0.55]; }
-    if (s === 'route') {
-      var u = i / (N - 1), x = cx - M * 0.5 + u * M;
-      var y = cy + M * 0.25 - u * M * 0.5 + Math.sin(u * P * 1.2) * M * 0.12;
-      var head = (t * 0.18) % 1, near = Math.abs(u - head) < 0.06;
-      return [x, y, near ? 0.95 : 0.4];
+  /* Where dot i wants to be in form s: [x, y, alpha]. These are the forms
+     of the homepage dot field (the scatter, the line, the orbits that close
+     in, the ring, the rose, the wave, the hub) plus a few of this page's own.
+     e runs 0 to 1 over the slide, so a form keeps changing while it is held. */
+  var SP = { a: [], ir: [], v: [] };
+  for (var z = 0; z < N; z++) { SP.a.push(Math.random() * 6.283); SP.ir.push(0.12 + Math.random() * 0.62); SP.v.push(0.025 + Math.random() * 0.04); }
+  var bursts = [], nextB = 0;
+
+  function shape(s, i, G, t, lit, e) {
+    var r = rnd(i), u = r[0], v = r[1], ph = rnd(i + 50)[0] * 6.283;
+    var cx = G.cx, cy = G.cy, M = G.M, W = G.W, H = G.H, P = 6.283, k, an, rr;
+    if (s === 'scatter') return [u * W + Math.sin(t * 1.7 + ph * 9) * 30, v * H * 0.72 + Math.cos(t * 1.3 + ph * 7) * 30, 0.5];
+    if (s === 'line') return [W * (0.08 + 0.84 * u), cy + Math.sin(u * 14 + t * 0.5) * 5, 0.9];
+    if (s === 'ellipses') {
+      /* Three orbits, wide at first, drawing in as the slide goes on. */
+      k = i % 3;
+      rr = M * 0.34 + (M * (0.15 + 0.12 * k) - M * 0.34) * e + Math.sin(ph * 6 + t) * 3;
+      an = u * P + t * (0.1 + e * 0.08) * (k % 2 ? 1 : -1);
+      var rx = Math.max(rr * 1.25, W * 0.44 - (W * 0.44 - rr * 1.25) * e), ry = Math.max(rr, M * 0.52 - (M * 0.52 - rr) * e);
+      return [cx + Math.cos(an) * rx, cy + Math.sin(an) * ry, 0.85];
     }
-    if (s === 'three') {
-      var k = i % 3, c = [cx + (k - 1) * M * 0.42, cy], ar = r[0] * P + t * 0.3, rr = M * 0.12 * Math.sqrt(r[1]);
-      return [c[0] + Math.cos(ar) * rr, c[1] + Math.sin(ar) * rr, k <= lit ? 0.9 : 0.18];
+    if (s === 'spiral') return [cx + Math.cos(SP.a[i]) * SP.ir[i] * M * 0.85, cy + Math.sin(SP.a[i]) * SP.ir[i] * M * 0.85, 0.85];
+    if (s === 'ring') { an = (i / N) * P + t * 0.06; rr = M * (0.4 + Math.sin(t * 0.8 + i) * 0.008); return [cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 0.9]; }
+    if (s === 'rose') { an = t * 0.1 + (i / N) * P; rr = M * 0.5 * Math.cos(3 * an); return [cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 0.9]; }
+    if (s === 'rings3') {
+      k = i % 3; an = (Math.floor(i / 3) / 30) * P + t * (k % 2 ? -0.08 : 0.06);
+      rr = M * (0.17 + k * 0.16 + Math.sin(t * 0.6 + k) * 0.012);
+      return [cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 0.85];
+    }
+    if (s === 'wave') {
+      var c = i % 30, rw = Math.floor(i / 30), x = c / 29, env = 0;
+      for (var b = 0; b < bursts.length; b++) env += bursts[b].a * Math.exp(-Math.pow((x - bursts[b].x) / bursts[b].w, 2));
+      env = Math.min(1, env);
+      return [W * 0.07 + x * W * 0.86, cy + (rw - 1) * 11 * (1 - env * 0.6) + Math.sin(x * 22 - t * 3 + rw * 0.7) * env * M * 0.3 * (rw === 1 ? 1 : 0.6), 0.9];
     }
     if (s === 'hub') {
-      if (i < 12) { var ah = r[0] * P + t * 0.5, rh = M * 0.05 * Math.sqrt(r[1]); return [cx + Math.cos(ah) * rh, cy + Math.sin(ah) * rh, 0.95]; }
-      var sp = i % 6, an = sp / 6 * P - Math.PI / 2, nd = [cx + Math.cos(an) * M * 0.42, cy + Math.sin(an) * M * 0.42];
-      if (i < 42) { var ak = r[0] * P + t * 0.4, rk = M * 0.04 * Math.sqrt(r[1]); return [nd[0] + Math.cos(ak) * rk, nd[1] + Math.sin(ak) * rk, 0.8]; }
-      var fl = (r[0] + t * 0.12) % 1; return [cx + (nd[0] - cx) * fl, cy + (nd[1] - cy) * fl, 0.25 + 0.5 * Math.sin(fl * Math.PI)];
+      /* The homepage's hub and spokes: a centre joined to six gatherings. */
+      var K = 6, rad = M * 0.44, hubR = M * 0.09, nodeR = M * 0.038, nH = 12, nN = 27;
+      var nA = function (q) { return q * P / K - 1.5708; };
+      var NP = function (q) { return [cx + Math.cos(nA(q)) * rad, cy + Math.sin(nA(q)) * rad]; };
+      if (i < nH) { an = (i / nH) * P + t * 0.15; return [cx + Math.cos(an) * hubR, cy + Math.sin(an) * hubR, 0.95]; }
+      if (i < nH + nN) {
+        var j = i - nH, kk = j % K, c1 = NP(kk), pr1 = nodeR * (1 + Math.max(0, Math.sin(t * 2.4 - kk * 1.05)) * 0.35);
+        an = (Math.floor(j / K) / 5) * P - t * 0.25;
+        return [c1[0] + Math.cos(an) * pr1, c1[1] + Math.sin(an) * pr1, 0.9];
+      }
+      var j2 = i - nH - nN, rt = j2 % 12, s1 = ((Math.floor(j2 / 12) / 5) + t * 0.07) % 1, A, B, dx, dy, d;
+      if (rt < K) {
+        var c2 = NP(rt); dx = c2[0] - cx; dy = c2[1] - cy; d = Math.sqrt(dx * dx + dy * dy);
+        A = [cx + dx / d * hubR * 1.25, cy + dy / d * hubR * 1.25]; B = [c2[0] - dx / d * nodeR * 1.6, c2[1] - dy / d * nodeR * 1.6];
+        if (rt % 2) s1 = 1 - s1;
+      } else {
+        var a2 = NP(rt - K), b2 = NP((rt - K + 1) % K); dx = b2[0] - a2[0]; dy = b2[1] - a2[1]; d = Math.sqrt(dx * dx + dy * dy);
+        A = [a2[0] + dx / d * nodeR * 1.6, a2[1] + dy / d * nodeR * 1.6]; B = [b2[0] - dx / d * nodeR * 1.6, b2[1] - dy / d * nodeR * 1.6];
+      }
+      return [A[0] + (B[0] - A[0]) * s1, A[1] + (B[1] - A[1]) * s1, 0.7];
     }
-    if (s === 'scatter') { var sa = r[0] * P + t * (0.05 + r[1] * 0.1), sr = M * (0.15 + 0.5 * r[1]); return [cx + Math.cos(sa) * sr * 1.1 + Math.sin(t * 0.7 + i) * 10, cy + Math.sin(sa) * sr + Math.cos(t * 0.6 + i) * 10, 0.5]; }
-    if (s === 'one') { var ao = r[0] * P + t * 0.2, ro = M * 0.16 * Math.sqrt(r[1]); return [cx + Math.cos(ao) * ro, cy + Math.sin(ao) * ro, 0.75]; }
-    if (s === 'leaf') { var L = LEAF[i], sc = M * 0.8 / 89; return [cx + (L[0] - 30) * sc + Math.sin(t * 0.8 + i) * 0.6, cy + (L[1] - 48.5) * sc, 0.9]; }
+    if (s === 'three') {
+      /* Three gatherings that light in turn, then pass dots around the loop. */
+      k = i % 3;
+      var c3 = [cx + (k - 1) * M * 0.44, cy + (k === 1 ? -M * 0.14 : M * 0.1)];
+      if (e > 0.6 && i % 4 === 0) {
+        var f = ((v + t * 0.1) % 1), k2 = (k + 1) % 3, c4 = [cx + (k2 - 1) * M * 0.44, cy + (k2 === 1 ? -M * 0.14 : M * 0.1)];
+        return [c3[0] + (c4[0] - c3[0]) * f, c3[1] + (c4[1] - c3[1]) * f - Math.sin(f * Math.PI) * M * 0.12, 0.9];
+      }
+      an = u * P + t * 0.35; rr = M * 0.13 * Math.sqrt(v);
+      return [c3[0] + Math.cos(an) * rr, c3[1] + Math.sin(an) * rr, k <= lit ? 0.9 : 0.22];
+    }
+    if (s === 'leaf') {
+      /* The leaf of the mark, drawn in dots, breathing a little. */
+      var L = LEAF[i], hh = M * 1.02 * (1 + 0.012 * Math.sin(t * 0.7));
+      return [cx + (L[0] - 30) / 89 * hh + Math.sin(t * 0.9 + ph) * 1.2, cy + (L[1] - 48.5) / 89 * hh + Math.cos(t * 0.8 + ph) * 1.2, 0.9];
+    }
+    if (s === 'route') {
+      /* A journey line that climbs across the screen, a traveller on it. */
+      var uu = i / (N - 1), head = (t * 0.12) % 1;
+      return [W * 0.07 + uu * W * 0.86, cy + M * 0.26 - uu * M * 0.52 + Math.sin(uu * P * 1.25 + t * 0.35) * M * 0.13, Math.abs(uu - head) < 0.06 ? 1 : 0.55];
+    }
+    if (s === 'six') {
+      /* Six places along the way; the last one is where we are now. */
+      k = i % 6;
+      var big = k === 5 ? 1.9 : 1, c6 = [W * 0.1 + k * W * 0.16, cy + M * 0.22 - k * M * 0.09];
+      an = u * P + t * (k % 2 ? -0.3 : 0.3); rr = M * 0.055 * big * Math.sqrt(v) * (1 + 0.1 * Math.sin(t * 1.2 + k));
+      return [c6[0] + Math.cos(an) * rr, c6[1] + Math.sin(an) * rr, k === 5 ? 1 : 0.6];
+    }
+    if (s === 'halo') {
+      /* A quiet ring of dots turning around the mark. */
+      an = i / N * P + t * 0.05; rr = M * 0.52 * (1 + 0.02 * Math.sin(t * 0.7 + i * 0.5));
+      return [cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 0.55];
+    }
     return [cx, cy, 0];
   }
 
@@ -216,11 +310,10 @@
     pause: function () {},
     play: function (on) {
       this.playing = on;
-      playBtn.textContent = on ? 'Pause' : 'Play';
-      playBtn.setAttribute('aria-label', on ? 'Pause the story' : 'Play the story');
     },
     go: function (b) {
       b = Math.max(0, Math.min(LAST, b));
+      if (b !== this.beat || !this.elapsed) this.moved = true;
       this.beat = b;
       this.elapsed = 0;
       beatEls.forEach(function (e, k) {
@@ -230,12 +323,12 @@
       });
       beatEls.forEach(function (e, k) { e.classList.toggle('is-on', k === b); e.setAttribute('aria-hidden', k === b ? 'false' : 'true'); });
       film.classList.toggle('is-light', !!BEATS[b].light);
-      backBtn.disabled = b === 0;
-      nextBtn.disabled = b === LAST;
+      film.classList.toggle('is-hinting', b < 2);
       film.classList.toggle('is-last', b === LAST);
     },
     step: function (d) {
       if (d > 0 && this.beat === LAST) return;
+      this.en = 1;
       this.go(this.beat + d);
     },
     /* The clock runs on real time. It is called from the screen refresh and
@@ -248,18 +341,18 @@
       var held = !this.playing || !menu.hidden || !sheet.hidden || document.hidden;
       if (!held) this.elapsed += dt;
       var since = this.elapsed, dur = BEATS[this.beat].dur, b = this.beat;
-      for (var k = 0; k < segs.length; k++) segs[k].firstChild.style.width = (k < b ? 100 : k > b ? 0 : (dur ? Math.min(100, since / dur * 100) : 100)) + '%';
       if (dur && since >= dur) this.go(b + 1);
     },
     tick: function (now) {
       this.raf = requestAnimationFrame(this.tick.bind(this));
       this.frames = (this.frames || 0) + 1;
       this.clock();
-      var lit = BEATS[this.beat].sh === 'three' ? Math.min(2, Math.floor(this.elapsed - 0.5)) : -1;
-      try { this.paint(BEATS[this.beat]); this.draw(BEATS[this.beat].sh, lit, now / 1000); } catch (err) { this.err = String(err); }
+      var B = BEATS[this.beat], pr = B.dur ? Math.min(1, this.elapsed / B.dur) : Math.min(1, this.elapsed / 12);
+      var lit = Math.floor((pr - 0.42) * 12);
+      try { this.paint(B, pr); this.draw(B.sh, lit, pr); } catch (err) { this.err = String(err); }
     },
     /* The ground: two colours eased towards the screen's own, slowly. */
-    paint: function (B) {
+    paint: function (B, pr) {
       var tgt = hex(B.c[0]).concat(hex(B.c[1]), B.light ? [12, 21, 32] : [250, 248, 244]);
       if (!this.col) this.col = tgt.slice();
       for (var k = 0; k < 9; k++) this.col[k] += (tgt[k] - this.col[k]) * 0.035;
@@ -270,43 +363,73 @@
       var gr = g.createLinearGradient(0, 0, W * 0.3, H);
       gr.addColorStop(0, rgb(c, 0)); gr.addColorStop(1, rgb(c, 3));
       g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      /* A soft light that drifts, like sun through a window. */
-      var t = performance.now() / 1000, lx = W * (0.5 + 0.25 * Math.sin(t * 0.07)), ly = H * (0.32 + 0.1 * Math.cos(t * 0.05));
-      var rg = g.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * 0.7);
-      rg.addColorStop(0, 'rgba(255,250,240,0.22)'); rg.addColorStop(1, 'rgba(255,250,240,0)');
+      /* A soft light behind the shape, swelling as the slide goes on. */
+      var t = performance.now() / 1000, lx = W * (0.5 + 0.12 * Math.sin(t * 0.09)), ly = H * (0.3 + 0.04 * Math.cos(t * 0.07));
+      var rg = g.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * (0.45 + 0.3 * pr));
+      rg.addColorStop(0, 'rgba(255,250,240,' + (0.2 + 0.18 * pr).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(255,250,240,0)');
       g.fillStyle = rg; g.fillRect(0, 0, W, H);
     },
-    draw: function (sh, lit, t) {
+    /* The dots, drawn as on the homepage: small, leaving a short trail, with
+       fine threads between neighbours. Each slide moves through its forms in
+       turn, and a new slide glides the dots over rather than jumping. */
+    draw: function (forms, lit, pr) {
       var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      var now = performance.now(), dt = this.lt ? Math.min(0.05, (now - this.lt) / 1000) : 0.016; this.lt = now;
+      this.en = (this.en || 0) * 0.95;
+      this.t = (this.t || 0) + dt * (1 + this.en * 1.5);
+      var t = this.t, i, q;
+
+      for (i = 0; i < N; i++) {
+        SP.ir[i] -= SP.v[i] * dt; SP.a[i] += (0.12 / Math.max(0.08, SP.ir[i])) * dt;
+        if (SP.ir[i] < 0.06) { SP.ir[i] = 0.62 + Math.random() * 0.12; SP.a[i] = Math.random() * 6.283; }
+      }
+      if (t > nextB) { bursts.push({ x: -0.15, a: 0.45 + Math.random() * 0.55, w: 0.05 + Math.random() * 0.06 }); nextB = t + 1.1 + Math.random() * 1.4; }
+      for (i = 0; i < bursts.length; i++) bursts[i].x += dt * 0.11;
+      while (bursts.length && bursts[0].x > 1.2) bursts.shift();
+
+      /* The shape is the picture: large, in the upper part, above the words. */
+      var sm = H < 700, G = { W: W, H: H, cx: W / 2, cy: H * (sm ? 0.22 : 0.25), M: Math.min(W * 0.84, H * (sm ? 0.3 : 0.36)) };
+      if (!this.P) { this.P = []; for (i = 0; i < N; i++) this.P.push([W / 2 + (rnd(i)[0] - 0.5) * 24, G.cy + (rnd(i)[1] - 0.5) * 24, 0, 0, 0]); this.moved = true; }
+      if (this.moved) { this.moved = false; this.t0 = t; for (i = 0; i < N; i++) { q = this.P[i]; q[3] = q[0]; q[4] = q[1]; } }
+      var ez = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      var gl = Math.min(1, (t - this.t0) / 2.8), ge = ez(gl);
+
+      /* Which two forms we are between, as the homepage does with its steps. */
+      var n = forms.length, sfx = pr * n, j0 = Math.min(n - 1, Math.floor(sfx));
+      var fr = j0 >= n - 1 ? 0 : cl((sfx - j0 - 0.3) / 0.62), ee = ez(fr);
+      var e = pr * pr * (3 - 2 * pr), en = this.en;
+
       var g = cv.getContext('2d');
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalCompositeOperation = 'destination-out';
+      g.fillStyle = 'rgba(0,0,0,0.2)';
+      g.fillRect(0, 0, cv.width, cv.height);
+      g.globalCompositeOperation = 'source-over';
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, W, H);
-      /* The shapes sit low on the page, under the words. */
-      var G = { W: W, H: H, cx: W / 2, cy: H * 0.8, M: Math.min(W * 0.72, H * 0.24) };
+
       var c = this.col || [0, 0, 0, 0, 0, 0, 250, 248, 244], ink = Math.round(c[6]) + ',' + Math.round(c[7]) + ',' + Math.round(c[8]);
-      if (!this.P) this.P = [];
-      var pts = [];
-      for (var i = 0; i < N; i++) {
-        var tg = target(sh, i, G, t, lit), q = this.P[i];
-        if (!q) q = this.P[i] = [tg[0], tg[1], 0];
-        var sp = 0.025 + rnd(i + 9)[0] * 0.02;
-        q[0] += (tg[0] - q[0]) * sp; q[1] += (tg[1] - q[1]) * sp; q[2] += (tg[2] - q[2]) * 0.05;
-        pts.push(q);
-        g.fillStyle = 'rgba(' + ink + ',' + (q[2] * 0.32).toFixed(3) + ')';
-        g.beginPath(); g.arc(q[0], q[1], 1.6, 0, 7); g.fill();
+      var light = c[6] < 128, base = light ? 0.72 : 0.95;
+      for (i = 0; i < N; i++) {
+        var A = shape(forms[j0], i, G, t, lit, e), B = ee > 0 ? shape(forms[j0 + 1], i, G, t, lit, e) : A;
+        var gx = A[0] + (B[0] - A[0]) * ee, gy = A[1] + (B[1] - A[1]) * ee, ga = A[2] + (B[2] - A[2]) * ee;
+        if (en > 0.02) { gx += (gx - G.cx) * en * 0.35; gy += (gy - G.cy) * en * 0.35; }
+        q = this.P[i];
+        if (gl < 1) { q[0] = q[3] + (gx - q[3]) * ge; q[1] = q[4] + (gy - q[4]) * ge; } else { q[0] = gx; q[1] = gy; }
+        q[2] += (ga - q[2]) * 0.06;
+        g.fillStyle = 'rgba(' + ink + ',' + (q[2] * base).toFixed(3) + ')';
+        g.beginPath(); g.arc(q[0], q[1], 1.5, 0, 6.283); g.fill();
       }
-      if (sh !== 'drift') {
-        g.lineWidth = 0.6;
-        for (var m = 0; m < N; m++) for (var c = m + 1; c < N; c++) {
-          var dx = pts[m][0] - pts[c][0], dy = pts[m][1] - pts[c][1], d2 = dx * dx + dy * dy;
-          if (d2 > 1600) continue;
-          var al = (1 - Math.sqrt(d2) / 40) * Math.min(pts[m][2], pts[c][2]) * 0.35;
-          if (al < 0.02) continue;
-          g.strokeStyle = 'rgba(' + ink + ',' + (al * 0.3).toFixed(3) + ')';
-          g.beginPath(); g.moveTo(pts[m][0], pts[m][1]); g.lineTo(pts[c][0], pts[c][1]); g.stroke();
-        }
+      /* Neighbour threads. */
+      g.lineWidth = 0.6;
+      g.strokeStyle = 'rgba(' + ink + ',' + (base * 0.2).toFixed(3) + ')';
+      g.beginPath();
+      var P = this.P, lines = 0;
+      for (var m = 0; m < N && lines < 900; m++) for (var k = m + 1; k < N; k++) {
+        var dx = P[m][0] - P[k][0], dy = P[m][1] - P[k][1];
+        if (dx * dx + dy * dy < 1500 && P[m][2] > 0.3 && P[k][2] > 0.3) { g.moveTo(P[m][0], P[m][1]); g.lineTo(P[k][0], P[k][1]); lines++; }
       }
+      g.stroke();
     }
   };
 
@@ -318,7 +441,6 @@
   film.addEventListener('click', function (e) {
     var s = e.target.closest('[data-step]');
     if (s) { e.preventDefault(); Film.step(+s.dataset.step); return; }
-    if (e.target.closest('[data-play]')) { e.preventDefault(); Film.play(!Film.playing); return; }
     if (e.target.closest('[data-menu]')) { e.preventDefault(); showMenu(menu.hidden); return; }
     if (e.target.closest('[data-menu-go]')) { e.preventDefault(); showMenu(false); Film.play(true); Film.go(0); return; }
     if (e.target.closest('#cp-menu [data-open]')) showMenu(false);
@@ -341,7 +463,7 @@
     var lastF = 0;
     setInterval(function () {
       var f = Film.frames || 0, fps = f - lastF; lastF = f;
-      dbg.textContent = 'v6  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
+      dbg.textContent = 'v7  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
         '\n' + (Film.err || 'no errors') + '\n' + window.innerWidth + 'x' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) +
         '\n' + navigator.userAgent.replace(/^.*?\((.*?)\).*$/, '$1').slice(0, 44);
     }, 1000);

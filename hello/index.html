@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/card.css?v=6">
+<link rel="stylesheet" href="/assets/css/card.css?v=8">
 <link rel="preload" as="image" href="/assets/images/candide-ai/neil.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
@@ -40,15 +40,18 @@
 <section class="cp-arrive" id="arrive" aria-label="Welcome to High Elm Studio">
   <div class="cp-arrive__bg" aria-hidden="true">
     <img class="cp-arrive__poster" src="/assets/video/hero-poster.jpg" alt="" width="1920" height="816" fetchpriority="high" decoding="async">
-    <video class="cp-arrive__film" id="arrive-film" muted playsinline loop preload="none" poster="/assets/video/hero-poster.jpg">
+    <video class="cp-arrive__film" id="arrive-film" muted playsinline webkit-playsinline loop preload="none" poster="/assets/video/hero-poster.jpg">
       <source data-src="/assets/video/hero-720.mp4" type="video/mp4">
     </video>
   </div>
   <div class="cp-arrive__scrim" aria-hidden="true"></div>
 
   <div class="cp-arrive__mark">
-    <img class="cp-arrive__leaf" src="/assets/brand/leaf-painted-solid.png" alt="" width="180" height="282">
-    <h1 class="cp-arrive__line">Stories and systems for luxury travel&nbsp;brands.</h1>
+    <div class="cp-lockup">
+      <img class="cp-lockup__leaf" src="/assets/brand/leaf-painted-solid.png" alt="" width="180" height="282">
+      <img class="cp-lockup__word" src="/assets/brand/wordmark-bone.svg" alt="high elm studio." width="2711" height="445">
+    </div>
+    <h1 class="cp-arrive__line">Stories and systems for luxury travel brands</h1>
   </div>
 
   <nav class="cp-go" aria-label="Choose where to start">
@@ -131,75 +134,54 @@
        seconds, its lines arriving one at a time, then the page turns. -->
   <div class="cp-film__beats">
     <article class="cp-beat cp-ch">
-      <p class="cp-ch__k"><span>High Elm Studio</span><span class="cp-ch__n">01 / 10</span></p>
       <p class="cp-ln cp-ln--lead">Welcome.</p>
       <p class="cp-ln">Our work is devoted to the places people travel a long way to find,</p>
       <p class="cp-ln">and never quite leave behind.</p>
     </article>
     <article class="cp-beat cp-ch">
-      <p class="cp-ch__k"><span>One &middot; What we do</span><span class="cp-ch__n">02 / 10</span></p>
       <p class="cp-ln cp-ln--lead">We market luxury travel brands.</p>
       <p class="cp-ln">Some places stay with people for the rest of their lives.</p>
       <p class="cp-ln">Our work is to make sure the right people find those places, and that finding them feels as exciting and easy as arriving does.</p>
     </article>
-    <article class="cp-beat cp-ch cp-ch--list">
-      <p class="cp-ch__k"><span>Two &middot; The craft</span><span class="cp-ch__n">03 / 10</span></p>
+    <article class="cp-beat cp-ch">
       <p class="cp-ln cp-ln--lead">Everything a brand needs, made under one roof.</p>
-      <p class="cp-ln">Marketing &amp; Sales Strategy</p>
-      <p class="cp-ln">AI Strategy &amp; Implementation</p>
-      <p class="cp-ln">Film and Video Production</p>
-      <p class="cp-ln">Paid Media</p>
-      <p class="cp-ln">Social Media</p>
-      <p class="cp-ln">SEO &amp; PPC</p>
-      <p class="cp-ln">Press &amp; PR</p>
-      <p class="cp-ln">Website Design &amp; Development</p>
-      <p class="cp-ln">Email Marketing</p>
-      <p class="cp-ln">Graphic Design</p>
-      <p class="cp-ln">Copy Writing</p>
+      <p class="cp-ln cp-ln--run" data-pre><span class="cp-w">Marketing &amp; Sales Strategy <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">AI Strategy &amp; Implementation <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Film and Video Production <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Paid Media <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Social Media <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">SEO &amp; PPC <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Press &amp; PR <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Website Design &amp; Development <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Email Marketing <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Graphic Design <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Copy Writing</span></p>
     </article>
     <article class="cp-beat cp-ch">
-      <p class="cp-ch__k"><span>Three &middot; The story</span><span class="cp-ch__n">04 / 10</span></p>
       <p class="cp-ln cp-ln--lead">We tell your story.</p>
       <p class="cp-ln">We begin with questions, then by listening. We do this until you feel understood.</p>
       <p class="cp-ln">Then we seek those you will resonate with, those who you can inspire and those you can help.</p>
       <p class="cp-ln">We seek them in the places and in the moments in which they are ready to receive you.</p>
     </article>
     <article class="cp-beat cp-ch">
-      <p class="cp-ch__k"><span>Four &middot; The loop</span><span class="cp-ch__n">05 / 10</span></p>
-      <p class="cp-ln cp-ln--lead">Find. Win. Keep.</p>
-      <p class="cp-ln">A great story is told more than once.</p>
+      <p class="cp-ln cp-ln--lead">A great story is told more than once.</p>
       <p class="cp-ln">So we build a loop that keeps learning: who came, what moved them, what brought them back.</p>
       <p class="cp-ln">Month after month,</p>
       <p class="cp-ln">year after year,</p>
       <p class="cp-ln">it finds, learns, wins and keeps the clients and guests you most want.</p>
     </article>
     <article class="cp-beat cp-ch">
-      <p class="cp-ch__k"><span>Five &middot; Built to last</span><span class="cp-ch__n">06 / 10</span></p>
       <p class="cp-ln cp-ln--lead">What we build is yours.</p>
       <p class="cp-ln">Secure, independent code that belongs to your brand.</p>
       <p class="cp-ln">Made to keep its value, and keep you safe in an ever changing digital landscape, for years to come.</p>
     </article>
     <article class="cp-beat cp-ch">
-      <p class="cp-ch__k"><span>The founder &middot; Neil Peacock</span><span class="cp-ch__n">07 / 10</span></p>
       <p class="cp-ln cp-ln--lead">I grew up on High Elm Farm.</p>
       <p class="cp-ln">There was a loving family, endless animals and adventure, books and films, my brother, our dogs, and the work of each day. It is where I learned to notice things.</p>
       <p class="cp-ln">It&rsquo;s without doubt, the most important thing I wish to share.</p>
     </article>
     <article class="cp-beat cp-ch">
-      <p class="cp-ch__k"><span>The founder &middot; Neil Peacock</span><span class="cp-ch__n">08 / 10</span></p>
       <p class="cp-ln cp-ln--lead">Before High Elm Studio there was six years at Black Tomato and a global experiment.</p>
       <p class="cp-ln">One of the most renowned names in experiential luxury travel.</p>
       <p class="cp-ln">After that I went to see the world for myself, working with inbound agencies, specialist operators, festivals and retreats, alongside people such as Gabor Mat&eacute; and Esther Perel.</p>
     </article>
     <article class="cp-beat cp-ch cp-ch--list">
-      <p class="cp-ch__k"><span>The founder &middot; Neil Peacock</span><span class="cp-ch__n">09 / 10</span></p>
       <p class="cp-ln cp-ln--lead">Twelve years of work, in six countries.</p>
       <p class="cp-ln">The UK. The Netherlands. Portugal.</p>
       <p class="cp-ln">France. Indonesia.</p>
       <p class="cp-ln cp-ln--lead">And now South Africa.</p>
     </article>
     <article class="cp-beat cp-ch cp-beat--end">
-      <p class="cp-ch__k"><span>The founder &middot; Neil Peacock</span><span class="cp-ch__n">10 / 10</span></p>
       <p class="cp-ln cp-ln--lead">How we can help.</p>
       <p class="cp-ln">I am looking for a few long-term partnerships with luxury tourism, travel and hospitality brands, across South Africa and the African continent.</p>
       <p class="cp-ln">If you would like to see what working together looks like&hellip;</p>
@@ -210,20 +192,17 @@
     </article>
   </div>
 
-  <!-- Top: progress, the site, the menu -->
-  <div class="cp-film__top">
-    <div class="cp-segs" aria-hidden="true"></div>
-    <div class="cp-film__row">
-      <a class="cp-film__site" href="/"><img src="/assets/brand/leaf-painted-solid.png" alt="" width="180" height="282"><span>highelmstudio.com</span></a>
-      <button class="cp-pill" type="button" data-menu aria-expanded="false" aria-controls="cp-menu">Menu</button>
-    </div>
-  </div>
+  <!-- Only the menu stays, small, in the corner. -->
+  <button class="cp-pill" type="button" data-menu aria-expanded="false" aria-controls="cp-menu">Menu</button>
 
-  <!-- Bottom: back and forward -->
-  <div class="cp-film__nav">
-    <button class="cp-arrow cp-arrow--back" type="button" data-step="-1" aria-label="Previous chapter"></button>
-    <button class="cp-play" type="button" data-play aria-label="Pause the story">Pause</button>
-    <button class="cp-arrow cp-arrow--next" type="button" data-step="1" aria-label="Next screen"></button>
+  <!-- Shown on the first two slides only: how to move. -->
+  <p class="cp-hint cp-hint--back" aria-hidden="true">Back</p>
+  <p class="cp-hint cp-hint--next" aria-hidden="true">Tap to go on</p>
+
+  <!-- The mark, for the last slide. -->
+  <div class="cp-endmark" aria-hidden="true">
+    <img class="cp-endmark__leaf" src="/assets/brand/leaf-painted-light-bg.png" alt="" loading="lazy">
+    <img class="cp-endmark__word" src="/assets/brand/wordmark-ink.svg" alt="" loading="lazy">
   </div>
 
   <nav class="cp-menu" id="cp-menu" aria-label="Menu" hidden>
@@ -238,6 +217,6 @@
 </main>
 
 <script src="/assets/js/lead.js" defer></script>
-<script src="/assets/js/card.js?v=6" defer></script>
+<script src="/assets/js/card.js?v=8" defer></script>
 </body>
 </html>
