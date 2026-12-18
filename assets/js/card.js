@@ -200,7 +200,7 @@
   (function () {
     var line = $('.cp-bar__line', film); if (!line) return;
     var from = 0;
-    (ACTS ? HOLDS : BEATS.map(function (b, k) { return k; })).forEach(function (to) {
+    (ACTS ? HOLDS.concat(HOLDS[HOLDS.length - 1] < BEATS.length - 1 ? [BEATS.length - 1] : []) : BEATS.map(function (b, k) { return k; })).forEach(function (to) {
       var secs = 0; for (var k = from; k <= to; k++) secs += BEATS[k].dur || 12;
       ACT.push([from, to, secs]); from = to + 1;
       var i = document.createElement('i'), b = document.createElement('b'); i.style.flexGrow = ACTS ? secs : 1; i.appendChild(b); line.appendChild(i); segs.push(b);
@@ -518,11 +518,11 @@
       film.classList.toggle('is-hinting', b < 2 && !ACTS);
       this.waiting = false; film.classList.remove('is-waiting');
       film.classList.toggle('is-last', b === LAST);
+      film.classList.toggle('is-first', b === 0);
     },
     step: function (d) {
       if (d > 0 && this.beat === LAST) return;
-      /* In clips a tap only moves on from where a clip has stopped. */
-      if (ACTS && !(d > 0 && this.waiting)) return;
+      if (d < 0 && this.beat === 0) return;
       this.en = 1;
       this.go(this.beat + d);
     },
@@ -675,6 +675,13 @@
   film.addEventListener('click', function (e) {
     var s = e.target.closest('[data-step]');
     if (s) { e.preventDefault(); Film.step(+s.dataset.step); return; }
+    var ln = e.target.closest('.cp-bar__line');
+    if (ln && ACT.length) {
+      /* A tap on the progress line jumps to the start of that chapter. */
+      var kids = ln.children, x = e.clientX;
+      for (var q = 0; q < kids.length; q++) { var r = kids[q].getBoundingClientRect(); if (x <= r.right + 2 || q === kids.length - 1) { Film.en = 1; Film.play(true); Film.go(ACT[q][0]); break; } }
+      return;
+    }
     if (e.target.closest('[data-play]')) { e.preventDefault(); Film.play(!Film.playing); return; }
     if (e.target.closest('[data-menu]')) { e.preventDefault(); showMenu(menu.hidden); return; }
     if (e.target.closest('[data-menu-go]')) { e.preventDefault(); showMenu(false); Film.play(true); Film.go(0); return; }
@@ -698,7 +705,7 @@
     var lastF = 0;
     setInterval(function () {
       var f = Film.frames || 0, fps = f - lastF; lastF = f;
-      dbg.textContent = 'v11  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
+      dbg.textContent = 'v13  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
         '\n' + (Film.err || 'no errors') + '\n' + window.innerWidth + 'x' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) +
         '\n' + navigator.userAgent.replace(/^.*?\((.*?)\).*$/, '$1').slice(0, 44);
     }, 1000);
