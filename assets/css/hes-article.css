@@ -42,3 +42,57 @@
 .art .bleed::after { content: ''; position: absolute; inset: auto 0 0 0; height: 180px; background: linear-gradient(180deg, rgba(12,21,32,0), rgba(12,21,32,.6)); }
 .art .bleed__cap { z-index: 1; }
 @media (max-width: 819px) { .art .bleed { height: min(60svh, 420px); min-height: 280px; } }
+
+/* ── End of article, tidied (Neil, 18 Dec 2026: "busy and disconnected") ──
+   One left edge for every part. Three calm bands instead of four dark slabs:
+   1 the method note on ink, 2 sources, author and article details on bone (easy to read),
+   3 one closing invitation on ink that runs straight into the site footer's links.
+   No repeated lines: the tagline, email and audit link appear once. */
+.art-page .method__in { max-width: var(--container); gap: 72px; padding-top: 112px; padding-bottom: 96px; }
+.art-page .method__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 96px; }
+.art-page .method__k { display: none; }
+.art-page .method__intro p:not(.method__intro1) { display: none; }
+.art-page .method__intro .method__intro1 { font-size: 17px; line-height: 1.7; font-weight: 300; }
+.art-page .mflow__d { font-size: 13px; color: rgba(250,248,244,.66); }
+.art-page .method__lead { font-size: 17px; font-family: var(--bd, inherit); font-weight: 300; }
+
+.art-page .close { background: var(--bone); color: var(--body); }
+.art-page .close__in { padding-top: 88px; padding-bottom: 0; }
+.art-page .close__k { color: var(--muted); }
+.art-page .close b { color: var(--ink); font-weight: 500; }
+.art-page .close a { color: var(--ink); }
+.art-page .close__this a { color: var(--ink); }
+.art-page .art a.close__name, .art-page a.close__name { color: var(--ink); }
+.art-page .close__sources li { border-top-color: rgba(12,21,32,.12); }
+.art-page .close__n { color: var(--muted); }
+.art-page .close__meta { font-size: 15px; color: var(--body); padding-bottom: 88px; }
+
+.art-page .close__cta { margin-top: 0; padding: 104px 0 96px; border-top: 0; background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); align-items: center; }
+.art-page .close__cta .leafin, .art-page .close__foot { display: none; }
+.art-page .close :focus-visible { outline-color: var(--ink); }
+.art-page .close__cta :focus-visible { outline-color: var(--glacier); }
+
+/* The closing invitation already says how to start a conversation, so the footer keeps only its links. */
+.art-page .footer { border: 0; box-shadow: none; }
+.art-page .footer__in { padding-top: 0; }
+.art-page .footer__top { display: none; }
+.art-page .footer__bar { margin-top: 0; border-top: 1px solid rgba(250,248,244,.12); }
+.art-page .close__cta a.btn-outline-light { color: var(--bone); border-color: var(--bone); }
+.art-page .close__cta a.btn-light { color: var(--ink); }
+
+@media (max-width: 819px) {
+  .art-page .method__top { grid-template-columns: minmax(0, 1fr); }
+  .art-page .close__cta { padding: 72px 0; align-items: flex-start; }
+  .art-page .close__meta { padding-bottom: 64px; }
+}
+
+/* A second intro paragraph sits close under the first. */
+.answer .answer__lead--2 { margin-top: 18px; }
+
+/* Sign-off at the end of every article (Neil, 18 Dec 2026): the text is Neil's, so he signs it. */
+.art-page .signoff { max-width: 720px; padding-bottom: 112px; }
+.art-page .signoff .prose { gap: 6px; padding-top: 8px; }
+.art-page .signoff .signoff__thanks { font-size: 17px; }
+.art-page .signoff .signoff__name { font-family: var(--hd); font-size: 26px; line-height: 1.3; color: var(--ink); }
+.art-page .signoff .signoff__mail { margin-top: 14px; font-size: 15px; }
+.art-page .signoff .signoff__mail a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
