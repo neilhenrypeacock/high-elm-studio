@@ -180,3 +180,32 @@
       .finally(() => { send.disabled = false; });
   });
 })();
+
+/* Review mode (?review): small codes on each section, so Neil can give
+   feedback as "A3" or "B6". Used by /hello/compare/. Costs nothing otherwise. */
+(function () {
+  'use strict';
+  if (!/[?&]review\b/.test(location.search)) return;
+  const letter = !!document.getElementById('interlude');
+  const map = letter
+    ? [['.arrive', 'B1'], ['.letter > .sec:nth-of-type(1)', 'B2'], ['.letter > .sec:nth-of-type(2)', 'B3'],
+       ['.letter > .sec:nth-of-type(2) .photo', 'B4'], ['.letter > .sec:nth-of-type(3)', 'B5'], ['.interlude', 'B6'],
+       ['.letter > .sec:nth-of-type(5)', 'B7'], ['.letter > .sec:nth-of-type(5) .photo', 'B8'],
+       ['.letter > .sec:nth-of-type(6)', 'B9'], ['#talk', 'B10'], ['.end', 'B11']]
+    : [['.arrive', 'A1'], ['#meet', 'A2'], ['.meet__photo', 'A3'], ['.facts', 'A4'], ['.press', 'A5'],
+       ['.do', 'A6'], ['.how', 'A7'], ['.stack', 'A8'], ['#talk', 'A9'], ['.end', 'A10']];
+  if (!letter) document.querySelectorAll('#deck .card').forEach((c, i) => map.push([c, 'A8.' + (i + 1)]));
+
+  const css = document.createElement('style');
+  css.textContent = '.rv-tag{position:absolute;top:8px;left:8px;z-index:50;padding:3px 7px;border-radius:2px;background:#E0A25B;color:#0C1520;font:600 11px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.25)}';
+  document.head.appendChild(css);
+  map.forEach(([sel, code]) => {
+    const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+    if (!el) return;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    const t = document.createElement('span');
+    t.className = 'rv-tag';
+    t.textContent = code;
+    el.appendChild(t);
+  });
+})();
