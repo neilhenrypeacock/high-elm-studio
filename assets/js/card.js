@@ -3,8 +3,8 @@
    01 Welcome: the homepage film fades in behind the photo once loaded.
    02 Contact: the floating card and the details form (lead.js sends it;
       the website-lead function saves it and emails both of us).
-   03 Meet Neil: a short self-playing film. Eight beats of text, three of
-      Neil's own photos, and 90 dots that draw a shape for each beat.
+   03 Meet Neil: tap-through screens. Eleven screens of text, three of
+      Neil's own photos, and 90 dots that draw a shape for each screen.
    ========================================================================== */
 (function () {
   'use strict';
@@ -123,24 +123,29 @@
     });
   });
 
-  /* ---- 03 The film ----------------------------------------------------- */
-  /* Each beat: how long it holds (s), which photo sits behind it (-1 none),
-     and the shape the dots draw. */
+  /* ---- 03 Meet Neil: tap-through screens ------------------------------- */
+  /* Each screen: which photo sits behind it (-1 none) and the shape the dots
+     draw. The words are in the markup. */
   var BEATS = [
-    { d: 5.0, ph: 0, sh: 'drift' },
-    { d: 5.5, ph: 1, sh: 'drift' },
-    { d: 6.0, ph: 2, sh: 'ring' },
-    { d: 6.0, ph: -1, sh: 'route' },
-    { d: 7.5, ph: -1, sh: 'three' },
-    { d: 6.0, ph: -1, sh: 'hub' },
-    { d: 5.5, ph: -1, sh: 'one' },
-    { d: 12.0, ph: -1, sh: 'leaf' }
+    { ph: 0, sh: 'drift' },
+    { ph: 1, sh: 'drift' },
+    { ph: 2, sh: 'drift' },
+    { ph: -1, sh: 'drift' },
+    { ph: -1, sh: 'ring' },
+    { ph: -1, sh: 'route' },
+    { ph: -1, sh: 'one' },
+    { ph: -1, sh: 'three' },
+    { ph: -1, sh: 'hub' },
+    { ph: -1, sh: 'ring' },
+    { ph: -1, sh: 'leaf' }
   ];
-  var TOTAL = BEATS.reduce(function (a, b) { return a + b.d; }, 0);
+  var LAST = BEATS.length - 1;
   var beatEls = $$('.cp-beat', film), phEls = $$('.cp-film__ph img', film);
-  var bar = $('.cp-film__bar i', film), cv = $('.cp-film__dots', film);
-  var three = $$('.cp-beat--three .cp-beat__h span', film);
-  var pauseBtn = $('.cp-film__pause', film);
+  var cv = $('.cp-film__dots', film), segsEl = $('.cp-segs', film);
+  var countEl = $('.cp-count b', film), menu = $('#cp-menu');
+  var backBtn = $('.cp-arrow--back', film), nextBtn = $('.cp-arrow--next', film);
+  segsEl.innerHTML = BEATS.map(function () { return '<i></i>'; }).join('');
+  var segs = $$('i', segsEl);
 
   var N = 90;
   var cl = function (v) { return Math.max(0, Math.min(1, v)); };
@@ -187,42 +192,39 @@
   }
 
   var Film = {
-    raf: 0, t0: 0, el: 0, paused: false, beat: -1, P: null,
+    raf: 0, beat: 0, shown: 0, taps: 0, P: null,
     start: function () {
-      this.el = 0; this.beat = -1; this.paused = false; this.P = null;
-      film.classList.remove('is-paused');
-      pauseBtn.setAttribute('aria-label', 'Pause');
-      this.t0 = performance.now();
+      this.P = null; this.taps = 0;
+      film.classList.remove('is-learnt');
+      this.go(0);
       cancelAnimationFrame(this.raf);
       this.raf = requestAnimationFrame(this.tick.bind(this));
     },
-    stop: function () { cancelAnimationFrame(this.raf); this.raf = 0; },
-    pause: function (on) {
-      if (on === this.paused) return;
-      this.paused = on;
-      film.classList.toggle('is-paused', on);
-      pauseBtn.setAttribute('aria-label', on ? 'Play' : 'Pause');
-      if (!on) this.t0 = performance.now() - this.el * 1000;
-    },
-    show: function (b) {
+    stop: function () { cancelAnimationFrame(this.raf); this.raf = 0; showMenu(false); },
+    pause: function () {},
+    go: function (b) {
+      b = Math.max(0, Math.min(LAST, b));
       this.beat = b;
-      beatEls.forEach(function (e, k) { e.classList.toggle('is-on', k === b); });
+      this.shown = performance.now();
+      beatEls.forEach(function (e, k) { e.classList.toggle('is-on', k === b); e.setAttribute('aria-hidden', k === b ? 'false' : 'true'); });
       phEls.forEach(function (e, k) { e.classList.toggle('is-on', k === BEATS[b].ph); });
+      segs.forEach(function (e, k) { e.classList.toggle('is-done', k <= b); });
+      countEl.textContent = b + 1;
+      backBtn.disabled = b === 0;
+      nextBtn.disabled = b === LAST;
+      film.classList.toggle('is-last', b === LAST);
+    },
+    step: function (d) {
+      if (d > 0 && this.beat === LAST) return;
+      this.taps++;
+      if (this.taps >= 2) film.classList.add('is-learnt');
+      this.go(this.beat + d);
     },
     tick: function (now) {
       this.raf = requestAnimationFrame(this.tick.bind(this));
-      if (!this.paused) this.el = (now - this.t0) / 1000;
-      /* The film loops softly back to the start. */
-      if (this.el >= TOTAL) { this.t0 = now; this.el = 0; }
-      var acc = 0, b = 0;
-      while (b < BEATS.length - 1 && this.el >= acc + BEATS[b].d) { acc += BEATS[b].d; b++; }
-      var p = (this.el - acc) / BEATS[b].d;
-      if (b !== this.beat) this.show(b);
-      bar.style.width = (this.el / TOTAL * 100).toFixed(2) + '%';
-      /* Find, win, keep light one at a time. */
-      var lit = b === 4 ? Math.min(2, Math.floor(p * 3.6)) : -1;
-      three.forEach(function (s, k) { s.classList.toggle('is-lit', k <= lit); });
-      this.draw(BEATS[b].sh, lit, now / 1000);
+      var since = (now - this.shown) / 1000;
+      var lit = BEATS[this.beat].sh === 'three' ? Math.min(2, Math.floor(since - 0.5)) : -1;
+      this.draw(BEATS[this.beat].sh, lit, now / 1000);
     },
     draw: function (sh, lit, t) {
       var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -230,7 +232,7 @@
       var g = cv.getContext('2d');
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
-      var G = { W: W, H: H, cx: W / 2, cy: H * (W < 700 ? 0.33 : 0.36), M: Math.min(W * 0.78, H * 0.4) };
+      var G = { W: W, H: H, cx: W / 2, cy: H * (W < 700 ? 0.3 : 0.33), M: Math.min(W * 0.74, H * 0.36) };
       if (!this.P) this.P = [];
       var pts = [];
       for (var i = 0; i < N; i++) {
@@ -242,7 +244,6 @@
         g.fillStyle = 'rgba(250,248,244,' + q[2].toFixed(3) + ')';
         g.beginPath(); g.arc(q[0], q[1], 1.6, 0, 7); g.fill();
       }
-      /* Soft threads between near dots on the drawn shapes. */
       if (sh !== 'drift') {
         g.lineWidth = 0.6;
         for (var m = 0; m < N; m++) for (var c = m + 1; c < N; c++) {
@@ -257,11 +258,29 @@
     }
   };
 
-  pauseBtn.addEventListener('click', function () { Film.pause(!Film.paused); });
-  /* Tap anywhere on the picture to pause or play. */
+  function showMenu(on) {
+    menu.hidden = !on;
+    $$('[aria-controls="cp-menu"]', film).forEach(function (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+  }
+
   film.addEventListener('click', function (e) {
-    if (e.target.closest('button, a')) return;
-    Film.pause(!Film.paused);
+    var s = e.target.closest('[data-step]');
+    if (s) { e.preventDefault(); Film.step(+s.dataset.step); return; }
+    if (e.target.closest('[data-menu]')) { e.preventDefault(); showMenu(menu.hidden); return; }
+    if (e.target.closest('[data-menu-go]')) { e.preventDefault(); showMenu(false); Film.go(0); return; }
+    if (e.target.closest('#cp-menu [data-open]')) showMenu(false);
   });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && !film.hidden) Film.pause(true); });
+  document.addEventListener('keydown', function (e) {
+    if (film.hidden || !sheet.hidden || !menu.hidden) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); Film.step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); Film.step(-1); }
+  });
+  /* A swipe works too: left for on, right for back. */
+  var sx = null;
+  film.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  film.addEventListener('touchend', function (e) {
+    if (sx == null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 60 && menu.hidden) Film.step(dx < 0 ? 1 : -1);
+  });
 })();
