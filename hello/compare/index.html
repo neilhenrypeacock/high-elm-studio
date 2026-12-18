@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare the card pages · High Elm Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Tenor+Sans&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body { background: var(--surface); }
+  .cmp { max-width: 1240px; margin: 0 auto; padding: 48px 32px 80px; }
+  .cmp h1 { margin: 0; font-family: var(--hd); font-weight: 400; font-size: 34px; }
+  .cmp > p { margin: 12px 0 0; font-size: 15px; color: var(--body); max-width: 720px; line-height: 1.6; }
+  .row { display: flex; flex-wrap: wrap; gap: 56px; justify-content: center; margin-top: 44px; }
+  .col { display: flex; flex-direction: column; align-items: center; }
+  .col h2 { margin: 0; font-family: var(--hd); font-weight: 400; font-size: 22px; }
+  .col h2 b { display: inline-block; margin-right: 10px; padding: 2px 8px; border-radius: 2px; background: #E0A25B; color: var(--ink); font: 600 13px/1.4 var(--sans); vertical-align: 3px; }
+  .col .url { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .col .url a { color: var(--ink); border-bottom: 1px solid var(--rule); }
+  .phone { margin-top: 18px; padding: 12px; background: #0b0f14; border-radius: 46px; box-shadow: 0 30px 60px rgba(12,21,32,.22); }
+  .phone iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 34px; background: var(--ink); }
+  .legend { margin-top: 22px; width: 414px; list-style: none; padding: 0; font-size: 13px; line-height: 1.5; color: var(--body); }
+  .legend li { display: flex; gap: 12px; padding: 7px 0; border-top: 1px solid var(--hair); }
+  .legend li span:first-child { flex: 0 0 46px; font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="cmp">
+  <h1>The two card pages, at phone size.</h1>
+  <p>Each phone scrolls on its own, just as it would in your hand. Here A shows its Welcome and Contact details views one after the other, so you can see everything in one scroll. The orange codes mark each section, so you can reply with something like &ldquo;A3: swap the photo&rdquo; or &ldquo;B6: shorter line&rdquo;.</p>
+
+  <div class="row">
+    <section class="col">
+      <h2><b>A</b>First design</h2>
+      <p class="url"><a href="/hello/">highelmstudio.com/hello</a> &middot; where the QR code goes</p>
+      <div class="phone"><iframe src="/hello/?review" title="A: first design at phone size" loading="eager"></iframe></div>
+      <ul class="legend">
+        <li><span>A1</span><span>Arrival: film, logo, tagline and the two buttons</span></li>
+        <li><span>A2</span><span>Welcome view starts: Good to meet you</span></li>
+        <li><span>A3</span><span>Photo of Neil (Everest trail)</span></li>
+        <li><span>A4</span><span>Numbers: 14 years, 9 countries, 1 founder</span></li>
+        <li><span>A5</span><span>Press quotes: GQ and the Financial Times</span></li>
+        <li><span>A6</span><span>What we can do for you (dark)</span></li>
+        <li><span>A7</span><span>How we work: the four steps</span></li>
+        <li><span>A8</span><span>The value stack; A8.1 to A8.9 are its cards</span></li>
+        <li><span>A9</span><span>Contact details view: links and Save my contact</span></li>
+        <li><span>A10</span><span>The form: send me your details</span></li>
+        <li><span>A11</span><span>Footer</span></li>
+      </ul>
+    </section>
+
+    <section class="col">
+      <h2><b>B</b>The letter</h2>
+      <p class="url"><a href="/hello/letter/">highelmstudio.com/hello/letter</a> &middot; second option</p>
+      <div class="phone"><iframe src="/hello/letter/?review" title="B: the letter at phone size" loading="eager"></iframe></div>
+      <ul class="legend">
+        <li><span>B1</span><span>Arrival: film, logo and tagline</span></li>
+        <li><span>B2</span><span>Opening: &ldquo;If you&rsquo;re holding my card&hellip;&rdquo;</span></li>
+        <li><span>B3</span><span>I. A moment in South Africa</span></li>
+        <li><span>B4</span><span>Photo: fynbos trail, West Coast</span></li>
+        <li><span>B5</span><span>II. And a second moment, at the same time</span></li>
+        <li><span>B6</span><span>The line that lights up word by word (dark)</span></li>
+        <li><span>B7</span><span>III. Who I am</span></li>
+        <li><span>B8</span><span>Photo of Neil (Everest trail)</span></li>
+        <li><span>B9</span><span>IV. Why I gave you this card</span></li>
+        <li><span>B10</span><span>The form</span></li>
+        <li><span>B11</span><span>Footer: contact details</span></li>
+      </ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>

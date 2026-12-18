@@ -33,6 +33,17 @@
 </head>
 <body class="hello">
 
+<header class="bar" id="bar" hidden>
+  <a class="bar__home" href="#" data-open="home" aria-label="Back to the start">
+    <img src="/assets/brand/leaf-painted-solid.png" alt="" width="180" height="282">
+    <img src="/assets/brand/wordmark-bone.svg" alt="high elm studio." width="2711" height="445">
+  </a>
+  <nav class="bar__tabs" aria-label="Views">
+    <a href="#welcome" data-open="welcome">Welcome</a>
+    <a href="#contact" data-open="contact">Contact</a>
+  </nav>
+</header>
+
 <main id="main">
 
 <!-- 01 Arrival: the still first, the film fades in behind once the page has loaded -->
@@ -48,11 +59,14 @@
     <h1 class="arrive__line">Stories and systems for luxury travel&nbsp;brands.</h1>
   </div>
 
-  <a class="arrive__cue" href="#meet">
-    <span>Good to meet you</span>
-    <i aria-hidden="true"></i>
-  </a>
+  <nav class="arrive__go" aria-label="Choose where to start">
+    <a class="go go--solid" href="#welcome" data-open="welcome">Welcome</a>
+    <a class="go go--line" href="#contact" data-open="contact">Contact details</a>
+  </nav>
 </section>
+
+<!-- Welcome: who we are, opened by the Welcome button -->
+<div class="view" id="v-welcome" hidden>
 
 <!-- 02 Who we are -->
 <section class="sec meet" id="meet" aria-labelledby="meet-h">
@@ -184,16 +198,36 @@
     </article>
     <article class="card card--total" style="--i:8">
       <p class="card__total">All of it, from one studio, led by its&nbsp;founder.</p>
-      <a class="card__go" href="#talk">Start the conversation <span aria-hidden="true">&darr;</span></a>
+      <a class="card__go" href="#contact" data-open="contact">Contact details <span aria-hidden="true">&rarr;</span></a>
     </article>
   </div>
+</section>
+</div>
+
+<!-- Contact details, opened by the Contact details button -->
+<div class="view" id="v-contact" hidden>
+
+<section class="sec contact" aria-labelledby="contact-h">
+  <h2 class="h" id="contact-h" data-reveal>Neil Peacock</h2>
+  <p class="kicker" data-reveal data-delay="150"><i aria-hidden="true"></i>Founder, High Elm Studio</p>
+
+  <ul class="clist">
+    <li data-reveal><a href="tel:+447786572258"><span>Call</span><b>+44 7786 572258</b><i aria-hidden="true">&rarr;</i></a></li>
+    <li data-reveal><a href="https://wa.me/447786572258" rel="noopener"><span>WhatsApp</span><b>Send me a message</b><i aria-hidden="true">&rarr;</i></a></li>
+    <li data-reveal><a href="mailto:neil@highelmstudio.com"><span>Email</span><b>neil@highelmstudio.com</b><i aria-hidden="true">&rarr;</i></a></li>
+    <li data-reveal><a href="/"><span>Website</span><b>highelmstudio.com</b><i aria-hidden="true">&rarr;</i></a></li>
+    <li data-reveal><a href="https://www.linkedin.com/company/high-elm-studio" rel="noopener"><span>LinkedIn</span><b>High Elm Studio</b><i aria-hidden="true">&rarr;</i></a></li>
+  </ul>
+
+  <a class="save" href="/hello/neil-peacock.vcf" download data-reveal>Save my contact to your phone</a>
+  <p class="contact__where" data-reveal>Cape Town &middot; London</p>
 </section>
 
 <!-- 06 Leave your details -->
 <section class="sec talk" id="talk" aria-labelledby="talk-h">
-  <h2 class="h" id="talk-h" data-reveal>Shall we talk about your&nbsp;brand?</h2>
-  <p class="kicker" data-reveal data-delay="150"><i aria-hidden="true"></i>Leave your details</p>
-  <p class="lede" data-reveal data-delay="250">Tell us a little about you and what you have in mind. Neil will come back to you personally, usually within one working&nbsp;day.</p>
+  <h2 class="h" id="talk-h" data-reveal>Send me your&nbsp;details.</h2>
+  <p class="kicker" data-reveal data-delay="150"><i aria-hidden="true"></i>And a message, if you like</p>
+  <p class="lede" data-reveal data-delay="250">Leave your name and how to reach you, and I&rsquo;ll have them saved. Add a line about what you have in mind and I&rsquo;ll come back to you myself, usually within a&nbsp;day.</p>
 
   <form class="lead" id="lead" novalidate data-reveal>
     <label class="lead__f">
@@ -220,17 +254,19 @@
     <p class="lead__err" id="lead-err" role="alert" hidden></p>
 
     <button class="lead__send" type="submit" id="lead-send">
-      <span>Send to Neil</span><span aria-hidden="true">&rarr;</span>
+      <span>Send to me</span><span aria-hidden="true">&rarr;</span>
     </button>
     <p class="lead__note">We only use your details to reply. <a href="/legal/#privacy">Privacy</a></p>
   </form>
 
   <div class="sent" id="sent" hidden aria-live="polite" tabindex="-1">
     <span class="sent__tick" aria-hidden="true"></span>
-    <p class="sent__h">Thank you. Your message is with Neil.</p>
-    <p class="sent__line" id="sent-line">You&rsquo;ll hear back personally, usually within one working day.</p>
+    <p class="sent__h">Thank you. Your details are with me.</p>
+    <p class="sent__line" id="sent-line">I&rsquo;ll be in touch soon.</p>
   </div>
 </section>
+
+</div>
 
 </main>
 
