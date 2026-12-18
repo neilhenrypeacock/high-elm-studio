@@ -9,7 +9,8 @@
 (function () {
   'use strict';
 
-  var SCENES = document.documentElement.getAttribute('data-anim') === 'scenes';
+  var LINES = document.documentElement.getAttribute('data-anim') === 'lines';
+  var SCENES = LINES || document.documentElement.getAttribute('data-anim') === 'scenes';
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -187,7 +188,8 @@
     });
     var total = 0;
     plan.forEach(function (pl) { total += pl[1] ? pl[1].length * pl[2] + 900 : 900; });
-    var k = Math.min(1, (D * 600 - t) / total);
+    /* On the line-drawing page the words keep a reading pace: the last one lands a little over half way through. */
+    var k = LINES ? Math.max(0.8, Math.min(2.4, (D * 560 - t) / total)) : Math.min(1, (D * 600 - t) / total);
     plan.forEach(function (pl) {
       if (!pl[1]) { pl[0].style.setProperty('--d', Math.round(t) + 'ms'); return; }
       pl[1].forEach(function (w, i) { w.style.setProperty('--d', Math.round(t + i * pl[2] * k) + 'ms'); });
@@ -486,10 +488,195 @@
     return [cx, cy, 0];
   }
 
+  /* ---- The line drawings (the /hello/ version) -----------------------------
+     The same family as the YouTube banner: a dotted horizon under the stars,
+     fine solid line drawings, and one warm colour for fire, lantern and lit
+     windows. Each page draws its picture on, then a small thing happens in it.
+     A scene gives: stars (how much night sky), paths (drawn on, still),
+     move (lines that move), glow (warm light), dots (small points) and trav
+     (where the traveller's light is). All in the same unit box as above. */
+  function seated(x, y, h, d) {
+    return [circ(x, y - 0.5 * h, 0.11 * h, 8), [[x, y - 0.39 * h], [x - d * 0.04 * h, y - 0.1 * h], [x + d * 0.17 * h, y - 0.17 * h], [x + d * 0.21 * h, y]], [[x, y - 0.3 * h], [x + d * 0.15 * h, y - 0.21 * h]]];
+  }
+  function crescent(x, y, r) {
+    var p = [], k, a;
+    for (k = 0; k <= 14; k++) { a = 1.047 + 4.189 * k / 14; p.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
+    for (k = 0; k <= 14; k++) { a = 4.279 - 2.275 * k / 14; p.push([x + 0.9 * r + Math.cos(a) * r * 0.954, y + Math.sin(a) * r * 0.954]); }
+    return p;
+  }
+  function star4(x, y, r) { return [[x, y - r], [x + r * 0.22, y - r * 0.22], [x + r, y], [x + r * 0.22, y + r * 0.22], [x, y + r], [x - r * 0.22, y + r * 0.22], [x - r, y], [x - r * 0.22, y - r * 0.22], [x, y - r]]; }
+  function shift(paths, x, y, s) { return paths.map(function (p) { return p.map(function (q) { return [x + q[0] * s, y + q[1] * s]; }); }); }
+  var LBOAT = [[[-0.07, 0], [-0.05, 0.032], [0.05, 0.032], [0.07, 0], [-0.07, 0]], [[0, 0], [0, -0.13]], [[0.006, -0.12], [0.062, -0.014], [0.006, -0.014], [0.006, -0.12]], [[-0.008, -0.095], [-0.046, -0.014], [-0.008, -0.014]]];
+  var LKEY = [circ(-0.05, 0, 0.03, 12), [[-0.02, 0], [0.075, 0]], [[0.045, 0], [0.045, 0.028]], [[0.07, 0], [0.07, 0.022]]];
+  var LPIN = [circ(0, -0.07, 0.026, 12), [[-0.02, -0.052], [0, 0], [0.02, -0.052]]];
+  var LCON = [[-0.34, -0.3], [-0.2, -0.4], [-0.06, -0.31], [0.07, -0.42], [0.2, -0.33], [0.34, -0.41], [0.1, -0.22]];
+  var LWIN = [[-0.2, -0.01], [-0.12, -0.01], [-0.04, -0.01], [0.04, -0.01], [0.12, -0.01], [0.2, -0.01], [-0.2, 0.12], [-0.12, 0.12], [0.12, 0.12], [0.2, 0.12], [0, -0.17]];
+  var LWON = [[-0.445, HZ - 0.05, -0.445], [0, HZ - 0.05, 0], [0.41, HZ - 0.08, 0.2]];
+  var walkX = function (e) { return -0.56 + 0.795 * sm((e - 0.1) / 0.82); };
+  var LS = [
+    /* 1 A coast at night: a boat crossing to the mountains, a lantern at its mast. */
+    {
+      stars: 1,
+      paths: [[[0.04, HZ], [0.17, 0.12], [0.23, 0.19], [0.37, -0.05], [0.47, 0.15], [0.51, 0.11], [0.56, 0.17]], [[0.335, 0.02], [0.36, 0.05], [0.385, 0.015], [0.405, 0.045]], [[-0.56, 0.25], [-0.5, 0.21], [-0.43, HZ]]],
+      move: function (t, e) {
+        var bx = boatX(e), by = HZ - 0.042 + Math.sin(t * 1.1) * 0.005;
+        return shift(LBOAT, bx, by, 1.3).map(function (p) { return { p: p }; }).concat([{ p: crescent(0.36, -0.37, 0.05), fill: 1, a: 0.95 }]);
+      },
+      glow: function () { return [[0.385, -0.37, 0.16, 0.14, 1]]; },
+      dots: function (t) {
+        var d = [], r, k, x;
+        for (r = 0; r < 3; r++) for (k = 0; k < 26; k++) { x = -0.42 + k * 0.03 + r * 0.05; d.push([x, HZ + 0.05 + r * 0.04 + Math.sin(x * 26 + t * 0.9 + r * 2) * 0.005, 0.34 - r * 0.07, 0, 0.9]); }
+        return d;
+      },
+      trav: function (t, e) { return [boatX(e), HZ - 0.042 - 0.17 + Math.sin(t * 1.1) * 0.005]; }
+    },
+    /* 2 A compass under the stars: the needle swings, then settles on its star. */
+    {
+      stars: 1,
+      paths: [circ(0, -0.06, 0.3, 60), [[0, -0.36], [0, -0.31]], [[0, 0.19], [0, 0.24]], [[-0.3, -0.06], [-0.25, -0.06]], [[0.25, -0.06], [0.3, -0.06]], circ(0, -0.06, 0.016, 10)],
+      move: function (t, e) {
+        var a = NEEDLE(t, e), c = Math.cos(a), s = Math.sin(a), w = 0.03, g = sm((e - 0.45) / 0.3);
+        var tip = [c * 0.24, -0.06 + s * 0.24], tail = [-c * 0.13, -0.06 - s * 0.13], l = [-s * w, -0.06 + c * w], r = [s * w, -0.06 - c * w];
+        return [{ p: [l, tip, r, l], fill: 1, amb: 1 }, { p: [l, tail, r], a: 0.9 }, { p: star4(0.249, -0.373, 0.035 + 0.012 * g), fill: 1, a: 0.35 + 0.65 * g }];
+      },
+      glow: function (t, e) { return [[0.249, -0.373, 0.12, 0.3 * sm((e - 0.45) / 0.3)]]; },
+      dots: function () { var d = []; for (var k = 0; k < 44; k++) d.push([Math.cos(k / 44 * 6.283) * 0.2, -0.06 + Math.sin(k / 44 * 6.283) * 0.2, 0.32, 0, 0.8]); return d; },
+      trav: function (t, e) { var a = NEEDLE(t, e); return [Math.cos(a) * 0.24, -0.06 + Math.sin(a) * 0.24]; }
+    },
+    /* 3 A lodge on a rise at dusk: one window lights for each thing we do. */
+    {
+      stars: 0.75,
+      paths: flat([[[[-0.56, HZ], [-0.4, 0.26], [-0.31, 0.2], [0.31, 0.2], [0.4, 0.26], [0.56, HZ]]], house(0, 0.2, 0.52, 0.5), [[[-0.035, 0.2], [-0.035, 0.1], [0.035, 0.1], [0.035, 0.2]]], [[[0.14, -0.2], [0.14, -0.29], [0.19, -0.29], [0.19, -0.165]]]]),
+      move: function (t, e) {
+        return LWIN.map(function (w, k) {
+          var g = sm((e * 15 - k * 0.85 - 3.5) / 2.2), hw = k === 10 ? 0.022 : 0.021, hh = k === 10 ? 0.022 : 0.028;
+          return { p: [[w[0] - hw, w[1] - hh], [w[0] + hw, w[1] - hh], [w[0] + hw, w[1] + hh], [w[0] - hw, w[1] + hh], [w[0] - hw, w[1] - hh]], fill: 1, amb: 1, a: 0.12 + 0.88 * g * (0.93 + 0.07 * Math.sin(t * 2 + k)) };
+        });
+      },
+      glow: function (t, e) { return [[0, 0.04, 0.46, 0.3 * sm(e * 1.2 - 0.25)]]; },
+      dots: function (t, e) { var d = []; for (var k = 0; k < 7; k++) { var f = (k / 7 + t * 0.07) % 1; d.push([0.165 + Math.sin(f * 6 + k) * 0.012 * (1 + f * 2), -0.31 - f * 0.16, 0.5 * (1 - f), 0, 1]); } return d; },
+      trav: function (t, e) { var g = sm(e * 1.3); return [-0.46 + 0.4 * g, HZ - 0.03 - 0.09 * sm(g * 2.2 - 0.6)]; }
+    },
+    /* 4 The fire: one person telling the story, the others gathered round,
+       and the sparks rising to become a constellation. */
+    {
+      stars: 1,
+      paths: flat([person(-0.17, HZ, 0.3, 1), seated(0.17, HZ, 0.2, -1), seated(0.31, HZ, 0.2, -1), seated(-0.36, HZ, 0.2, 1), seated(-0.49, HZ, 0.2, 1), [[[-0.06, HZ], [0.06, HZ - 0.035]], [[-0.06, HZ - 0.035], [0.06, HZ]]]]),
+      move: function (t) {
+        var f1 = Math.sin(t * 7) * 0.008, f2 = Math.sin(t * 5.3 + 1) * 0.014;
+        return [{ p: [[-0.036, HZ - 0.02], [-0.046, HZ - 0.09], [-0.012, HZ - 0.07], [0.004 + f1, HZ - 0.17 - f2], [0.042, HZ - 0.085], [0.036, HZ - 0.02], [0, HZ - 0.008], [-0.036, HZ - 0.02]], fill: 1, amb: 1 }];
+      },
+      glow: function (t) { return [[0, HZ - 0.08, 0.3, 0.36 + Math.sin(t * 6) * 0.04]]; },
+      dots: function (t, e) {
+        var d = [], j, k, g, q, r, f;
+        for (j = 0; j < 10; j++) { r = rnd(j + 300); f = (r[0] + t * (0.12 + r[1] * 0.1)) % 1; d.push([Math.sin(f * 7 + j) * 0.03 * (1 + f * 2), HZ - 0.16 - f * 0.34, 0.8 * (1 - f), 1, 1]); }
+        for (j = 0; j < LCON.length; j++) {
+          g = sm((e * 1.25 - 0.12 - j * 0.09) / 0.36); q = LCON[j];
+          if (g > 0.01) d.push([q[0] * g + Math.sin(g * 5 + j) * 0.03 * (1 - g), HZ - 0.16 + (q[1] - HZ + 0.16) * g, 0.95, 1, 1.9 + 0.4 * Math.sin(t * 2 + j)]);
+        }
+        g = sm((e - 0.82) / 0.14) * 0.5;
+        if (g > 0.01) for (j = 0; j < LCON.length - 2; j++) for (k = 1; k < 6; k++) d.push([LCON[j][0] + (LCON[j + 1][0] - LCON[j][0]) * k / 6, LCON[j][1] + (LCON[j + 1][1] - LCON[j][1]) * k / 6, g, 0, 0.7]);
+        return d;
+      },
+      trav: function (t) { return [-0.092, HZ - 0.222 + Math.sin(t * 1.5) * 0.006]; }
+    },
+    /* 5 The story carried from place to place: a lantern walking past the
+       standing stones, a pyramid and a temple, each one lighting as it passes. */
+    {
+      stars: 0.85,
+      paths: [
+        [[-0.5, HZ], [-0.5, 0.14], [-0.47, 0.14], [-0.47, HZ]], [[-0.42, HZ], [-0.42, 0.14], [-0.39, 0.14], [-0.39, HZ]], [[-0.515, 0.14], [-0.515, 0.11], [-0.375, 0.11], [-0.375, 0.14], [-0.515, 0.14]], [[-0.335, HZ], [-0.34, 0.19], [-0.305, 0.18], [-0.3, HZ]],
+        [[-0.2, HZ], [0, 0], [0.2, HZ]], [[0, 0], [0.07, HZ]],
+        [[0.26, HZ], [0.56, HZ]], [[0.275, HZ - 0.02], [0.545, HZ - 0.02]], [[0.275, 0.12], [0.545, 0.12], [0.545, 0.1], [0.275, 0.1], [0.275, 0.12]], [[0.275, 0.1], [0.41, 0.03], [0.545, 0.1]],
+        [[0.3, HZ - 0.02], [0.3, 0.12]], [[0.355, HZ - 0.02], [0.355, 0.12]], [[0.41, HZ - 0.02], [0.41, 0.12]], [[0.465, HZ - 0.02], [0.465, 0.12]], [[0.52, HZ - 0.02], [0.52, 0.12]]
+      ],
+      move: function (t, e) { var x = walkX(e); return person(x, HZ + Math.abs(Math.sin(x * 60)) * -0.004, 0.13, 1).map(function (p) { return { p: p }; }); },
+      glow: function (t, e) { var x = walkX(e); return LWON.map(function (w) { return [w[0], w[1], 0.15, 0.34 * sm((x - w[2] + 0.03) / 0.08)]; }); },
+      dots: function (t, e) {
+        var d = [], x = walkX(e), k;
+        for (k = 0; k < 46; k++) { var f = k / 45; d.push([-0.5 + f, -0.08 - Math.sin(f * 3.1416) * 0.26, 0.3, 0, 0.8]); }
+        LWON.forEach(function (w) { var g = sm((x - w[2] + 0.03) / 0.08); if (g > 0.01) d.push([w[0], w[1], g, 1, 2.2]); });
+        return d;
+      },
+      trav: function (t, e) { return [walkX(e) + 0.034, HZ - 0.096]; }
+    },
+    /* 6 First light: the keys handed over at the door. */
+    {
+      stars: 0.3,
+      paths: flat([house(-0.3, HZ, 0.34, 0.46), [[[-0.33, HZ], [-0.33, 0.19], [-0.27, 0.19], [-0.27, HZ]]], person(0.06, HZ, 0.36, 1), person(0.4, HZ, 0.36, -1)]),
+      move: function (t, e) {
+        var k = keyAt(e);
+        return shift(LKEY, k[0], k[1] + Math.sin(t * 1.6) * 0.005, 0.9).map(function (p) { return { p: p, amb: 1, w: 1.7 }; }).concat([{ p: [[-0.4, 0.1], [-0.36, 0.1], [-0.36, 0.15], [-0.4, 0.15], [-0.4, 0.1]], fill: 1, amb: 1, a: 0.9 }]);
+      },
+      glow: function (t, e) { var k = keyAt(e); return [[0.56, HZ, 0.42, 0.16 + 0.2 * e], [k[0], k[1], 0.1, 0.3]]; },
+      trav: function (t, e) { var k = keyAt(e); return [k[0] - 0.045, k[1]]; }
+    },
+    /* 7 Morning at High Elm Farm: the elm, the farmhouse, the sun up, birds lifting. */
+    {
+      stars: 0,
+      paths: [circ(-0.12, -0.2, 0.25, 56, 0, 6.283, 1), [[-0.15, 0.04], [-0.16, HZ]], [[-0.09, 0.04], [-0.08, HZ]], [[-0.12, 0.06], [-0.12, -0.18]], [[-0.12, -0.04], [-0.23, -0.18]], [[-0.12, -0.1], [0, -0.24]],
+        [[0.2, 0.15], [0.31, 0.06], [0.42, 0.15]], [[0.22, 0.15], [0.22, HZ]], [[0.4, 0.15], [0.4, HZ]], [[0.29, HZ], [0.29, 0.21], [0.33, 0.21], [0.33, HZ]], circ(0.38, -0.32, 0.055, 24)],
+      move: function (t, e) {
+        var out = [], b, g, x, y, fl;
+        for (b = 0; b < 5; b++) { g = sm((e - 0.3 - b * 0.05) / 0.6); fl = Math.sin(t * 5 + b) * 0.012; x = 0.02 + b * 0.05 + g * (0.24 + b * 0.03); y = -0.3 - b * 0.03 - g * 0.12; out.push({ p: [[x - 0.024, y + fl], [x, y + 0.012], [x + 0.024, y + fl]], a: g > 0.02 ? 0.9 : 0 }); }
+        return out;
+      },
+      glow: function (t, e) { return [[0.38, -0.32, 0.24, 0.42], [0.38, -0.32, 0.055, 0.5]]; },
+      dots: function () { var d = [], k; for (k = 0; k < 14; k++) d.push([-0.45 + k * 0.02, 0.37, 0.4, 0, 0.9]); for (k = 0; k < 16; k++) d.push([0.05 + k * 0.02, 0.39, 0.4, 0, 0.9]); return d; },
+      trav: function () { return [0.31, 0.19]; }
+    },
+    /* 8 The world, and a long way round it. */
+    {
+      stars: 0,
+      paths: [circ(0, -0.08, 0.32, 60), ell(0, -0.08, 0.32, 0.09, 44), ell(0, -0.08, 0.13, 0.32, 44), [[0, -0.44], [0, -0.4]], [[0, 0.24], [0, 0.28]]],
+      dots: function (t) {
+        var d = [], c = Math.cos(-0.45), s = Math.sin(-0.45);
+        for (var j = 1; j < 22; j++) { var a = t * 0.45 - j * 0.06, x = Math.cos(a) * 0.46, y = Math.sin(a) * 0.15; d.push([x * c - y * s, -0.08 + x * s + y * c, (Math.sin(a) > 0 ? 0.8 : 0.1) * (1 - j / 22), 0, 1]); }
+        return d;
+      },
+      trav: function (t) { var a = t * 0.45, x = Math.cos(a) * 0.46, y = Math.sin(a) * 0.15, c = Math.cos(-0.45), s = Math.sin(-0.45); return [x * c - y * s, -0.08 + x * s + y * c]; }
+    },
+    /* 9 An old map on a scroll: the route, and a pin dropped at each of six countries. */
+    {
+      stars: 0,
+      paths: [[[-0.54, -0.41], [0.54, -0.41], [0.54, -0.36], [-0.54, -0.36], [-0.54, -0.41]], [[-0.54, 0.22], [0.54, 0.22], [0.54, 0.27], [-0.54, 0.27], [-0.54, 0.22]], [[-0.5, -0.36], [-0.5, 0.22]], [[0.5, -0.36], [0.5, 0.22]],
+        circ(-0.555, -0.385, 0.016, 8), circ(0.555, -0.385, 0.016, 8), circ(-0.555, 0.245, 0.016, 8), circ(0.555, 0.245, 0.016, 8),
+        [[-0.43, -0.2], [-0.39, -0.27], [-0.35, -0.2]], [[-0.37, -0.2], [-0.33, -0.25], [-0.29, -0.2]],
+        [[-0.02, 0.17], [0.01, 0.15], [0.04, 0.17], [0.07, 0.15], [0.1, 0.17]], [[0.01, 0.2], [0.04, 0.18], [0.07, 0.2], [0.1, 0.18], [0.13, 0.2]],
+        circ(0.38, 0.11, 0.045, 18), [[0.38, 0.03], [0.392, 0.098], [0.46, 0.11], [0.392, 0.122], [0.38, 0.19], [0.368, 0.122], [0.3, 0.11], [0.368, 0.098], [0.38, 0.03]]],
+      move: function (t, e) {
+        var out = [];
+        STOPS.forEach(function (s, k) {
+          var g = sm((e - 0.26 - k * 0.1) * 7), big = k === 5 ? 1.7 : 1;
+          shift(LPIN, s[0], s[1] - (1 - g) * 0.3, big).forEach(function (p) { out.push({ p: p, a: g, amb: k === 5, w: k === 5 ? 1.8 : 1.35 }); });
+        });
+        return out;
+      },
+      glow: function (t, e) { return [[STOPS[5][0], STOPS[5][1] - 0.1, 0.13, 0.4 * sm((e - 0.76) * 7)]]; },
+      dots: function (t, e) { var d = [], f = cl((e - 0.24) / 0.54); for (var k = 0; k < 44; k++) { if (k / 43 > f) break; var q = routeAt(k / 43); d.push([q[0], q[1], 0.75, 0, 1]); } return d; },
+      trav: function (t, e) { return routeAt((e - 0.24) / 0.54); }
+    },
+    /* 10 The mark, with one quiet line turning around it. */
+    {
+      stars: 0, noHz: 1,
+      move: function (t) { var p = []; for (var k = 0; k <= 90; k++) { var a = k / 90 * 6.283 + t * 0.05, rr = 0.49 * (1 + 0.035 * Math.cos(7 * (a - t * 0.05) + t * 0.2)); p.push([Math.cos(a) * rr, Math.sin(a) * rr]); } return [{ p: p, a: 0.5, w: 1 }]; },
+      trav: function (t) { var a = t * 0.2, rr = 0.49 * (1 + 0.035 * Math.cos(7 * a + t * 0.2)); return [Math.cos(a) * rr, Math.sin(a) * rr]; }
+    }
+  ];
+  LS.forEach(function (sc) {
+    var tot = 0; sc.len = [];
+    (sc.paths || []).forEach(function (p) { var l = 0; for (var k = 0; k < p.length - 1; k++) l += Math.sqrt(Math.pow(p[k + 1][0] - p[k][0], 2) + Math.pow(p[k + 1][1] - p[k][1], 2)); sc.len.push([tot, l]); tot += l; });
+    sc.total = tot;
+  });
+  if (LINES) [['#0A1220', '#18233C'], ['#0D1728', '#1F2E4A'], ['#16233B', '#2F4463'], ['#0C1424', '#222B46'], ['#141F36', '#33435F'], ['#3A5068', '#93A9B4'], ['#C6D6D6', '#F3E6D3'], ['#E6E2D2', '#F8EDDD'], ['#EFE2CC', '#FAF3E8'], ['#FAF8F4', '#E6EFEF']].forEach(function (c, k) { BEATS[k].c = c; BEATS[k].light = k > 5 ? 1 : 0; });
+
   var Film = {
     raf: 0, beat: 0, elapsed: 0, last: 0, playing: true, P: null, col: null,
     start: function () {
       this.P = null; this.last = 0; this.play(true);
+      /* Let the browser see the first slide hidden before it is shown, so its words arrive one by one too. */
+      beatEls.forEach(function (e) { e.classList.remove('is-on'); });
+      void film.offsetWidth;
       this.go(0);
       cancelAnimationFrame(this.raf);
       this.raf = requestAnimationFrame(this.tick.bind(this));
@@ -554,7 +741,7 @@
         segs[sg].style.width = (done * 100).toFixed(1) + '%';
       }
       FADE = B.dur && HOLDS.indexOf(this.beat) < 0 ? 1 - sm((pr - 0.94) / 0.06) : 1;
-      try { this.paint(B, pr); this.draw(B.sh, lit, pr); } catch (err) { this.err = String(err); }
+      try { this.paint(B, pr); if (LINES) this.draw2(this.beat, pr); else this.draw(B.sh, lit, pr); } catch (err) { this.err = String(err); }
     },
     /* The ground: two colours eased towards the screen's own, slowly. */
     paint: function (B, pr) {
@@ -571,8 +758,89 @@
       /* A soft light behind the shape, swelling as the slide goes on. */
       var t = performance.now() / 1000, lx = W * (0.5 + 0.12 * Math.sin(t * 0.09)), ly = H * (0.3 + 0.04 * Math.cos(t * 0.07));
       var rg = g.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * (0.45 + 0.3 * pr));
-      rg.addColorStop(0, 'rgba(255,250,240,' + (0.2 + 0.18 * pr).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(255,250,240,0)');
+      var wl = (LINES ? (c[6] > 128 ? 0.22 : 0.7) : 1); rg.addColorStop(0, 'rgba(255,250,240,' + ((0.2 + 0.18 * pr) * wl).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(255,250,240,0)');
       g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    },
+    /* The line drawings: stars, the dotted horizon, the picture drawing
+       itself on, then whatever moves in it, and the traveller's light. */
+    draw2: function (b, pr) {
+      var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      var now = performance.now(), dt = this.lt ? Math.min(0.05, (now - this.lt) / 1000) : 0.016; this.lt = now;
+      this.t = (this.t || 0) + dt;
+      var t = this.t, i, k, q, small = H < 700, cx = W / 2, cy = H * (small ? 0.22 : 0.25), U = Math.min(W * 0.84, H * (small ? 0.3 : 0.36)) * 1.06;
+      var X = function (x) { return cx + x * U; }, Y = function (y) { return cy + y * U; };
+      var g = cv.getContext('2d');
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      var c = this.col || [0, 0, 0, 0, 0, 0, 250, 248, 244], ink = Math.round(c[6]) + ',' + Math.round(c[7]) + ',' + Math.round(c[8]);
+      var night = c[6] > 128, amb = night ? '246,178,98' : '214,138,54';
+      var sc = LS[b], e = pr * pr * (3 - 2 * pr), el = this.elapsed, on = cl(el / 3.6), late = sm((el - 2.6) / 1.8);
+      if (this.moved) { this.moved = false; }
+      var dot = function (x, y, r, col, a) { if (a <= 0.004) return; g.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')'; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); };
+
+      /* The night sky, fading as the story reaches morning. */
+      this.st = this.st == null ? sc.stars : this.st + (sc.stars - this.st) * 0.03;
+      var st = this.st * (night ? 1 : 0), hy = Y(HZ);
+      if (st > 0.02) {
+        for (i = 0; i < 80; i++) {
+          q = rnd(i + 900); var q2 = rnd(i + 950);
+          dot(q[0] * W, q[1] * (hy - 12), 0.5 + q2[1] * 0.8, ink, st * (0.2 + 0.6 * q2[0]) * (0.6 + 0.4 * Math.sin(t * (0.5 + q[0] * 1.5) + i)));
+        }
+        g.strokeStyle = 'rgba(' + ink + ',' + (st * 0.7).toFixed(3) + ')'; g.lineWidth = 0.8; g.beginPath();
+        for (i = 0; i < 5; i++) { q = rnd(i + 990); var sx = W * (0.08 + 0.84 * q[0]), sy = (hy - 30) * (0.06 + 0.7 * q[1]), sr = 3 + 1.2 * Math.sin(t * 0.9 + i * 2); g.moveTo(sx - sr, sy); g.lineTo(sx + sr, sy); g.moveTo(sx, sy - sr); g.lineTo(sx, sy + sr); }
+        g.stroke();
+      }
+      /* The horizon: the same dotted line on every page but the last. */
+      this.hz = this.hz == null ? 1 : this.hz + ((sc.noHz ? 0 : 1) - this.hz) * 0.05;
+      if (this.hz > 0.02) for (var hx = 4; hx < W; hx += 7) dot(hx, hy, 0.9, ink, 0.6 * this.hz);
+
+      /* Warm light first, so the lines sit on top of it. */
+      var gw = sc.glow ? sc.glow(t, e) : [];
+      for (i = 0; i < gw.length; i++) {
+        q = gw[i]; var ga = q[3] * late * FADE; if (ga <= 0.004) continue;
+        var gc = q[4] ? ink : amb, rg = g.createRadialGradient(X(q[0]), Y(q[1]), 0, X(q[0]), Y(q[1]), q[2] * U);
+        rg.addColorStop(0, 'rgba(' + gc + ',' + ga.toFixed(3) + ')'); rg.addColorStop(1, 'rgba(' + gc + ',0)');
+        g.fillStyle = rg; g.beginPath(); g.arc(X(q[0]), Y(q[1]), q[2] * U, 0, 6.283); g.fill();
+      }
+
+      /* The picture, drawn on along its lines. */
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      if (sc.paths) {
+        var shown = sc.total * on * 1.02;
+        g.lineWidth = 1.35; g.strokeStyle = 'rgba(' + ink + ',' + (0.92 * FADE).toFixed(3) + ')'; g.beginPath();
+        for (i = 0; i < sc.paths.length; i++) {
+          var p = sc.paths[i], left = shown - sc.len[i][0]; if (left <= 0) break;
+          g.moveTo(X(p[0][0]), Y(p[0][1]));
+          for (k = 0; k < p.length - 1; k++) {
+            var d = Math.sqrt(Math.pow(p[k + 1][0] - p[k][0], 2) + Math.pow(p[k + 1][1] - p[k][1], 2));
+            if (left >= d) { g.lineTo(X(p[k + 1][0]), Y(p[k + 1][1])); left -= d; }
+            else { var f = d ? left / d : 0; g.lineTo(X(p[k][0] + (p[k + 1][0] - p[k][0]) * f), Y(p[k][1] + (p[k + 1][1] - p[k][1]) * f)); break; }
+          }
+        }
+        g.stroke();
+      }
+      /* What moves in it. */
+      var mv = sc.move ? sc.move(t, e) : [];
+      for (i = 0; i < mv.length; i++) {
+        var m = mv[i], ma = (m.a == null ? 0.92 : m.a) * late * FADE; if (ma <= 0.004) continue;
+        var mc = 'rgba(' + (m.amb ? amb : ink) + ',' + ma.toFixed(3) + ')';
+        g.beginPath(); g.moveTo(X(m.p[0][0]), Y(m.p[0][1]));
+        for (k = 1; k < m.p.length; k++) g.lineTo(X(m.p[k][0]), Y(m.p[k][1]));
+        if (m.fill) { g.fillStyle = mc; g.fill(); } else { g.lineWidth = m.w || 1.35; g.strokeStyle = mc; g.stroke(); }
+      }
+      var ds = sc.dots ? sc.dots(t, e) : [];
+      for (i = 0; i < ds.length; i++) { q = ds[i]; dot(X(q[0]), Y(q[1]), q[4] || 1, q[3] ? amb : ink, q[2] * late * FADE); }
+
+      /* The traveller: one warm light that makes the whole journey. */
+      var tp = sc.trav ? sc.trav(t, e) : null, T = this.T || (this.T = [X(-0.46), Y(HZ), 0]);
+      if (tp) { T[0] += (X(tp[0]) - T[0]) * 0.08; T[1] += (Y(tp[1]) - T[1]) * 0.08; }
+      T[2] += ((tp ? late : 0) - T[2]) * 0.06;
+      if (T[2] > 0.01) {
+        var tg = g.createRadialGradient(T[0], T[1], 0, T[0], T[1], 15);
+        tg.addColorStop(0, 'rgba(' + amb + ',' + (0.5 * T[2]).toFixed(3) + ')'); tg.addColorStop(1, 'rgba(' + amb + ',0)');
+        g.fillStyle = tg; g.beginPath(); g.arc(T[0], T[1], 15, 0, 6.283); g.fill();
+        dot(T[0], T[1], 2.8, amb, T[2]);
+      }
     },
     /* The dots, drawn as on the homepage: small, leaving a short trail, with
        fine threads between neighbours. Each slide moves through its forms in
@@ -705,7 +973,7 @@
     var lastF = 0;
     setInterval(function () {
       var f = Film.frames || 0, fps = f - lastF; lastF = f;
-      dbg.textContent = 'v13  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
+      dbg.textContent = 'v16  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
         '\n' + (Film.err || 'no errors') + '\n' + window.innerWidth + 'x' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) +
         '\n' + navigator.userAgent.replace(/^.*?\((.*?)\).*$/, '$1').slice(0, 44);
     }, 1000);

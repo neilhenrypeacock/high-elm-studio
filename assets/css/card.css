@@ -621,4 +621,7 @@
 .cp-bar { gap: 2px; }
 .cp-film--acts .cp-ch.is-on .cp-ln--lead { transition: transform 3000ms var(--cp-ease) 300ms; }
 .cp-film--acts .cp-ch.is-on .cp-w { transition: opacity 1400ms var(--cp-ease), transform 1700ms var(--cp-ease), filter 1400ms var(--cp-ease); transition-delay: var(--d, 0ms); }
-.cp-film--acts .cp-beat[data-dur="12"].is-on .cp-ln--lead { transition: transform 5200ms var(--cp-ease) 1900ms; }
+.cp-film--acts .cp-beat:first-child.is-on .cp-ln--lead { transition: transform 5200ms var(--cp-ease) 1900ms; }
+
+/* The last slide is the card itself: a quiet link under the two buttons. */
+.cp-beat__more { justify-self: center; margin-top: 4px; padding: 8px 4px; font-size: 13px; color: inherit; opacity: 0.75; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
