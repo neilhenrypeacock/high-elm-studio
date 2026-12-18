@@ -1,0 +1,169 @@
+/* High Elm Studio — /hello/ (the business card page).
+   1. The still shows first; the film is only fetched once the page has
+      loaded, then fades in behind the words.
+   2. Soft reveals, a count-up, a thread through "How we work", and a
+      value stack whose cards settle on top of each other.
+   3. The form sends through lead.js, like the Contact page. */
+(function () {
+  'use strict';
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- 1. Film, loaded late ---------------------------------------------- */
+  const arrive = $('#arrive');
+  const conn = navigator.connection || {};
+  const saveData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+
+  function mountFilm() {
+    if (!arrive || reduced || saveData) return;
+    const v = document.createElement('video');
+    v.className = 'arrive__video';
+    ['muted', 'autoplay', 'loop', 'playsinline', 'webkit-playsinline', 'disablepictureinpicture', 'disableremoteplayback']
+      .forEach((a) => v.setAttribute(a, ''));
+    v.muted = true;
+    v.defaultMuted = true;
+    v.preload = 'auto';
+    v.tabIndex = -1;
+    v.setAttribute('aria-hidden', 'true');
+    const src = document.createElement('source');
+    src.src = innerWidth < 1024 ? '/assets/video/hero-720.mp4' : '/assets/video/hero.mp4';
+    src.type = 'video/mp4';
+    v.appendChild(src);
+
+    const show = () => v.classList.add('is-on');
+    v.addEventListener('playing', show);
+    v.addEventListener('timeupdate', () => { if (v.currentTime > 0.05 && !v.paused) show(); });
+    src.addEventListener('error', () => v.remove());
+
+    arrive.insertBefore(v, $('.arrive__scrim', arrive));
+
+    const tryPlay = () => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+    tryPlay();
+    // Low Power Mode refuses autoplay but allows it after a touch.
+    ['touchstart', 'pointerdown', 'keydown'].forEach((t) => addEventListener(t, tryPlay, { once: true, passive: true }));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });
+  }
+
+  const later = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 400));
+  if (document.readyState === 'complete') later(mountFilm);
+  else addEventListener('load', () => later(mountFilm), { once: true });
+
+  /* --- 2. Reveals --------------------------------------------------------- */
+  const counted = new WeakSet();
+  function countUp(el) {
+    if (counted.has(el)) return;
+    counted.add(el);
+    const to = +el.dataset.count;
+    if (reduced || to < 2) return;
+    const t0 = performance.now(), dur = 1600;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+
+  const items = $$('[data-reveal]');
+  items.forEach((el) => {
+    if (el.dataset.delay) el.style.setProperty('--d', el.dataset.delay + 'ms');
+    el.setAttribute('data-primed', '');
+  });
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.setAttribute('data-shown', '');
+        $$('[data-count]', e.target).forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.setAttribute('data-shown', ''));
+  }
+
+  /* --- Scroll-linked: the steps thread and the stacking cards ------------ */
+  const steps = $('#steps');
+  const cards = $$('#deck .card');
+
+  function onScroll() {
+    const vh = innerHeight;
+    if (steps) {
+      const r = steps.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / r.height));
+      steps.style.setProperty('--p', p.toFixed(3));
+    }
+    // Each card shrinks and dims a touch as the next one slides over it.
+    for (let i = 0; i < cards.length - 1; i++) {
+      const a = cards[i].getBoundingClientRect();
+      const b = cards[i + 1].getBoundingClientRect();
+      const gap = b.top - a.top;
+      const k = Math.min(1, Math.max(0, 1 - gap / (a.height || 1)));
+      cards[i].style.setProperty('--s', (1 - k * 0.05).toFixed(4));
+      cards[i].style.setProperty('--o', (1 - k * 0.65).toFixed(3));
+    }
+  }
+  if (!reduced) {
+    let ticking = false;
+    const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } };
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    onScroll();
+  }
+
+  /* --- 3. The form -------------------------------------------------------- */
+  const form = $('#lead');
+  const err = $('#lead-err');
+  const send = $('#lead-send');
+  const sent = $('#sent');
+  if (!form) return;
+
+  const INBOX = (window.HES && window.HES.leadInbox) || 'neil@highelmstudio.com';
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      err.textContent = 'Please add your name and a valid email address so Neil can reply.';
+      err.hidden = false;
+      (!name ? form.name : form.email).focus();
+      return;
+    }
+    const phone = form.phone.value.trim();
+    const msg = form.message.value.trim();
+    const data = {
+      name,
+      email,
+      company: form.company.value.trim(),
+      message: ['From the business card page.', msg, phone ? 'Phone: ' + phone : ''].filter(Boolean).join('\n\n')
+    };
+
+    const submit = window.HES && window.HES.submitLead
+      ? window.HES.submitLead('talk', data, 'Business card: message from ' + name)
+      : Promise.reject(new Error('lead.js did not load'));
+
+    send.disabled = true;
+    submit
+      .then((how) => {
+        if (window.umami) umami.track('Contact message sent', { page: 'hello' });
+        form.hidden = true;
+        sent.hidden = false;
+        if (how === 'mailto') {
+          $('#sent-line').textContent = 'Your email app should have opened with this message ready to send. If it didn’t, write to ' + INBOX + '.';
+        }
+        sent.focus({ preventScroll: true });
+        sent.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      })
+      .catch(() => {
+        err.innerHTML = 'Something went wrong sending that. Please email <a href="mailto:' + INBOX + '">' + INBOX + '</a> and Neil will pick it up.';
+        err.hidden = false;
+      })
+      .finally(() => { send.disabled = false; });
+  });
+})();
