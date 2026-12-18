@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-anim="scenes" lang="en-GB">
+<html data-anim="scenes" data-stops="4,8" lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&family=Tenor+Sans&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/card.css?v=11">
+<link rel="stylesheet" href="/assets/css/card.css?v=12">
 <link rel="preload" as="image" href="/assets/images/candide-ai/neil.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
@@ -133,53 +133,41 @@
   <!-- The story. It plays by itself: each chapter holds for fifteen
        seconds, its lines arriving one at a time, then the page turns. -->
   <div class="cp-film__beats">
-    <article class="cp-beat cp-ch">
+    <!-- Clip one, about 40 seconds: the studio. -->
+    <article class="cp-beat cp-ch" data-dur="12">
       <p class="cp-ln cp-ln--lead">Welcome.</p>
       <p class="cp-ln">Our work is devoted to the places people travel a long way to find,</p>
       <p class="cp-ln">and never quite leave behind.</p>
     </article>
-    <article class="cp-beat cp-ch">
+    <article class="cp-beat cp-ch" data-dur="7">
       <p class="cp-ln cp-ln--lead">We market luxury travel brands.</p>
       <p class="cp-ln">We help the right people find their way to you.</p>
-      <p class="cp-ln">Some places stay with people for the rest of their lives.</p>
-      <p class="cp-ln">Our work is to make sure the right people find those places, and that finding them feels as exciting and easy as arriving does.</p>
     </article>
-    <article class="cp-beat cp-ch">
+    <article class="cp-beat cp-ch" data-dur="8">
       <p class="cp-ln cp-ln--lead">Everything a brand needs, under one roof.</p>
       <p class="cp-ln cp-ln--run" data-pre><span class="cp-w">Marketing &amp; Sales Strategy <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">AI Strategy &amp; Implementation <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Film and Video Production <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Paid Media <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Social Media <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">SEO &amp; PPC <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Press &amp; PR <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Website Design &amp; Development <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Email Marketing <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Graphic Design <span class="cp-dot" aria-hidden="true">&middot;</span></span> <span class="cp-w">Copy Writing</span></p>
     </article>
-    <article class="cp-beat cp-ch">
+    <article class="cp-beat cp-ch" data-dur="6.5">
       <p class="cp-ln cp-ln--lead">We tell your story.</p>
       <p class="cp-ln">The best stories have always been told around a fire.</p>
-      <p class="cp-ln">We begin with questions, then by listening. We do this until you feel understood.</p>
-      <p class="cp-ln">Then we seek those you will resonate with, those who you can inspire and those you can help.</p>
-      <p class="cp-ln">We seek them in the places and in the moments in which they are ready to receive you.</p>
     </article>
-    <article class="cp-beat cp-ch">
+    <article class="cp-beat cp-ch" data-dur="6.5">
       <p class="cp-ln cp-ln--lead">A great story is told more than once.</p>
       <p class="cp-ln">So we carry it from one fire to the next.</p>
-      <p class="cp-ln">So we build a loop that keeps learning: who came, what moved them, what brought them back.</p>
-      <p class="cp-ln">Month after month,</p>
-      <p class="cp-ln">year after year,</p>
-      <p class="cp-ln">it finds, learns, wins and keeps the clients and guests you most want.</p>
     </article>
-    <article class="cp-beat cp-ch">
+    <!-- Clip two, about 30 seconds: what you keep, and who is behind it. -->
+    <article class="cp-beat cp-ch" data-dur="7">
       <p class="cp-ln cp-ln--lead">What we build is yours.</p>
-      <p class="cp-ln">Secure, independent code that belongs to your brand.</p>
-      <p class="cp-ln">Made to keep its value, and keep you safe in an ever changing digital landscape, for years to come.</p>
       <p class="cp-ln">When it is finished, we hand you the keys.</p>
     </article>
-    <article class="cp-beat cp-ch">
+    <article class="cp-beat cp-ch" data-dur="8">
       <p class="cp-ln cp-ln--lead">I grew up on High Elm Farm.</p>
-      <p class="cp-ln">There was a loving family, endless animals and adventure, books and films, my brother, our dogs, and the work of each day. It is where I learned to notice things.</p>
-      <p class="cp-ln">It&rsquo;s without doubt, the most important thing I wish to share.</p>
+      <p class="cp-ln">It is where I learned to notice things.</p>
     </article>
-    <article class="cp-beat cp-ch">
+    <article class="cp-beat cp-ch" data-dur="7">
       <p class="cp-ln cp-ln--lead">Before High Elm Studio there was six years at Black Tomato and a global experiment.</p>
-      <p class="cp-ln">One of the most renowned names in experiential luxury travel.</p>
-      <p class="cp-ln">After that I went to see the world for myself, working with inbound agencies, specialist operators, festivals and retreats, alongside people such as Gabor Mat&eacute; and Esther Perel.</p>
     </article>
-    <article class="cp-beat cp-ch cp-ch--list">
+    <article class="cp-beat cp-ch cp-ch--list" data-dur="8">
       <p class="cp-ln cp-ln--lead">Twelve years of work, in six countries.</p>
       <p class="cp-ln">The UK. The Netherlands. Portugal.</p>
       <p class="cp-ln">France. Indonesia.</p>
@@ -207,6 +195,9 @@
   <p class="cp-hint cp-hint--back" aria-hidden="true">Back</p>
   <p class="cp-hint cp-hint--next" aria-hidden="true">Tap to go on</p>
 
+  <!-- Shown when a clip has stopped. -->
+  <p class="cp-cont" aria-hidden="true">Tap to continue</p>
+
   <!-- The mark, for the last slide. -->
   <div class="cp-endmark" aria-hidden="true">
     <img class="cp-endmark__leaf" src="/assets/brand/leaf-painted-light-bg.png" alt="" loading="lazy">
@@ -225,6 +216,6 @@
 </main>
 
 <script src="/assets/js/lead.js" defer></script>
-<script src="/assets/js/card.js?v=11" defer></script>
+<script src="/assets/js/card.js?v=12" defer></script>
 </body>
 </html>

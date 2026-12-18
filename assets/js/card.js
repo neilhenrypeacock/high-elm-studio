@@ -162,8 +162,15 @@
   var cv = $('.cp-film__dots', film), menu = $('#cp-menu');
   /* The words arrive one at a time, slowly, each line after the one before.
      Everything has landed by about eleven seconds, leaving time to read. */
-  beatEls.forEach(function (ch) {
-    var plan = [], t = 2200;
+  /* A page can group the slides into clips: data-stops lists the slides a
+     clip ends on (it holds there until a tap), data-dur a slide's seconds. */
+  var HOLDS = (document.documentElement.getAttribute('data-stops') || '').split(',').filter(Boolean).map(Number);
+  var ACTS = HOLDS.length > 0;
+  film.classList.toggle('cp-film--acts', ACTS);
+  beatEls.forEach(function (el, k) { var d = parseFloat(el.getAttribute('data-dur')); if (d && BEATS[k]) BEATS[k].dur = d; });
+  beatEls.forEach(function (ch, idx) {
+    var D = (BEATS[idx] && BEATS[idx].dur) || 15;
+    var plan = [], t = D < 10 ? 700 : 2200;
     $$('.cp-ln', ch).forEach(function (ln) {
       if (ln.classList.contains('cp-beat__go')) { plan.push([ln, null]); return; }
       var words;
@@ -180,7 +187,7 @@
     });
     var total = 0;
     plan.forEach(function (pl) { total += pl[1] ? pl[1].length * pl[2] + 900 : 900; });
-    var k = Math.min(1, 9000 / total);
+    var k = Math.min(1, (D * 600 - t) / total);
     plan.forEach(function (pl) {
       if (!pl[1]) { pl[0].style.setProperty('--d', Math.round(t) + 'ms'); return; }
       pl[1].forEach(function (w, i) { w.style.setProperty('--d', Math.round(t + i * pl[2] * k) + 'ms'); });
@@ -189,7 +196,16 @@
   });
 
   var segs = [];
-  (function () { var line = $('.cp-bar__line', film); if (!line) return; BEATS.forEach(function () { var i = document.createElement('i'), b = document.createElement('b'); i.appendChild(b); line.appendChild(i); segs.push(b); }); })();
+  var ACT = [];                       /* each clip: [first slide, last slide, seconds] */
+  (function () {
+    var line = $('.cp-bar__line', film); if (!line) return;
+    var from = 0;
+    (ACTS ? HOLDS : BEATS.map(function (b, k) { return k; })).forEach(function (to) {
+      var secs = 0; for (var k = from; k <= to; k++) secs += BEATS[k].dur || 12;
+      ACT.push([from, to, secs]); from = to + 1;
+      var i = document.createElement('i'), b = document.createElement('b'); i.style.flexGrow = ACTS ? secs : 1; i.appendChild(b); line.appendChild(i); segs.push(b);
+    });
+  })();
   var N = SCENES ? 150 : 90;
   var cl = function (v) { return Math.max(0, Math.min(1, v)); };
   var rnd = function (i) { var a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12345.678; return [a - Math.floor(a), b - Math.floor(b)]; };
@@ -499,11 +515,14 @@
       });
       beatEls.forEach(function (e, k) { e.classList.toggle('is-on', k === b); e.setAttribute('aria-hidden', k === b ? 'false' : 'true'); });
       film.classList.toggle('is-light', !!BEATS[b].light);
-      film.classList.toggle('is-hinting', b < 2);
+      film.classList.toggle('is-hinting', b < 2 && !ACTS);
+      this.waiting = false; film.classList.remove('is-waiting');
       film.classList.toggle('is-last', b === LAST);
     },
     step: function (d) {
       if (d > 0 && this.beat === LAST) return;
+      /* In clips a tap only moves on from where a clip has stopped. */
+      if (ACTS && !(d > 0 && this.waiting)) return;
       this.en = 1;
       this.go(this.beat + d);
     },
@@ -517,7 +536,10 @@
       var held = !this.playing || !menu.hidden || !sheet.hidden || document.hidden;
       if (!held) this.elapsed += dt;
       var since = this.elapsed, dur = BEATS[this.beat].dur, b = this.beat;
-      if (dur && since >= dur) this.go(b + 1);
+      if (dur && since >= dur) {
+        if (HOLDS.indexOf(b) < 0) this.go(b + 1);
+        else if (!this.waiting) { this.waiting = true; film.classList.add('is-waiting'); }
+      }
     },
     tick: function (now) {
       this.raf = requestAnimationFrame(this.tick.bind(this));
@@ -525,8 +547,13 @@
       this.clock();
       var B = BEATS[this.beat], pr = B.dur ? Math.min(1, this.elapsed / B.dur) : Math.min(1, this.elapsed / 12);
       var lit = Math.floor((pr - 0.42) * 12);
-      for (var sg = 0; sg < segs.length; sg++) segs[sg].style.width = (sg < this.beat ? 100 : sg === this.beat ? pr * 100 : 0).toFixed(1) + '%';
-      FADE = B.dur ? 1 - sm((pr - 0.94) / 0.06) : 1;
+      for (var sg = 0; sg < segs.length; sg++) {
+        var ac = ACT[sg], done = 0;
+        if (this.beat > ac[1]) done = 1;
+        else if (this.beat >= ac[0]) { for (var bk = ac[0]; bk < this.beat; bk++) done += BEATS[bk].dur || 12; done = Math.min(1, (done + Math.min(this.elapsed, B.dur || 12)) / ac[2]); }
+        segs[sg].style.width = (done * 100).toFixed(1) + '%';
+      }
+      FADE = B.dur && HOLDS.indexOf(this.beat) < 0 ? 1 - sm((pr - 0.94) / 0.06) : 1;
       try { this.paint(B, pr); this.draw(B.sh, lit, pr); } catch (err) { this.err = String(err); }
     },
     /* The ground: two colours eased towards the screen's own, slowly. */
@@ -671,7 +698,7 @@
     var lastF = 0;
     setInterval(function () {
       var f = Film.frames || 0, fps = f - lastF; lastF = f;
-      dbg.textContent = 'v10  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
+      dbg.textContent = 'v11  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
         '\n' + (Film.err || 'no errors') + '\n' + window.innerWidth + 'x' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) +
         '\n' + navigator.userAgent.replace(/^.*?\((.*?)\).*$/, '$1').slice(0, 44);
     }, 1000);
