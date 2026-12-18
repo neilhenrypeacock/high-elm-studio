@@ -1,0 +1,17 @@
+/* ==========================================================================
+   High Elm Studio — /intro
+   The outreach introduction page. Uses the /candide-ai stage styles
+   (candide-ai.css) and swaps Babylonstoren's sage for the studio's own
+   slate, so the page reads as High Elm rather than as a client pitch.
+   ========================================================================== */
+
+.cai--intro {
+  --cai-sage:    #5E6670;
+  --cai-sage-dp: #3B4652;
+  --cai-mist:    #C9C3B8;
+  --cai-hero:    #FAF8F4;
+}
+
+/* The hero line is this page's h1: keep it looking like the small caps line. */
+.cai--intro h1.cai-herotx__line { margin: 0; font-family: var(--sans); line-height: 1.6; }
+.cai--intro .cai-herotx__line + .cai-herotx__line { margin-top: 4px; }
