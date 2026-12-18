@@ -148,7 +148,7 @@
   var cv = $('.cp-film__dots', film), segsEl = $('.cp-segs', film);
   var playBtn = $('[data-play]', film), menu = $('#cp-menu');
   var backBtn = $('.cp-arrow--back', film), nextBtn = $('.cp-arrow--next', film);
-  segsEl.innerHTML = BEATS.map(function () { return '<i></i>'; }).join('');
+  segsEl.innerHTML = BEATS.map(function () { return '<i><b></b></i>'; }).join('');
   var segs = $$('i', segsEl);
   /* Each chapter's lines arrive one at a time, spread over its first half. */
   beatEls.forEach(function (ch, k) {
@@ -209,8 +209,10 @@
       this.go(0);
       cancelAnimationFrame(this.raf);
       this.raf = requestAnimationFrame(this.tick.bind(this));
+      clearInterval(this.timer);
+      this.timer = setInterval(this.clock.bind(this), 250);
     },
-    stop: function () { cancelAnimationFrame(this.raf); this.raf = 0; showMenu(false); },
+    stop: function () { cancelAnimationFrame(this.raf); clearInterval(this.timer); this.raf = 0; showMenu(false); },
     pause: function () {},
     play: function (on) {
       this.playing = on;
@@ -228,7 +230,6 @@
       });
       beatEls.forEach(function (e, k) { e.classList.toggle('is-on', k === b); e.setAttribute('aria-hidden', k === b ? 'false' : 'true'); });
       film.classList.toggle('is-light', !!BEATS[b].light);
-      segs.forEach(function (e, k) { e.classList.toggle('is-done', k <= b); });
       backBtn.disabled = b === 0;
       nextBtn.disabled = b === LAST;
       film.classList.toggle('is-last', b === LAST);
@@ -237,17 +238,25 @@
       if (d > 0 && this.beat === LAST) return;
       this.go(this.beat + d);
     },
-    tick: function (now) {
-      this.raf = requestAnimationFrame(this.tick.bind(this));
-      var dt = this.last ? Math.min(0.5, (now - this.last) / 1000) : 0;
+    /* The clock runs on real time. It is called from the screen refresh and
+       from a plain timer, so chapters turn on time even on a phone that slows
+       or pauses screen refreshes. */
+    clock: function () {
+      var now = Date.now();
+      var dt = this.last ? Math.min(1, (now - this.last) / 1000) : 0;
       this.last = now;
       var held = !this.playing || !menu.hidden || !sheet.hidden || document.hidden;
       if (!held) this.elapsed += dt;
       var since = this.elapsed, dur = BEATS[this.beat].dur, b = this.beat;
-      segs.forEach(function (e, k) { e.style.setProperty('--p', k < b ? 1 : k > b ? 0 : (dur ? Math.min(1, since / dur) : 1)); });
-      if (dur && since >= dur) { this.go(b + 1); return; }
-      var lit = BEATS[this.beat].sh === 'three' ? Math.min(2, Math.floor(since - 0.5)) : -1;
-      try { this.paint(BEATS[this.beat]); this.draw(BEATS[this.beat].sh, lit, now / 1000); } catch (err) {}
+      for (var k = 0; k < segs.length; k++) segs[k].firstChild.style.width = (k < b ? 100 : k > b ? 0 : (dur ? Math.min(100, since / dur * 100) : 100)) + '%';
+      if (dur && since >= dur) this.go(b + 1);
+    },
+    tick: function (now) {
+      this.raf = requestAnimationFrame(this.tick.bind(this));
+      this.frames = (this.frames || 0) + 1;
+      this.clock();
+      var lit = BEATS[this.beat].sh === 'three' ? Math.min(2, Math.floor(this.elapsed - 0.5)) : -1;
+      try { this.paint(BEATS[this.beat]); this.draw(BEATS[this.beat].sh, lit, now / 1000); } catch (err) { this.err = String(err); }
     },
     /* The ground: two colours eased towards the screen's own, slowly. */
     paint: function (B) {
@@ -327,4 +336,14 @@
     var dx = e.changedTouches[0].clientX - sx; sx = null;
     if (Math.abs(dx) > 60 && menu.hidden) Film.step(dx < 0 ? 1 : -1);
   });
+  if (/[?&]debug/.test(location.search)) {
+    var dbg = document.createElement('div'); dbg.className = 'cp-debug'; document.body.appendChild(dbg);
+    var lastF = 0;
+    setInterval(function () {
+      var f = Film.frames || 0, fps = f - lastF; lastF = f;
+      dbg.textContent = 'v6  reduce motion: ' + (RM ? 'ON' : 'off') + '\nslide ' + (Film.beat + 1) + '  ' + Film.elapsed.toFixed(1) + 's  ' + fps + ' fps' +
+        '\n' + (Film.err || 'no errors') + '\n' + window.innerWidth + 'x' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) +
+        '\n' + navigator.userAgent.replace(/^.*?\((.*?)\).*$/, '$1').slice(0, 44);
+    }, 1000);
+  }
 })();
