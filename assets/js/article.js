@@ -208,7 +208,7 @@
           ctx.fillStyle = 'rgba(250,248,244,' + (0.78 * a * la).toFixed(3) + ')';
           ctx.fillText(caps(n.title), n.x, top);
         } else {
-          ctx.font = (fs * 1.4).toFixed(1) + "px 'Tenor Sans', sans-serif";
+          ctx.font = (fs * 1.4).toFixed(1) + "px 'Marcellus', sans-serif";
           ctx.fillStyle = 'rgba(250,248,244,' + (0.95 * a * la).toFixed(3) + ')';
           ctx.fillText(n.title, n.x, top);
         }
@@ -226,7 +226,7 @@
       ctx.fillStyle = 'rgba(250,248,244,' + alpha.toFixed(3) + ')';
       for (i = 0; i < 18; i++) { var an = (i / 18) * 6.283 + t * 0.25; ctx.beginPath(); ctx.arc(CXc + Math.cos(an) * 20, CYc + Math.sin(an) * 20 * 0.55, 0.9, 0, 6.283); ctx.fill(); }
       ctx.beginPath(); ctx.arc(CXc, CYc, 4.5, 0, 6.283); ctx.fill();
-      ctx.font = "400 17px 'Tenor Sans', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = "400 17px 'Marcellus', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.save(); ctx.shadowColor = 'rgba(12,21,32,0.9)'; ctx.shadowBlur = 10;
       ctx.fillText(coreLabel, CXc, CYc + 22);
       ctx.restore();
