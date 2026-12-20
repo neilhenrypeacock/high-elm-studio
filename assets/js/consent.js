@@ -71,7 +71,7 @@
     '.hcc__in{position:relative;box-sizing:border-box;max-width:1280px;margin:0 auto;min-height:max(200px,24vh);padding:40px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:24px 56px;align-items:center}' +
     '.hcc__kick{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8BBDC9}' +
     '.hcc__kick i{display:block;width:22px;height:1px;background:#8BBDC9}' +
-    '.hcc h2{margin:0;font-family:"Marcellus","Helvetica Neue",sans-serif;font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.15;letter-spacing:-.01em;color:#FAF8F4;text-wrap:balance}' +
+    '.hcc h2{margin:0;font-family:"Tenor Sans","Helvetica Neue",sans-serif;font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.15;letter-spacing:-.01em;color:#FAF8F4;text-wrap:balance}' +
     '.hcc p.hcc__txt{margin:0;font-size:14px;line-height:1.75;color:#C9CDD2;text-wrap:pretty}' +
     '.hcc__more{display:inline-block;margin-top:8px;font-size:12px;color:#A9B0B8;text-decoration:underline;text-underline-offset:3px}' +
     '.hcc__more:hover{color:#FAF8F4}' +
