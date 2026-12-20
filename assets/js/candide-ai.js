@@ -836,7 +836,7 @@
           self.ctext(g, d[2],
             cx + d[0] * M + Math.sin(t * 0.3 + k) * 6,
             cy + d[1] * M + Math.cos(t * 0.25 + k * 1.7) * 4 + (1 - v) * 10,
-            v * (d[3] >= 20 ? 0.95 : 0.7), '400 ' + d[3] + 'px "Tenor Sans", serif', 'center');
+            v * (d[3] >= 20 ? 0.95 : 0.7), '400 ' + d[3] + 'px "Marcellus", serif', 'center');
         });
       }
     }
@@ -896,7 +896,7 @@
         var al = (d < 0 ? Math.max(0, 1 + d / 0.6) : Math.max(0, 1 - ad * 0.85)) * w;
         var sz = 21 - Math.min(1, ad) * 7, yy = y0 + vh2 + 84 + d * 42;
         self.ctext(g, hs(idea[2].toUpperCase()), x0 + vw / 2, yy - 17, al * 0.8, F9, 'center', false);
-        self.ctext(g, idea[0], x0 + vw / 2, yy, al, '400 ' + sz.toFixed(1) + 'px "Tenor Sans", serif', 'center', false);
+        self.ctext(g, idea[0], x0 + vw / 2, yy, al, '400 ' + sz.toFixed(1) + 'px "Marcellus", serif', 'center', false);
       });
     }
 
@@ -940,7 +940,7 @@
       var GN = this.netG(C), sp2 = cl((p - 0.06) / 0.6) * 3, win = E((sp2 - 1.6) / 0.6), ran = cl(sp2 - 2.4) * w;
       for (var k3 = 0; k3 < 3; k3++) { var phn = (t / 3 + k3 / 3) % 1; ring(GN.R[0], GN.R[1], 8 + phn * M * 0.22, (1 - phn) * 0.3 * ran); }
       if (!C.nar) {
-        var F = '400 16px "Tenor Sans", serif', la = w * cl(sp2 - 1.2);
+        var F = '400 16px "Marcellus", serif', la = w * cl(sp2 - 1.2);
         this.ctext(g, 'A', GN.AB[0][0] + M * 0.055, GN.AB[0][1], la * (1 - 0.55 * win), F, 'left');
         this.ctext(g, 'B', GN.AB[1][0] + M * 0.055, GN.AB[1][1], la, F, 'left');
       }

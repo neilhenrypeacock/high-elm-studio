@@ -348,7 +348,7 @@
       ctx.beginPath(); ctx.arc(X(ring[0]), Y(ring[1]), r * sc, 0, 6.283); ctx.stroke();
       label('KANU ISLAND', X(ring[0]), Y(ring[1]) + 4 - 10 * stayOn, 0.5 * ringA * (1 - zoom * 0.4), 'center', 'middle', mob ? 9 : 10);
       if (stayOn > 0.01) {
-        ctx.font = '400 ' + Math.max(14, Math.min(30, stayR * 0.3)) + 'px "Tenor Sans", serif';
+        ctx.font = '400 ' + Math.max(14, Math.min(30, stayR * 0.3)) + 'px "Marcellus", serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillStyle = 'rgba(' + P + ',' + (stayOn * 0.9).toFixed(3) + ')';
         ctx.fillText('Day ' + Math.min(7, 1 + Math.floor(stayF * 7)) + ' of 7', X(ring[0]), Y(ring[1]) + Math.min(18, stayR * 0.18));
