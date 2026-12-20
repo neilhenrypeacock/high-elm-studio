@@ -4,7 +4,7 @@
    returning guests refer new ones, and the dots settle into the leaf.
 
    Scroll drives everything. `s` runs 0 → 3.6 across the track:
-     0–1  Engage    1–2  Convert    2–3  Return    3–3.6  the leaf. */
+     0–1  Be found    1–2  Be chosen    2–3  Be remembered    3–3.6  the leaf. */
 (function () {
   'use strict';
 
