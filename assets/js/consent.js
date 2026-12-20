@@ -9,8 +9,6 @@
   var KEY = 'hes_consent';
   var YEAR = 365 * 24 * 60 * 60 * 1000;
   var LIVE = /(^|\.)highelmstudio\.com$/.test(location.hostname);
-  var IMG = '/assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-1800.webp';
-  var IMG_SM = '/assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-640.webp';
   var gaLoaded = false;
   var queue = [];
 
@@ -64,23 +62,18 @@
   }, true);
 
   var CSS = '' +
-    '.hcc{position:fixed;left:0;right:0;bottom:0;z-index:105;display:block;color:#FAF8F4;background:#0C1520 center 60%/cover no-repeat;font-family:"Plus Jakarta Sans","Helvetica Neue",sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;border-top:1px solid rgba(250,248,244,.12);opacity:0;transform:translateY(100%);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1);visibility:hidden}' +
-    '.hcc::before{content:"";position:absolute;inset:0;background:rgba(12,21,32,.78)}' +
+    '.hcc{position:fixed;left:16px;bottom:16px;z-index:105;max-width:min(560px,calc(100vw - 32px));box-sizing:border-box;color:#FAF8F4;background:rgba(12,21,32,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(250,248,244,.14);border-radius:999px;font-family:"Plus Jakarta Sans","Helvetica Neue",sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;box-shadow:0 10px 30px rgba(12,21,32,.18);opacity:0;transform:translateY(12px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);visibility:hidden}' +
     '.hcc.is-in{opacity:1;transform:none;visibility:visible}' +
-    '.hcc.is-out{opacity:0;transform:translateY(100%);transition-duration:.7s}' +
-    '.hcc__in{position:relative;box-sizing:border-box;max-width:1280px;margin:0 auto;min-height:max(200px,24vh);padding:40px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:24px 56px;align-items:center}' +
-    '.hcc__kick{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8BBDC9}' +
-    '.hcc__kick i{display:block;width:22px;height:1px;background:#8BBDC9}' +
-    '.hcc h2{margin:0;font-family:"Tenor Sans","Helvetica Neue",sans-serif;font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.15;letter-spacing:-.01em;color:#FAF8F4;text-wrap:balance}' +
-    '.hcc p.hcc__txt{margin:0;font-size:14px;line-height:1.75;color:#C9CDD2;text-wrap:pretty}' +
-    '.hcc__more{display:inline-block;margin-top:8px;font-size:12px;color:#A9B0B8;text-decoration:underline;text-underline-offset:3px}' +
-    '.hcc__more:hover{color:#FAF8F4}' +
-    '.hcc__btns{display:flex;gap:10px}' +
-    '.hcc button{height:48px;min-width:168px;padding:0 22px;border-radius:2px;border:1px solid rgba(250,248,244,.55);background:transparent;color:#FAF8F4;font:500 13px/1 "Plus Jakarta Sans","Helvetica Neue",sans-serif;letter-spacing:.02em;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}' +
-    '.hcc button:hover{background:#FAF8F4;color:#0C1520;border-color:#FAF8F4}' +
-    '.hcc button:focus-visible,.hcc a:focus-visible{outline:2px solid #8BBDC9;outline-offset:3px}' +
-    '@media (max-width:1100px){.hcc__in{grid-template-columns:minmax(0,1fr) auto;gap:16px 40px}.hcc__copy{grid-column:1/-1;grid-row:2}.hcc__btns{grid-row:1;grid-column:2;flex-direction:column}}' +
-    '@media (max-width:700px){.hcc__in{display:flex;flex-direction:column;min-height:52vh;justify-content:center;padding:30px 24px calc(44px + env(safe-area-inset-bottom))}.hcc__kick{margin-bottom:14px}.hcc h2{font-size:25px;margin-bottom:14px}.hcc p.hcc__txt{font-size:15px}.hcc__btns{order:3;display:grid;grid-template-columns:1fr 1fr;margin-top:24px}.hcc button{min-width:0;height:54px;font-size:14px}.hcc__copy{display:contents}.hcc__more{order:4;margin-top:18px;align-self:center}}' +
+    '.hcc.is-out{opacity:0;transform:translateY(12px);transition-duration:.5s}' +
+    '.hcc__in{display:flex;align-items:center;gap:6px 14px;padding:8px 8px 8px 20px}' +
+    '.hcc__txt{margin:0;font-size:13px;line-height:1.45;color:#C9CDD2}' +
+    '.hcc__txt a{color:#FAF8F4;text-decoration:underline;text-underline-offset:3px}' +
+    '.hcc__btns{display:flex;gap:6px;flex-shrink:0}' +
+    '.hcc button{height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(250,248,244,.4);background:transparent;color:#FAF8F4;font:500 12.5px/1 "Plus Jakarta Sans","Helvetica Neue",sans-serif;letter-spacing:.01em;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}' +
+    '.hcc button[data-c="yes"]{background:#FAF8F4;color:#0C1520;border-color:#FAF8F4}' +
+    '.hcc button:hover{background:#A8C8BA;color:#0C1520;border-color:#A8C8BA}' +
+    '.hcc button:focus-visible,.hcc a:focus-visible{outline:2px solid #A8C8BA;outline-offset:3px}' +
+    '@media (max-width:560px){.hcc{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none;border-radius:22px}.hcc__in{flex-wrap:wrap;padding:14px 14px 14px 18px}.hcc__btns{width:100%}.hcc button{flex:1;height:42px}}' +
     '@media (prefers-reduced-motion:reduce){.hcc,.hcc.is-out{transition:opacity .3s ease;transform:none}}';
 
   var banner;
@@ -93,15 +86,10 @@
     banner.className = 'hcc';
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Cookie choice');
-    var small = window.matchMedia('(max-width:600px)').matches;
-    banner.style.backgroundImage = 'url(' + (small ? IMG_SM : IMG) + ')';
     banner.innerHTML =
       '<div class="hcc__in">' +
-        '<div><p class="hcc__kick"><i></i>Cookies</p>' +
-        '<h2>We couldn&rsquo;t market you if we couldn&rsquo;t market us.</h2></div>' +
-        '<div class="hcc__copy"><p class="hcc__txt">With your OK, Google Analytics shows us which pages are read and how people find us. We see totals and trends, never your name, and nothing is used for advertising. Say no and the site works just the same.</p>' +
-        '<a class="hcc__more" href="/legal/#cookies">How we use cookies</a></div>' +
-        '<div class="hcc__btns"><button type="button" data-c="yes">Accept analytics</button><button type="button" data-c="no">No thanks</button></div>' +
+        '<p class="hcc__txt">May we count visits with Google Analytics? Never your name, never ads. <a href="/legal/#cookies">More</a></p>' +
+        '<div class="hcc__btns"><button type="button" data-c="yes">Yes</button><button type="button" data-c="no">No thanks</button></div>' +
       '</div>';
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-c]');
