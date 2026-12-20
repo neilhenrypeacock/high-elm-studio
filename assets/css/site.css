@@ -16,7 +16,9 @@
   --muted:      #5E6670;
   --on-dark:    #A9B0B8;
   --on-dark-lo: #C9CDD2;
-  --accent:     #8BBDC9;
+  --accent:     #C4AD7C; /* reed gold, the one warm light (brand 2.1 pair A, 20 Dec 2026); was #8BBDC9 */
+  --milkwood:   #34493D;
+  --broads:     #7E9AA3;
 
   /* Type */
   --hd:   'Marcellus', 'Helvetica Neue', sans-serif;
