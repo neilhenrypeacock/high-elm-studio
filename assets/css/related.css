@@ -1,0 +1,28 @@
+/* Related articles: a calm band about a third of the way down every article (28 Dec 2026).
+   For anyone who has had enough of this article: three clear ways on, each with a photo.
+   Shared by every page in /thinking/. Works with article.css and with the older thinking.css pages. */
+.rel { margin: var(--sec-gap, 96px) 0 0; background: var(--surface); }
+.rel__in { max-width: 1120px; margin: 0 auto; padding: 72px var(--side-pad) 80px; box-sizing: content-box; }
+.rel .rel__h { margin: 0; font-family: var(--hd); font-size: 26px; line-height: 1.25; font-weight: 400; color: var(--ink); }
+.rel .rel__p { margin: 10px 0 0; font-size: 15px; line-height: 1.6; font-weight: 300; color: var(--body); }
+.rel .rel__list { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.rel .rel__list li { margin: 0; padding: 0; }
+.rel .rel__card { display: flex; flex-direction: column; height: 100%; color: var(--ink); text-decoration: none; border: 0; background: none; }
+.rel__pic { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; background: var(--hair); }
+.rel .rel__pic img { display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; transition: transform 900ms cubic-bezier(.2, .6, .2, 1); }
+.rel__t { display: block; margin-top: 18px; font-size: 17px; line-height: 1.4; font-weight: 500; color: var(--ink); text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 200ms ease; }
+.rel__d { display: block; margin-top: 6px; font-size: 15px; line-height: 1.6; font-weight: 300; color: var(--body); }
+.rel__m { display: block; margin-top: 10px; font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--muted); }
+.rel__card:hover .rel__t, .rel__card:focus-visible .rel__t { text-decoration-color: currentColor; }
+.rel__card:hover .rel__pic img { transform: scale(1.03); }
+@media (max-width: 819px) {
+  .rel__in { padding-top: 48px; padding-bottom: 52px; }
+  .rel .rel__h { font-size: 23px; }
+  .rel .rel__list { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 28px; }
+  .rel .rel__card { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .rel__pic { grid-row: 1 / span 3; aspect-ratio: 1; }
+  .rel__t { margin-top: 0; font-size: 16px; }
+  .rel__d { margin-top: 4px; font-size: 14px; line-height: 1.5; }
+  .rel__m { margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .rel__pic img, .rel__t { transition: none; } .rel__card:hover .rel__pic img { transform: none; } }
