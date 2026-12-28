@@ -1,7 +1,7 @@
 /* The floating "Start here" pill (28 Dec 2026).
    Slides in from the right once the reader has passed the related articles, shows the article's
    own invitation, then folds down to "Start here" as they read on. It steps aside whenever the same
-   invitation is already on screen, at the end of the article, and for the cookie notice on small screens.
+   invitation is already on screen and at the end of the article.
    The cross puts it away for the rest of the visit. */
 (function () {
   var pill = document.querySelector('.pill');
@@ -21,12 +21,10 @@
     ticking = false;
     if (closed) return;
     var vh = window.innerHeight, y = window.scrollY;
-    var cookies = document.querySelector('.hcc.is-in');
     var on = rel.getBoundingClientRect().bottom < vh * 0.55 &&
       !(end && end.getBoundingClientRect().top < vh) &&
       !invites.some(function (el) { return onScreen(el, vh); }) &&
-      !(six && onScreen(six, vh)) &&
-      !(cookies && window.innerWidth < 1240);
+      !(six && onScreen(six, vh));
     if (shownAt === null && on) shownAt = y;
     pill.classList.toggle('is-on', on);
     pill.classList.toggle('is-small', shownAt !== null && y > shownAt + vh * 0.7);
@@ -39,7 +37,5 @@
   });
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
-  // The cookie notice comes and goes without a scroll.
-  document.addEventListener('click', function () { setTimeout(kick, 700); });
   kick();
 })();

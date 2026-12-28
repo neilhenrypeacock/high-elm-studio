@@ -41,8 +41,9 @@
 .pill .pill__x:hover { color: var(--bone); }
 .pill :focus-visible { outline: 2px solid var(--glacier, #A9CFD8); outline-offset: -3px; }
 .pill.is-small:not(:hover):not(:focus-within) .pill__l { grid-template-columns: 0fr; opacity: 0; }
-/* Never on top of the "On this page" bar when that is open. */
-@media (max-width: 1500px) { .pill.is-on:has(~ .qbar.is-exp), .qbar.is-exp ~ .pill.is-on { opacity: 0; visibility: hidden; } }
+/* It gives way to the "On this page" bar when that is open, and to the cookie notice on small screens. */
+@media (max-width: 1600px) { body:has(.qbar.is-exp) .pill { opacity: 0; visibility: hidden; } }
+@media (max-width: 1240px) { body:has(.hcc.is-in) .pill { opacity: 0; visibility: hidden; } }
 @media (max-width: 1240px) { .pill { bottom: 40px; } }
 @media (max-width: 819px) {
   .pill { right: 12px; bottom: calc(34px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
