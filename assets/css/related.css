@@ -1,5 +1,5 @@
 /* Related articles: a calm band about a third of the way down every article (28 Dec 2026).
-   For anyone who has had enough of this article: three clear ways on, each with a photo.
+   For anyone who has had enough of this article: three clear ways on, each with a line graphic (motifs.py). One line runs through all three.
    Shared by every page in /thinking/. Works with article.css and with the older thinking.css pages. */
 .rel { margin: var(--sec-gap, 96px) 0 0; background: var(--surface); }
 .rel__in { max-width: 1120px; margin: 0 auto; padding: 72px var(--side-pad) 80px; box-sizing: content-box; }
@@ -9,12 +9,20 @@
 .rel .rel__list li { margin: 0; padding: 0; }
 .rel .rel__card { display: flex; flex-direction: column; height: 100%; color: var(--ink); text-decoration: none; border: 0; background: none; }
 .rel__pic { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; background: var(--hair); }
-.rel .rel__pic img { display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; transition: transform 900ms cubic-bezier(.2, .6, .2, 1); }
+.rel__pic { --rel-a: #9A7F45; color: var(--ink); background: #E4DFD6; }
+.rel__list li:nth-child(2) .rel__pic { --rel-a: #C4AD7C; color: #FAF8F4; background: #0C1520; }
+.rel__list li:nth-child(3) .rel__pic { --rel-a: #0C1520; background: #A9CFD8; }
+.rel__g { display: block; width: 100%; height: 100%; }
+.rel__dot { fill: var(--rel-a); }
+.rel__line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rel__more, .rel__dot { transition: opacity 1.2s ease 1.5s; }
+.js .rel__in[data-reveal] .rel__line { transition: stroke-dashoffset 2.4s cubic-bezier(.4, 0, .2, 1) .3s; }
+.js .rel__in[data-reveal]:not([data-shown]) .rel__line { stroke-dashoffset: 1; }
+.js .rel__in[data-reveal]:not([data-shown]) :is(.rel__more, .rel__dot) { opacity: 0; }
 .rel__t { display: block; margin-top: 18px; font-size: 17px; line-height: 1.4; font-weight: 500; color: var(--ink); text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 200ms ease; }
 .rel__d { display: block; margin-top: 6px; font-size: 15px; line-height: 1.6; font-weight: 300; color: var(--body); }
 .rel__m { display: block; margin-top: 10px; font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--muted); }
 .rel__card:hover .rel__t, .rel__card:focus-visible .rel__t { text-decoration-color: currentColor; }
-.rel__card:hover .rel__pic img { transform: scale(1.03); }
 @media (max-width: 819px) {
   .rel__in { padding-top: 48px; padding-bottom: 52px; }
   .rel .rel__h { font-size: 23px; }
@@ -25,7 +33,7 @@
   .rel__d { margin-top: 4px; font-size: 14px; line-height: 1.5; }
   .rel__m { margin-top: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .rel__pic img, .rel__t { transition: none; } .rel__card:hover .rel__pic img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rel__t, .rel__more, .rel__dot, .js .rel__in[data-reveal] .rel__line { transition: none; } .js .rel__in[data-reveal]:not([data-shown]) .rel__line { stroke-dashoffset: 0; } .js .rel__in[data-reveal]:not([data-shown]) :is(.rel__more, .rel__dot) { opacity: 1; } }
 
 /* The floating "Start here" pill: slides in after the related articles (assets/js/cta-pill.js). */
 .pill { position: fixed; z-index: 49; right: 28px; bottom: 28px; display: flex; align-items: center; height: 52px; padding: 0 6px 0 0; box-sizing: border-box; background: rgba(12, 21, 32, .9); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(250, 248, 244, .16); border-radius: 999px; box-shadow: 0 12px 36px rgba(12, 21, 32, .2); opacity: 0; visibility: hidden; transform: translateX(calc(100% + 40px)); transition: transform 1s cubic-bezier(.16, 1, .3, 1), opacity .6s ease, visibility 0s linear 1s; }
@@ -56,3 +64,6 @@
 @media (max-width: 384px) { .pill__l b { font-size: 14.5px; } .pill .pill__a { padding-left: 16px; } .pill__go { margin-left: 10px; } .pill .pill__x { width: 36px; } }
 @media (prefers-reduced-motion: reduce) { .pill { transform: none; transition: opacity .3s ease; } .pill__l, .pill__go { transition: none; } }
 @media print { .pill { display: none; } }
+
+/* The small photo credit: "All photographs are from Neil's personal camera" (Neil, 28 Dec 2026). */
+.hes-credit { display: block; margin-top: 3px; font-size: 12px; }
