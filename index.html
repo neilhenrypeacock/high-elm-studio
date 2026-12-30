@@ -24,11 +24,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0C1520">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://player.vimeo.com">
-<link rel="dns-prefetch" href="https://i.vimeocdn.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500&family=Marcellus&family=Space+Grotesk:wght@400;500;700&family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/home.css">
 <script type="application/ld+json">
@@ -46,7 +44,7 @@
    }
   },
   {
-   "@type": "ProfessionalService",
+   "@type": "Organization",
    "@id": "https://highelmstudio.com/#studio",
    "name": "High Elm Studio",
    "legalName": "High Elm Productions Ltd",
@@ -104,7 +102,11 @@
 <!-- 01 Hero                                                                -->
 <!-- ====================================================================== -->
 <section class="hero" id="intro" data-field="hidden" aria-label="Introduction">
-  <img class="hero__poster" id="hero-poster" src="/assets/video/hero-poster.jpg" alt="" aria-hidden="true" width="1920" height="816" fetchpriority="high">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="/assets/video/hero-poster-phone.webp" type="image/webp">
+    <source srcset="/assets/video/hero-poster.webp" type="image/webp">
+    <img class="hero__poster" id="hero-poster" src="/assets/video/hero-poster.jpg" alt="" aria-hidden="true" width="1920" height="816" fetchpriority="high">
+  </picture>
   <div class="hero__scrim" id="hero-scrim"></div>
 
   <div class="hero__intro">
