@@ -24,18 +24,19 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0C1520">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500&family=Marcellus&display=swap">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/work.css">
 <!-- Umami: cookieless visit counts, no personal data, runs for everyone. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1893ccc3-8ad0-4f81-bf16-4c3c0658cfc6" data-domains="highelmstudio.com"></script>
 <script src="/assets/js/consent.js" defer></script>
+<noscript><style>.poster img{opacity:1}.group[hidden]{display:flex}.group__grid--more[hidden]{display:grid}.work__more{display:none}</style></noscript>
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#library">Skip to content</a>
 
 <hes-menu></hes-menu>
 <hes-cursor></hes-cursor>
@@ -49,7 +50,295 @@
     <p>Luxury travel, hospitality, property and events. Each piece made to be watched, remembered and acted on. We also build our own tools, like <a href="/work/hotel-content-radar/">Hotel Content Radar</a>, which tracks the Instagram posts of 600+ luxury hotels.</p>
   </header>
 
-  <!-- Client groups are rendered here from GROUPS in /assets/js/work.js -->
+  <!-- The work itself, grouped by client. To add a piece, copy a piece button:
+       data-ig, data-vimeo or data-yt is the reel or film it plays. Pieces in a
+       "group__grid--more" wait behind the Show more button. -->
+
+  <section class="group">
+    <div class="group__head"><h2>Black Tomato</h2><span class="group__sector">Luxury travel · Film</span></div>
+    <div class="group__grid" style="--card-min:420px" data-shape="wide">
+        <button class="piece" type="button" aria-label="Play Get Lost" data-vimeo="235008850" data-title="Get Lost">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img class="is-loaded" src="/assets/posters/get-lost.jpg" srcset="/assets/posters/web/get-lost-760.webp 760w, /assets/posters/web/get-lost-1280.webp 1280w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" fetchpriority="high"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>International Campaign of the Year at the 2018 Travel Marketing Awards: travellers dropped somewhere unknown, with no itinerary and no map. This is the campaign trailer. Neil was part of the team behind the creative ideation, and led project management and marketing across every core channel. All film work is by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.</span></span>
+          </div>
+          <div class="piece__meta"><b>Get Lost</b><span>Award-winning campaign</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Norway: Life at the edge of the world" data-vimeo="336603067" data-title="Norway: Life at the edge of the world">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/norway.jpg" srcset="/assets/posters/web/norway-760.webp 760w, /assets/posters/web/norway-1280.webp 1280w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>The Lofoten Islands, a dog sled team, Senja, polar explorer Børge Ousland and a fishing vessel captain. Neil produced it as executive director, supported the directing on set, shared lead creative ideation with Tom Franz, and led project management and marketing across every core channel. Filmed and edited by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.</span></span>
+          </div>
+          <div class="piece__meta"><b>Norway: Life at the edge of the world</b><span>Destination film</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play A Portrait of Spain" data-vimeo="302174238" data-title="A Portrait of Spain">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/spain.jpg" srcset="/assets/posters/web/spain-760.webp 760w, /assets/posters/web/spain-1280.webp 1280w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>A journey through Spain, and the film that still opens the homepage. Neil produced it as executive director, supported the directing on set, shared lead creative ideation with Tom Franz, and led project management and marketing across every core channel. Filmed and edited by Tom Franz: a brilliant creative, cinematographer and editor, whose eye shaped every frame.</span></span>
+          </div>
+          <div class="piece__meta"><b>A Portrait of Spain</b><span>Destination film</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play A Portrait of Morocco" data-vimeo="351179390" data-title="A Portrait of Morocco">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="https://i.vimeocdn.com/video/810121095-5b0340e72d9d23c8c4ea4b55e6929355fccd6e23c2e6c6a845a89582b62bf7f5-d_1280" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>A journey through Morocco, from the souks of Marrakech to the Atlas Mountains, by camel, sidecar, 4x4 and hot air balloon.</span></span>
+          </div>
+          <div class="piece__meta"><b>A Portrait of Morocco</b><span>Destination film</span></div>
+        </button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group__head"><h2>Harvest Series</h2><span class="group__sector">Events · Social</span></div>
+    <div class="group__intro"><p>Gatherings on the Aegean coast at Kaplankaya, bringing together thinkers, scientists and artists. We worked on the marketing and social content, alongside speakers and performers including:</p><ul class="group__voices"><li>Dr Gabor Maté</li><li>Esther Perel</li><li>Tristan Harris</li><li>Dr Mark Hyman</li><li>Andrew Weil</li><li>Bob Thurman</li><li>Lily Cole</li><li>Wade Davis</li><li>Amanda Feilding</li><li>Dr Shefali</li><li>Yrsa Daley-Ward</li><li>Bruce Parry</li><li>Celine Cousteau</li><li>Thupten Jinpa</li><li>Alex Grey</li><li>Lynne Twist</li><li>Jamie Wheal</li><li>Daniel Schmachtenberger</li><li>Taiye Selasi</li><li>Sandy Hill</li><li>Nick Brewer</li><li>Marine Chapon</li><li>Awaré</li></ul></div>
+    <div class="group__grid" style="--card-min:240px" data-shape="tall">
+        <button class="piece" type="button" aria-label="Play Gabor Maté on trauma" data-ig="CxliEDHLQLv" data-title="Gabor Maté on trauma">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/gabor-mate.jpg" srcset="/assets/posters/web/gabor-mate-440.webp 440w, /assets/posters/web/gabor-mate-728.webp 728w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Gabor Maté at Harvest London on trauma, and how perception and understanding help us heal and move forward.</span></span>
+          </div>
+          <div class="piece__meta"><b>Gabor Maté on trauma</b><span>Harvest Series. 18K likes</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Convento de Cristo" data-ig="C_0GaD7AO69" data-title="Convento de Cristo">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/convento-de-cristo.jpg" srcset="/assets/posters/web/convento-de-cristo-440.webp 440w, /assets/posters/web/convento-de-cristo-532.webp 532w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Equinox Nocturne: musicians take to the Templar convent above Tomar, Portugal, to celebrate the Autumn Equinox.</span></span>
+          </div>
+          <div class="piece__meta"><b>Convento de Cristo</b><span>Autumn Equinox gathering</span></div>
+        </button>
+    </div>
+    <div class="group__grid group__grid--more" style="--card-min:240px" data-shape="tall" hidden>
+        <button class="piece" type="button" aria-label="Play HUMANHOOD at Kaplankaya" data-ig="C4-uIuJo54K" data-title="HUMANHOOD at Kaplankaya">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-humanhood.jpg" srcset="/assets/posters/web/harvest-humanhood-440.webp 440w, /assets/posters/web/harvest-humanhood-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Julia Robert and Rudi Cole of HUMANHOOD, performing and hosting at Harvest Kaplankaya.</span></span>
+          </div>
+          <div class="piece__meta"><b>HUMANHOOD at Kaplankaya</b><span>Performance</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Chapter 8: arrival day" data-ig="C7Tzf_qIaWA" data-title="Chapter 8: arrival day">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-arrival.jpg" srcset="/assets/posters/web/harvest-arrival-440.webp 440w, /assets/posters/web/harvest-arrival-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Harvest 2024, Chapter 8. Radical Connection. Arrival day, and it has begun.</span></span>
+          </div>
+          <div class="piece__meta"><b>Chapter 8: arrival day</b><span>Radical Connection</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play K.O.G.’s Sound &amp; Movement Ceremony" data-ig="C7jhdkHoloP" data-title="K.O.G.’s Sound &amp; Movement Ceremony">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-kog.jpg" srcset="/assets/posters/web/harvest-kog-440.webp 440w, /assets/posters/web/harvest-kog-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Shake it loose. A ceremony of sound and movement, and the highlight of the year’s gathering.</span></span>
+          </div>
+          <div class="piece__meta"><b>K.O.G.’s Sound &amp; Movement Ceremony</b><span>Harvest Series</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Esther Perel on artificial intimacy" data-ig="C7mqi1IAV95" data-title="Esther Perel on artificial intimacy">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-perel-intimacy.jpg" srcset="/assets/posters/web/harvest-perel-intimacy-440.webp 440w, /assets/posters/web/harvest-perel-intimacy-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>While the world talks about artificial intelligence, Esther turns to something more enigmatic: artificial intimacy.</span></span>
+          </div>
+          <div class="piece__meta"><b>Esther Perel on artificial intimacy</b><span>Chapter 8, day 2</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Esther Perel on relationships" data-ig="C89swx-ILIS" data-title="Esther Perel on relationships">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-perel-growth.jpg" srcset="/assets/posters/web/harvest-perel-growth-440.webp 440w, /assets/posters/web/harvest-perel-growth-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>“Understanding the dynamics of relationships is key to personal growth.”</span></span>
+          </div>
+          <div class="piece__meta"><b>Esther Perel on relationships</b><span>Harvest Series</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Where the light enters" data-ig="DDKPiwTA_kR" data-title="Where the light enters">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-hof-light.jpg" srcset="/assets/posters/web/harvest-hof-light-440.webp 440w, /assets/posters/web/harvest-hof-light-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Laura describes losing a loved one as a black hole in the soul — and where the light enters.</span></span>
+          </div>
+          <div class="piece__meta"><b>Where the light enters</b><span>Laura Hof</span></div>
+        </button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group__head"><h2>The Safari Edit</h2><span class="group__sector">Safari travel · Social</span></div>
+    <div class="group__grid" style="--card-min:240px" data-shape="tall">
+        <button class="piece" type="button" aria-label="Play Bazaruto Archipelago" data-ig="DcLaZYZMNL2" data-title="Bazaruto Archipelago">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/bazaruto.jpg" srcset="/assets/posters/web/bazaruto-440.webp 440w, /assets/posters/web/bazaruto-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>A sandbank island off Mozambique, about as far east as southern Africa goes before it becomes ocean.</span></span>
+          </div>
+          <div class="piece__meta"><b>Bazaruto Archipelago</b><span>Destination reel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Okavango Delta" data-ig="Db75jfmR9Br" data-title="Okavango Delta">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/okavango.jpg" srcset="/assets/posters/web/okavango-440.webp 440w, /assets/posters/web/okavango-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>By mokoro through the grass in Botswana, when the water is high.</span></span>
+          </div>
+          <div class="piece__meta"><b>Okavango Delta</b><span>Destination reel</span></div>
+        </button>
+    </div>
+    <div class="group__grid group__grid--more" style="--card-min:240px" data-shape="tall" hidden>
+        <button class="piece" type="button" aria-label="Play South Africa into Mozambique" data-ig="Dbp4COgRgoc" data-title="South Africa into Mozambique">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/safari-mozambique.jpg" srcset="/assets/posters/web/safari-mozambique-440.webp 440w, /assets/posters/web/safari-mozambique-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Four stops, South Africa into Mozambique, beginning in the old grain silo on the Cape Town waterfront.</span></span>
+          </div>
+          <div class="piece__meta"><b>South Africa into Mozambique</b><span>Four stops</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play What a child understands" data-ig="DachOjBRpWP" data-title="What a child understands">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/safari-child.jpg" srcset="/assets/posters/web/safari-child-440.webp 440w, /assets/posters/web/safari-child-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Some things a child only understands once they have stood near them. A lion cub stops chewing its sibling’s ear and looks straight at you.</span></span>
+          </div>
+          <div class="piece__meta"><b>What a child understands</b><span>Destination reel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Beyond the pages" data-ig="DaNLZGlISvH" data-title="Beyond the pages">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/safari-beyond-pages.jpg" srcset="/assets/posters/web/safari-beyond-pages-440.webp 440w, /assets/posters/web/safari-beyond-pages-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>You can read every guidebook and watch the documentaries twice. None of it prepares you for that first morning.</span></span>
+          </div>
+          <div class="piece__meta"><b>Beyond the pages</b><span>Destination reel</span></div>
+        </button>
+    </div>
+  </section>
+
+  <section class="group group--more" hidden>
+    <div class="group__head"><h2>Harvest Series Podcast</h2><span class="group__sector">Events · Film</span></div>
+    <div class="group__intro"><p>Recorded at Harvest Kaplankaya and hosted by journalist Rose Claverie, the podcast has passed 130 episodes and is rated 4.8 on Apple Podcasts and Spotify. We worked alongside Rose and the Harvest team on the podcast.</p></div>
+    <div class="group__grid group__grid--more" style="--card-min:420px" data-shape="wide" hidden>
+        <button class="piece" type="button" aria-label="Play How losing our mother changed everything" data-yt="M4MizmKVxbI" data-title="How losing our mother changed everything">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-hof-grief.jpg" srcset="/assets/posters/web/harvest-hof-grief-760.webp 760w, /assets/posters/web/harvest-hof-grief-960.webp 960w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Wim Hof’s daughters open up about losing their mother, and turning grief into strength.</span></span>
+          </div>
+          <div class="piece__meta"><b>How losing our mother changed everything</b><span>With Laura &amp; Isobelle Hof</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play The gift of suffering" data-yt="YAYicIoOO6I" data-title="The gift of suffering">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-hof-method.jpg" srcset="/assets/posters/web/harvest-hof-method-760.webp 760w, /assets/posters/web/harvest-hof-method-960.webp 960w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Inside the Wim Hof Method: cold therapy, and the life lessons that came with it.</span></span>
+          </div>
+          <div class="piece__meta"><b>The gift of suffering</b><span>With Laura &amp; Isobelle Hof</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play How to never find love" data-yt="AJOKrrDpZvA" data-title="How to never find love">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-perel-love.jpg" srcset="/assets/posters/web/harvest-perel-love-760.webp 760w, /assets/posters/web/harvest-perel-love-960.webp 960w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>The intricacies of modern relationships, and the ways we get them wrong.</span></span>
+          </div>
+          <div class="piece__meta"><b>How to never find love</b><span>With Esther Perel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play How to heal and reconnect with your family" data-yt="NSQMFT3toJ0" data-title="How to heal and reconnect with your family">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-perel-family.jpg" srcset="/assets/posters/web/harvest-perel-family-760.webp 760w, /assets/posters/web/harvest-perel-family-960.webp 960w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Esther Perel on love and family, and challenging the conventional ways we think about both.</span></span>
+          </div>
+          <div class="piece__meta"><b>How to heal and reconnect with your family</b><span>With Esther Perel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play The first lady of LSD" data-yt="VXLcHPSqKb4" data-title="The first lady of LSD">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-fielding-lsd.jpg" srcset="/assets/posters/web/harvest-fielding-lsd-760.webp 760w, /assets/posters/web/harvest-fielding-lsd-960.webp 960w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Science, taboos and the psychedelic renaissance, and why LSD could matter for depression and Alzheimer’s.</span></span>
+          </div>
+          <div class="piece__meta"><b>The first lady of LSD</b><span>With Amanda Feilding</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Surviving Everest &amp; social death" data-yt="GR0yuqYqG3o" data-title="Surviving Everest &amp; social death">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-hill-everest.jpg" srcset="/assets/posters/web/harvest-hill-everest-760.webp 760w, /assets/posters/web/harvest-hill-everest-960.webp 960w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Surviving the mountain, and then surviving what was written about it.</span></span>
+          </div>
+          <div class="piece__meta"><b>Surviving Everest &amp; social death</b><span>With Sandy Hill</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play From civil war to civil duty" data-yt="a-892HMUoK4" data-title="From civil war to civil duty">
+          <div class="piece__frame" style="--ratio:16 / 9">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/harvest-okwera.jpg" srcset="/assets/posters/web/harvest-okwera-760.webp 760w, /assets/posters/web/harvest-okwera-960.webp 960w" sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 1000px) 90vw, 600px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Escaping the rebels in war-torn Uganda as a child, and what he chose to do with the rest of it.</span></span>
+          </div>
+          <div class="piece__meta"><b>From civil war to civil duty</b><span>With Dennis Okwera</span></div>
+        </button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group__head"><h2>Athena Advisers</h2><span class="group__sector">Prime property · Social</span></div>
+    <div class="group__grid" style="--card-min:240px" data-shape="tall">
+        <button class="piece" type="button" aria-label="Play Reel 01" data-ig="C2PHGqrrEIo" data-title="Reel 01">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/athena-c2p.jpg" srcset="/assets/posters/web/athena-c2p-440.webp 440w, /assets/posters/web/athena-c2p-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Alpine adviser Alex Montier on investing in the world’s largest ski domain.</span></span>
+          </div>
+          <div class="piece__meta"><b>Reel 01</b><span>Instagram reel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Reel 02" data-ig="C0g6U3wKjuv" data-title="Reel 02">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/athena-c0g.jpg" srcset="/assets/posters/web/athena-c0g-440.webp 440w, /assets/posters/web/athena-c0g-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Why Ericeira has been on the rise, and what surfing did to the Portuguese coast.</span></span>
+          </div>
+          <div class="piece__meta"><b>Reel 02</b><span>Instagram reel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Reel 03" data-ig="C0RRQFTqHke" data-title="Reel 03">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/athena-c0r.jpg" srcset="/assets/posters/web/athena-c0r-440.webp 440w, /assets/posters/web/athena-c0r-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Three of Portugal’s rising destinations for investors and second-home owners.</span></span>
+          </div>
+          <div class="piece__meta"><b>Reel 03</b><span>Instagram reel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Reel 04" data-ig="CzG13Xnq8lu" data-title="Reel 04">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/athena-czg.jpg" srcset="/assets/posters/web/athena-czg-440.webp 440w, /assets/posters/web/athena-czg-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>The Investment Journey, episode two: how Portes du Soleil became a ski domain of its size.</span></span>
+          </div>
+          <div class="piece__meta"><b>Reel 04</b><span>Instagram reel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Reel 05" data-ig="CvhsfUKq5OZ" data-title="Reel 05">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/athena-cvh.jpg" srcset="/assets/posters/web/athena-cvh-440.webp 440w, /assets/posters/web/athena-cvh-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>How the hills of Lisbon shaped neighbourhoods with their own distinct character.</span></span>
+          </div>
+          <div class="piece__meta"><b>Reel 05</b><span>Instagram reel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Feature 01" data-ig="C0T-NvdqhiY" data-title="Feature 01">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/athena-c0t.jpg" srcset="/assets/posters/web/athena-c0t-440.webp 440w, /assets/posters/web/athena-c0t-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Ericeira: Europe’s only World Surf Reserve, with seven breaks in four miles.</span></span>
+          </div>
+          <div class="piece__meta"><b>Feature 01</b><span>Instagram reel</span></div>
+        </button>
+        <button class="piece" type="button" aria-label="Play Feature 02" data-ig="CyQlAxAKwzK" data-title="Feature 02">
+          <div class="piece__frame" style="--ratio:9 / 16">
+            <div class="poster"><div class="poster__ph"></div><img src="/assets/posters/athena-cyq.jpg" srcset="/assets/posters/web/athena-cyq-440.webp 440w, /assets/posters/web/athena-cyq-720.webp 720w" sizes="(max-width: 599px) calc(50vw - 32px), 300px" alt="" loading="lazy"></div>
+            <span class="piece__play" aria-hidden="true">&#9654;</span>
+            <span class="poster-hover piece__about poster-hover--playable" aria-hidden="true"><span>Launching The Investment Journey, a series of conversations hosted by Neil.</span></span>
+          </div>
+          <div class="piece__meta"><b>Feature 02</b><span>Instagram reel</span></div>
+        </button>
+    </div>
+  </section>
+
+  <div class="work__more"><button class="btn-outline work__more-btn" id="work-more" type="button" aria-expanded="false">Show 16 more</button></div>
 
   <div class="library__foot" id="library-foot">
     <span>Want work like this?</span>

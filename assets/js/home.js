@@ -168,7 +168,7 @@
     video.preload = 'auto';
     video.tabIndex = -1;
     video.setAttribute('aria-hidden', 'true');
-    if (poster) video.poster = poster.src;
+    if (poster) video.poster = poster.currentSrc || poster.src;
 
     // One source only: a second <source> for a file that may not exist costs
     // every visitor a 404. Phones get the 720p cut, which is well under half
@@ -295,7 +295,14 @@
 
   if (heroEl) {
     sizeHero();
-    mountHeroFilm();
+    // The film waits until the page itself has loaded, so its first few
+    // megabytes never compete with the still, the logo and the words. On a
+    // slow connection it starts after three seconds regardless.
+    if (document.readyState === 'complete') mountHeroFilm();
+    else {
+      addEventListener('load', mountHeroFilm, { once: true });
+      setTimeout(mountHeroFilm, 3000);
+    }
     setTimeout(() => heroEl.classList.add('is-in'), 80);
     if (scrim) setTimeout(() => scrim.classList.add('is-lifted'), 3600);
   }

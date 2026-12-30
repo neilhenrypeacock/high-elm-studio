@@ -1,0 +1,9 @@
+The typefaces in this folder are free to use, including on commercial websites,
+under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+Plus Jakarta Sans  https://github.com/tokotype/PlusJakartaSans
+Marcellus          https://fonts.google.com/specimen/Marcellus
+Space Grotesk      https://github.com/floriankarsten/space-grotesk
+Hanken Grotesk     https://github.com/marcologous/hanken-grotesk
+
+The files are the web versions published by Google Fonts, unchanged.

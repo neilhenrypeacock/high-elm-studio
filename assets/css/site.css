@@ -21,11 +21,11 @@
   --broads:     #7E9AA3;
 
   /* Type */
-  --hd:   'Marcellus', 'Helvetica Neue', sans-serif;
+  --hd:   'Marcellus', 'Marcellus Fallback', 'Helvetica Neue', sans-serif;
   --hdw:  400;
   --hdls: -0.01em;
-  --sans: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
-  --wordmark: 'Marcellus', 'Helvetica Neue', sans-serif;
+  --sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', 'Helvetica Neue', sans-serif;
+  --wordmark: 'Marcellus', 'Marcellus Fallback', 'Helvetica Neue', sans-serif;
 
   /* Layout */
   --container: 1280px;
