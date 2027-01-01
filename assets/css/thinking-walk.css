@@ -18,7 +18,7 @@
 .tw-card__meta { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
 .tw-card__dek { margin: 20px 0 0; font-size: 16px; line-height: 1.7; color: var(--body); text-wrap: pretty; }
 .tw-card__go { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 26px; padding: 0 22px; background: var(--ink); color: var(--bone); border-radius: var(--radius); font-size: 14px; font-weight: 500; }
-.tw-card__go i, .tw-say__from i, .tw-skip i { font-style: normal; transition: transform .5s var(--ease); }
+.tw-card__go i, .tw-say__from i { font-style: normal; transition: transform .5s var(--ease); }
 .tw-card:hover .tw-card__go i, .tw-say:hover .tw-say__from i { transform: translateX(5px); }
 
 /* --- The walk: stacked version ------------------------------------------- */
@@ -37,8 +37,14 @@
 .tw-last__pic img { width: 100%; height: 80vh; object-fit: cover; }
 .tw-last .tw-card { margin: -120px auto 0; }
 .tw-last { padding-bottom: 96px; }
-.tw-skip { position: absolute; right: var(--side-pad); top: 110px; z-index: 6; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: var(--bone); border-radius: var(--radius); font-size: 14px; font-weight: 500; color: var(--ink); }
-.tw-skip:hover i { transform: translateY(3px); }
+/* "View all articles": a plain pill, the same shape as the Menu pill */
+.tw-pill { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; min-height: 46px; margin-top: 12px; padding: 0 24px; border-radius: 999px; background: var(--bone); color: var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .3s ease; }
+.tw-pill:hover { background: #E3DED5; }
+.tw-pill i { font-style: normal; transition: transform .5s var(--ease); }
+.tw-pill:hover i { transform: translateY(3px); }
+.tw-pill--stay { position: fixed; right: 28px; bottom: 28px; z-index: 90; margin: 0; background: var(--ink); color: var(--bone); border: 1px solid rgba(250,248,244,.35); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .5s ease, transform .6s var(--ease), visibility 0s linear .5s, background .3s ease; }
+.tw-pill--stay:hover { background: var(--ink-soft); color: var(--bone); }
+.tw-pill--stay.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .tw-credit { display: none; }
 
 /* --- The walk: moving version -------------------------------------------- */
@@ -50,6 +56,7 @@
 .is-walk .tw-veil { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(ellipse 62% 54% at 50% 50%, rgba(12,21,32,.72) 0%, rgba(12,21,32,.5) 50%, rgba(12,21,32,0) 100%); }
 .is-walk .tw-open, .is-walk .tw-say { position: absolute; inset: 0; z-index: 3; margin: 0 auto; padding: 0 var(--side-pad); max-width: 1120px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; will-change: transform, opacity; }
+.is-walk .tw-open .tw-pill { align-self: center; }
 .is-walk .tw-says { display: block; max-width: none; padding: 0; }
 .is-walk .tw-say { opacity: 0; visibility: hidden; max-width: 1000px; }
 .is-walk .tw-last { position: absolute; inset: 0; z-index: 2; padding: 0; visibility: hidden; }
@@ -57,7 +64,6 @@
 .is-walk .tw-last__pic img { height: 100%; }
 .is-walk .tw-last__pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,21,32,.5) 0%, rgba(12,21,32,0) 30%, rgba(12,21,32,0) 70%, rgba(12,21,32,.5) 100%); }
 .is-walk .tw-last .tw-card { position: absolute; right: max(var(--side-pad), calc(50vw - 600px)); bottom: 104px; margin: 0; }
-.is-walk .tw-skip { top: auto; bottom: 28px; }
 .is-walk .tw-credit { display: block; position: absolute; left: var(--side-pad); bottom: 40px; z-index: 3; font-size: 12px; color: var(--on-dark-lo); }
 
 /* --- The articles, loosely laid out -------------------------------------- */
@@ -154,8 +160,7 @@
   .is-walk .tw-pic { width: calc(var(--w) * 1.75vw); }
   .is-walk .tw-veil { background: radial-gradient(ellipse 120% 42% at 50% 50%, rgba(12,21,32,.88) 0%, rgba(12,21,32,.7) 50%, rgba(12,21,32,0) 100%); }
   .is-walk .tw-last .tw-card { left: var(--side-pad); right: var(--side-pad); bottom: 84px; width: auto; }
-  .is-walk .tw-skip { bottom: 22px; }
-  .is-walk .tw-credit { bottom: 35px; }
+  .tw-pill--stay { right: 16px; bottom: 20px; }
 
   .tw-drift { padding-bottom: 72px; }
   .tw-drift .tw-scene { display: flex; flex-direction: column; align-items: stretch; margin-bottom: 120px; padding: 0; }

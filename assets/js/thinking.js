@@ -25,6 +25,13 @@
     });
   }
 
+  /* --- The corner pill: on once the opening title has gone, off at the list --- */
+  const stay = $('.tw-pill--stay'), opening = $('.tw-open .tw-pill'), list = $('#every-article');
+  function drawPill(H) {
+    const o = opening.getBoundingClientRect(), gone = o.bottom < 0 || +getComputedStyle($('.tw-open')).opacity < .1;
+    stay.classList.toggle('is-on', gone && list.getBoundingClientRect().top > H * .6);
+  }
+
   /* --- 1. The walk --- */
   const walk = $('.tw-walk');
   if (!calm && walk) walk.classList.add('is-walk');
@@ -140,6 +147,7 @@
       drawDrift(y, H, W < 900 ? .5 : 1);
     }
     if (sky && y + H > stars.top && y < stars.top + stars.H) drawSky(y, H);
+    drawPill(H);
     if (y !== to) schedule();
   }
   function schedule(remeasure) { if (remeasure) stale = true; if (!raf) raf = requestAnimationFrame(frame); }
