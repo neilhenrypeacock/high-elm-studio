@@ -26,12 +26,12 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0C1520">
-<link rel="preload" as="image" href="/assets/posters/norway.jpg" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/thinking.css">
+<link rel="stylesheet" href="/assets/css/thinking.css?v=2">
+<link rel="stylesheet" href="/assets/css/thinking-walk.css?v=1">
 <link rel="stylesheet" href="/assets/css/related.css?v=4">
 <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
       "name": "Luxury travel marketing: SEO, websites and AI",
       "description": "Articles on luxury travel marketing for tour operators, travel designers and hotels: SEO and AI search, websites that convert, and AI with a human touch.",
       "inLanguage": "en-GB",
-      "dateModified": "2026-12-28",
+      "dateModified": "2027-01-01",
       "isPartOf": { "@type": "WebSite", "@id": "https://highelmstudio.com/#website", "name": "High Elm Studio", "url": "https://highelmstudio.com/" },
       "publisher": { "@type": "Organization", "@id": "https://highelmstudio.com/#organization", "name": "High Elm Studio", "url": "https://highelmstudio.com/", "logo": "https://highelmstudio.com/favicon.svg" },
       "author": { "@id": "https://highelmstudio.com/who-we-are/#neil" },
@@ -104,27 +104,58 @@
 
 <main class="tk" id="main">
 
-  <!-- Hero. The Norway film loops here once its file is in /assets/video
-       (set data-film on .tk-hero, see /assets/js/thinking.js). Until then,
-       and for anyone who turns motion off, three stills fade slowly. -->
-  <header class="tk-hero" data-film="">
-    <div class="tk-hero__media" aria-hidden="true">
-      <img class="tk-hero__slide" src="/assets/posters/norway.jpg" alt="" width="1280" height="545" fetchpriority="high" decoding="async">
-      <img class="tk-hero__slide" src="/assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1280.webp" srcset="/assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1280.webp 1280w, /assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="1200" loading="lazy" decoding="async">
-      <img class="tk-hero__slide" src="/assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-1280.webp" srcset="/assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-1280.webp 1280w, /assets/images/thinking/seo-for-travel-agencies/fjord-panorama-northern-norway-1800.webp 1800w" sizes="100vw" alt="" width="1800" height="672" loading="lazy" decoding="async">
-      <div class="tk-hero__shade"></div>
-    </div>
-    <div class="tk-hero__in">
-      <div class="tk-hero__words">
+  <!-- THE WALK. You move forward through Neil's photographs while lines from
+       the articles pass in front. It ends inside the newest article's picture.
+       Driven by /assets/js/thinking.js. With motion off, or without scripts,
+       the same words simply stack down the page.
+
+       WHEN A NEW ARTICLE GOES LIVE
+       1. Swap the picture and card in .tw-last for the new article.
+       2. Give the article that was there its own scene at the top of .tw-drift.
+       3. Add a row to the list at the foot, and to the ItemList in the head. -->
+  <section class="tw-walk" aria-label="Thinking">
+    <div class="tw-stage">
+      <div class="tw-pics" aria-hidden="true">
+        <div class="tw-pic" data-x="-34" data-y="-26" data-z="0.3" style="--w:29"><img src="/assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1280.webp" srcset="/assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-640.webp 640w, /assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1280.webp 1280w, /assets/images/thinking/seo-for-travel-agencies/lofoten-still-water-norway-feb-2019-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1200" alt="" decoding="async"></div>
+        <div class="tw-pic" data-x="38" data-y="-20" data-z="0.55" style="--w:30"><img src="/assets/images/thinking/facebook-ads-for-travel-agents/sveti-stefan-montenegro-jun-2019-1280.webp" srcset="/assets/images/thinking/facebook-ads-for-travel-agents/sveti-stefan-montenegro-jun-2019-640.webp 640w, /assets/images/thinking/facebook-ads-for-travel-agents/sveti-stefan-montenegro-jun-2019-1280.webp 1280w, /assets/images/thinking/facebook-ads-for-travel-agents/sveti-stefan-montenegro-jun-2019-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1350" alt="" decoding="async"></div>
+        <div class="tw-pic" data-x="36" data-y="38" data-z="0.15" style="--w:19"><img src="/assets/images/thinking/local-seo-for-hotels/old-town-lane-kotor-jun-2019-960.webp" srcset="/assets/images/thinking/local-seo-for-hotels/old-town-lane-kotor-jun-2019-640.webp 640w, /assets/images/thinking/local-seo-for-hotels/old-town-lane-kotor-jun-2019-960.webp 960w" sizes="(max-width: 700px) 60vw, 40vw" width="960" height="1280" alt="" decoding="async"></div>
+        <div class="tw-pic" data-x="-44" data-y="44" data-z="0.95" style="--w:34"><img src="/assets/images/thinking/ai-for-travel-agents/lit-path-fasano-puglia-oct-2017-1280.webp" srcset="/assets/images/thinking/ai-for-travel-agents/lit-path-fasano-puglia-oct-2017-640.webp 640w, /assets/images/thinking/ai-for-travel-agents/lit-path-fasano-puglia-oct-2017-1280.webp 1280w, /assets/images/thinking/ai-for-travel-agents/lit-path-fasano-puglia-oct-2017-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1350" alt="" decoding="async"></div>
+        <div class="tw-pic" data-x="52" data-y="10" data-z="1.9" style="--w:38"><img src="/assets/images/thinking/travel-content-marketing/vineyards-rioja-spain-sep-2018-1280.webp" srcset="/assets/images/thinking/travel-content-marketing/vineyards-rioja-spain-sep-2018-640.webp 640w, /assets/images/thinking/travel-content-marketing/vineyards-rioja-spain-sep-2018-1280.webp 1280w, /assets/images/thinking/travel-content-marketing/vineyards-rioja-spain-sep-2018-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1350" alt="" loading="lazy" decoding="async"></div>
+        <div class="tw-pic" data-x="-48" data-y="-8" data-z="2.2" style="--w:26"><img src="/assets/images/thinking/hotel-website-design/two-chairs-alentejo-portugal-960.webp" srcset="/assets/images/thinking/hotel-website-design/two-chairs-alentejo-portugal-640.webp 640w, /assets/images/thinking/hotel-website-design/two-chairs-alentejo-portugal-960.webp 960w" sizes="(max-width: 700px) 60vw, 40vw" width="960" height="1280" alt="" loading="lazy" decoding="async"></div>
+        <div class="tw-pic" data-x="44" data-y="-46" data-z="2.9" style="--w:41"><img src="/assets/images/thinking/facebook-ads-for-travel-agents/dusk-cat-hai-vietnam-sep-2019-1280.webp" srcset="/assets/images/thinking/facebook-ads-for-travel-agents/dusk-cat-hai-vietnam-sep-2019-640.webp 640w, /assets/images/thinking/facebook-ads-for-travel-agents/dusk-cat-hai-vietnam-sep-2019-1280.webp 1280w, /assets/images/thinking/facebook-ads-for-travel-agents/dusk-cat-hai-vietnam-sep-2019-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1350" alt="" loading="lazy" decoding="async"></div>
+        <div class="tw-pic" data-x="-50" data-y="40" data-z="3.3" style="--w:36"><img src="/assets/images/thinking/travel-content-marketing/bicycle-mai-chau-vietnam-sep-2019-1280.webp" srcset="/assets/images/thinking/travel-content-marketing/bicycle-mai-chau-vietnam-sep-2019-640.webp 640w, /assets/images/thinking/travel-content-marketing/bicycle-mai-chau-vietnam-sep-2019-1280.webp 1280w, /assets/images/thinking/travel-content-marketing/bicycle-mai-chau-vietnam-sep-2019-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1215" alt="" loading="lazy" decoding="async"></div>
+        <div class="tw-pic" data-x="54" data-y="34" data-z="3.9" style="--w:38"><img src="/assets/images/thinking/hotel-seo/cove-dusk-polignano-a-mare-oct-2017-1280.webp" srcset="/assets/images/thinking/hotel-seo/cove-dusk-polignano-a-mare-oct-2017-640.webp 640w, /assets/images/thinking/hotel-seo/cove-dusk-polignano-a-mare-oct-2017-1280.webp 1280w, /assets/images/thinking/hotel-seo/cove-dusk-polignano-a-mare-oct-2017-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1350" alt="" loading="lazy" decoding="async"></div>
+        <div class="tw-pic" data-x="-46" data-y="-34" data-z="4.3" style="--w:36"><img src="/assets/images/thinking/ai-for-travel-agents/yak-khumbu-nepal-oct-2025-1280.webp" srcset="/assets/images/thinking/ai-for-travel-agents/yak-khumbu-nepal-oct-2025-640.webp 640w, /assets/images/thinking/ai-for-travel-agents/yak-khumbu-nepal-oct-2025-1280.webp 1280w, /assets/images/thinking/ai-for-travel-agents/yak-khumbu-nepal-oct-2025-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1350" alt="" loading="lazy" decoding="async"></div>
+        <div class="tw-pic" data-x="-54" data-y="-44" data-z="1.45" style="--w:41"><img src="/assets/images/thinking/facebook-ads-for-hotels/sunset-slats-bali-aug-2024-1280.webp" srcset="/assets/images/thinking/facebook-ads-for-hotels/sunset-slats-bali-aug-2024-640.webp 640w, /assets/images/thinking/facebook-ads-for-hotels/sunset-slats-bali-aug-2024-1280.webp 1280w, /assets/images/thinking/facebook-ads-for-hotels/sunset-slats-bali-aug-2024-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1350" alt="" loading="lazy" decoding="async"></div>
+        <div class="tw-pic" data-x="50" data-y="-40" data-z="4.9" style="--w:43"><img src="/assets/images/thinking/local-seo-for-hotels/monsaraz-alentejo-portugal-1280.webp" srcset="/assets/images/thinking/local-seo-for-hotels/monsaraz-alentejo-portugal-640.webp 640w, /assets/images/thinking/local-seo-for-hotels/monsaraz-alentejo-portugal-1280.webp 1280w, /assets/images/thinking/local-seo-for-hotels/monsaraz-alentejo-portugal-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="1199" alt="" loading="lazy" decoding="async"></div>
+        <div class="tw-pic" data-x="-52" data-y="30" data-z="5.1" style="--w:31"><img src="/assets/images/thinking/hotel-seo/peaks-above-valley-sagarmatha-nepal-oct-2025-1280.webp" srcset="/assets/images/thinking/hotel-seo/peaks-above-valley-sagarmatha-nepal-oct-2025-640.webp 640w, /assets/images/thinking/hotel-seo/peaks-above-valley-sagarmatha-nepal-oct-2025-1280.webp 1280w, /assets/images/thinking/hotel-seo/peaks-above-valley-sagarmatha-nepal-oct-2025-1800.webp 1800w" sizes="(max-width: 700px) 60vw, 40vw" width="1800" height="2400" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="tw-veil" aria-hidden="true"></div>
+      <header class="tw-open">
         <h1>Notes on luxury travel marketing, SEO and AI.</h1>
         <span class="tk-kicker tk-kicker--on-ink">&mdash; Thinking</span>
+        <a class="tw-pill" href="#every-article" data-umami-event="Thinking view all, opening">View all articles <i aria-hidden="true">&darr;</i></a>
+      </header>
+      <div class="tw-says">
+        <a class="tw-say" href="/thinking/seo-for-hotel-groups/" data-umami-event="Thinking walk passage"><span class="tw-say__t">They fall in love with one hotel, in one place, at one moment in their life.</span><span class="tw-say__from">From <b>SEO for hotel groups</b> <i aria-hidden="true">&rarr;</i></span></a>
+        <a class="tw-say" href="/thinking/ai-for-travel-agents/" data-umami-event="Thinking walk passage"><span class="tw-say__t">AI should never be handed the human touch.</span><span class="tw-say__from">From <b>AI for travel agents</b> <i aria-hidden="true">&rarr;</i></span></a>
+        <a class="tw-say" href="/thinking/local-seo-for-hotels/" data-umami-event="Thinking walk passage"><span class="tw-say__t">You can&rsquo;t move your hotel closer to the person searching. You can know your place better than anybody else.</span><span class="tw-say__from">From <b>Local SEO for hotels</b> <i aria-hidden="true">&rarr;</i></span></a>
       </div>
-      <a class="tk-hero__film" href="/work/" data-umami-event="Thinking hero film link">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>
-        <span>Norway &middot; a film with Black Tomato</span>
-      </a>
+      <article class="tw-last">
+        <div class="tw-last__pic"><img src="/assets/images/thinking/local-seo-for-hotels/hero-alentejo-farmhouse-portugal-1280.webp" srcset="/assets/images/thinking/local-seo-for-hotels/hero-alentejo-farmhouse-portugal-640.webp 640w, /assets/images/thinking/local-seo-for-hotels/hero-alentejo-farmhouse-portugal-1280.webp 1280w, /assets/images/thinking/local-seo-for-hotels/hero-alentejo-farmhouse-portugal-1800.webp 1800w" sizes="100vw" width="1800" height="1200" alt="A long whitewashed farmhouse with a dark open door, stone steps and a bicycle against the wall, in the Alentejo, Portugal" loading="lazy" decoding="async"></div>
+        <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/local-seo-for-hotels/">Local SEO for hotels: become the best guide to your own place</a></h2>
+        <p class="tw-card__meta">Newest &middot; Search &middot; 7 min read</p>
+        <p class="tw-card__dek">How Google Maps decides who to show, what to fix on your profile first, and why the hotel that knows its area best wins the guest.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+      </article>
+      <span class="tw-credit">Photographs by Neil</span>
     </div>
-  </header>
+  </section>
+
+  <!-- Stays in the corner from the opening down to the list itself -->
+  <a class="tw-pill tw-pill--stay" href="#every-article" data-umami-event="Thinking view all, corner">View all articles <i aria-hidden="true">&darr;</i></a>
 
   <!-- Opening words -->
   <section class="tk-open" aria-label="About these articles">
@@ -137,135 +168,144 @@
     </div>
   </section>
 
-  <!-- Latest -->
-  <section class="tk-latest" aria-labelledby="latest-title">
-    <article class="tk-latest__in">
-      <figure class="tk-latest__fig">
-        <img src="/assets/images/thinking/local-seo-for-hotels/hero-alentejo-farmhouse-portugal-1280.webp" srcset="/assets/images/thinking/local-seo-for-hotels/hero-alentejo-farmhouse-portugal-640.webp 640w, /assets/images/thinking/local-seo-for-hotels/hero-alentejo-farmhouse-portugal-1280.webp 1280w, /assets/images/thinking/local-seo-for-hotels/hero-alentejo-farmhouse-portugal-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 760px" width="1800" height="1200" alt="A long whitewashed farmhouse with a dark open door, stone steps and a bicycle against the wall, in the Alentejo, Portugal" loading="lazy" decoding="async">
-        <figcaption>An open door and a bicycle &middot; Alentejo, Portugal <span class="hes-by"><span class="hes-by__v">Photograph by </span><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 4h3.7l1.5-2.4h6.6L14.8 4h3.7v10.4h-17z"/><circle cx="10" cy="8.9" r="3.1"/></svg>Neil</span></figcaption>
-      </figure>
-      <div class="tk-latest__text">
-        <h2 id="latest-title"><a class="tk-stretch" href="/thinking/local-seo-for-hotels/">Local SEO for hotels: become the best guide to your own place</a></h2>
-        <span class="tk-kicker tk-kicker--on-ink">&mdash; Latest &middot; Hotel marketing</span>
-        <p>How Google Maps decides who to show, what to fix on your profile first, and why the hotel that knows its area best wins the guest.</p>
-        <p class="tk-meta"><time datetime="2026-12-30">30 December 2026</time> &middot; 7 min read</p>
-        <span class="tk-more" aria-hidden="true">Read the article &rarr;</span>
+  <!-- THE ARTICLES, loosely laid out. Pictures (data-drift above 0) lag behind,
+       lines from the article (below 0) pass in front, title cards stay still. -->
+  <div class="tw-drift">
+
+    <article class="tw-scene tw-scene--website">
+      <figure class="tw-fig" data-drift=".10"><img src="/assets/images/thinking/hotel-website-design/causeway-sveti-stefan-jun-2019-1280.webp" srcset="/assets/images/thinking/hotel-website-design/causeway-sveti-stefan-jun-2019-640.webp 640w, /assets/images/thinking/hotel-website-design/causeway-sveti-stefan-jun-2019-1280.webp 1280w, /assets/images/thinking/hotel-website-design/causeway-sveti-stefan-jun-2019-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 82vw" width="1800" height="892" alt="A stone causeway leading across clear green water to the old island village of Sveti Stefan, Montenegro" loading="lazy" decoding="async"><figcaption>The way in &middot; Sveti Stefan, Montenegro &middot; June 2019 <span class="hes-by"><span class="hes-by__v">Photograph by </span><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 4h3.7l1.5-2.4h6.6L14.8 4h3.7v10.4h-17z"/><circle cx="10" cy="8.9" r="3.1"/></svg>Neil</span></figcaption></figure>
+      <p class="tw-line tw-line--on" data-drift="-.16">They&rsquo;ll never touch the linen or hear the garden in the morning. For them, the website is the hotel.</p>
+      <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/hotel-website-design/">Hotel website design: the welcome before the welcome, with five examples</a></h2>
+        <p class="tw-card__meta">Websites &middot; 10 min read</p>
+        <p class="tw-card__dek">What a hotel website should do for the person arriving, and five that do it well.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
       </div>
     </article>
-  </section>
 
-  <!-- Topics: the clusters -->
-  <section class="tk-sec" aria-labelledby="topics-title">
-    <h2 id="topics-title" class="tk-h2">Three subjects we keep coming back to.</h2>
-    <span class="tk-kicker">&mdash; Topics / 03</span>
-    <div class="tk-topics">
-      <section class="tk-topic" id="search-and-ai-search" aria-labelledby="t1">
-        <svg class="tk-topic__icon" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="17" class="ring"/><circle cx="16.5" cy="16.5" r="5"/><path d="M20 20l4.5 4.5"/></svg>
-        <span class="tk-topic__n">01</span>
-        <h3 id="t1">Search and AI search</h3>
-        <p>How guests find you on Google, and in the answers AI gives when they ask where to go next.</p>
-        <a href="/thinking/seo-for-travel-agencies/">SEO for luxury travel agencies &rarr;</a>
-      </section>
-      <section class="tk-topic" id="websites-that-convert" aria-labelledby="t2">
-        <svg class="tk-topic__icon" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="17" class="ring"/><rect x="10" y="11" width="16" height="12" rx="1"/><path d="M14 27h8M18 23v4"/></svg>
-        <span class="tk-topic__n">02</span>
-        <h3 id="t2">Websites that convert</h3>
-        <p>Why a luxury website should feel like an exhibition, and what turns a visit into an enquiry.</p>
-        <a href="/thinking/luxury-websites-art-galleries.html">Luxury websites are art galleries &rarr;</a>
-      </section>
-      <section class="tk-topic" id="ai-and-the-human-touch" aria-labelledby="t3">
-        <svg class="tk-topic__icon" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="18" r="17" class="ring"/><circle cx="14" cy="15" r="3"/><circle cx="22" cy="15" r="3"/><path d="M9 25c1-3 3-4.5 5-4.5s4 1.5 5 4.5M17 25c1-3 3-4.5 5-4.5s4 1.5 5 4.5"/></svg>
-        <span class="tk-topic__n">03</span>
-        <h3 id="t3">AI and the human touch</h3>
-        <p>Where AI helps luxury service, and where it puts the thing guests pay for at risk.</p>
-        <a href="/thinking/concierge-problem.html">The concierge problem &rarr;</a>
-      </section>
+    <article class="tw-scene tw-scene--groups">
+      <figure class="tw-fig" data-drift=".08"><img src="/assets/images/thinking/seo-for-hotel-groups/hero-cottage-from-above-ai-1280.webp" srcset="/assets/images/thinking/seo-for-hotel-groups/hero-cottage-from-above-ai-640.webp 640w, /assets/images/thinking/seo-for-hotel-groups/hero-cottage-from-above-ai-1280.webp 1280w, /assets/images/thinking/seo-for-hotel-groups/hero-cottage-from-above-ai-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 66vw" width="1800" height="1005" alt="A small whitewashed cottage between forest and a long curve of sand, seen from above" loading="lazy" decoding="async"><figcaption>The cottage from above, imagined <span class="hes-by"><span class="hes-by__v">Picture made with </span><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 4h3.7l1.5-2.4h6.6L14.8 4h3.7v10.4h-17z"/><circle cx="10" cy="8.9" r="3.1"/></svg>AI</span></figcaption></figure>
+      <p class="tw-line" data-drift="-.14">The group looks after the system. Each hotel looks after its truth.</p>
+      <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/seo-for-hotel-groups/">SEO for hotel groups: how a small collection grows together, one story at a time</a></h2>
+        <p class="tw-card__meta">Search &middot; 12 min read</p>
+        <p class="tw-card__dek">How each hotel gets found for its own place, while the whole collection grows stronger.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+    </article>
+
+    <article class="tw-scene tw-scene--fbhotels">
+      <figure class="tw-fig tw-fig--a" data-drift=".05"><img src="/assets/images/thinking/facebook-ads-for-hotels/terrace-door-galle-sri-lanka-oct-2021-1280.webp" srcset="/assets/images/thinking/facebook-ads-for-hotels/terrace-door-galle-sri-lanka-oct-2021-640.webp 640w, /assets/images/thinking/facebook-ads-for-hotels/terrace-door-galle-sri-lanka-oct-2021-1280.webp 1280w, /assets/images/thinking/facebook-ads-for-hotels/terrace-door-galle-sri-lanka-oct-2021-1800.webp 1800w" sizes="(max-width: 899px) 78vw, 40vw" width="1800" height="2400" alt="An open door from a cool, tiled room onto a sunny terrace with a lounger and the sea beyond, in Galle, Sri Lanka" loading="lazy" decoding="async"><figcaption>The door to the terrace &middot; Galle, Sri Lanka &middot; October 2021 <span class="hes-by"><span class="hes-by__v">Photograph by </span><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 4h3.7l1.5-2.4h6.6L14.8 4h3.7v10.4h-17z"/><circle cx="10" cy="8.9" r="3.1"/></svg>Neil</span></figcaption></figure>
+      <p class="tw-line tw-line--big" data-drift="-.14">They are a doorway to your hotel, opened at the moment someone is dreaming.</p>
+      <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/facebook-ads-for-hotels/">Facebook and Instagram ads for boutique hotels: how to fill rooms with guests who book direct</a></h2>
+        <p class="tw-card__meta">Paid ads &middot; 11 min read</p>
+        <p class="tw-card__dek">Who to talk to, what to say and where to send the people who click.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+    </article>
+
+    <article class="tw-scene tw-scene--full tw-scene--hotelseo">
+      <figure class="tw-fig"><div class="tw-fig__in" data-drift=".12"><img src="/assets/images/thinking/hotel-seo/hero-cabin-manshausen-norway-feb-2019-1280.webp" srcset="/assets/images/thinking/hotel-seo/hero-cabin-manshausen-norway-feb-2019-640.webp 640w, /assets/images/thinking/hotel-seo/hero-cabin-manshausen-norway-feb-2019-1280.webp 1280w, /assets/images/thinking/hotel-seo/hero-cabin-manshausen-norway-feb-2019-1800.webp 1800w" sizes="100vw" width="1800" height="1200" alt="A small silver cabin on stilts above dark rocks and still blue water, with snowy mountains behind, in northern Norway" loading="lazy" decoding="async"></div></figure>
+      <p class="tw-line tw-line--on tw-line--big" data-drift="-.2">When people look for somewhere to stay, they are looking for the closest guarantor of a lifelong memory.</p>
+      <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/hotel-seo/">Hotel SEO for boutique and luxury hotels: how to be found, and booked direct</a></h2>
+        <p class="tw-card__meta">Search &middot; 11 min read</p>
+        <p class="tw-card__dek">How guests find you on Google and in AI answers, and how to win more direct bookings.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+    </article>
+
+    <article class="tw-scene tw-scene--agents">
+      <figure class="tw-fig tw-fig--a" data-drift=".09"><img src="/assets/images/thinking/ai-for-travel-agents/yak-khumbu-nepal-oct-2025-1280.webp" srcset="/assets/images/thinking/ai-for-travel-agents/yak-khumbu-nepal-oct-2025-640.webp 640w, /assets/images/thinking/ai-for-travel-agents/yak-khumbu-nepal-oct-2025-1280.webp 1280w, /assets/images/thinking/ai-for-travel-agents/yak-khumbu-nepal-oct-2025-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 52vw" width="1800" height="1350" alt="A long-haired yak carrying a wrapped load on a mountain trail in the Khumbu, Nepal" loading="lazy" decoding="async"><figcaption>Carrying the load &middot; Sagarmatha, Nepal &middot; October 2025 <span class="hes-by"><span class="hes-by__v">Photograph by </span><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 4h3.7l1.5-2.4h6.6L14.8 4h3.7v10.4h-17z"/><circle cx="10" cy="8.9" r="3.1"/></svg>Neil</span></figcaption></figure>
+      <figure class="tw-fig tw-fig--b" data-drift="-.10"><img src="/assets/images/thinking/ai-for-travel-agents/lit-path-fasano-puglia-oct-2017-1280.webp" srcset="/assets/images/thinking/ai-for-travel-agents/lit-path-fasano-puglia-oct-2017-640.webp 640w, /assets/images/thinking/ai-for-travel-agents/lit-path-fasano-puglia-oct-2017-1280.webp 1280w, /assets/images/thinking/ai-for-travel-agents/lit-path-fasano-puglia-oct-2017-1800.webp 1800w" sizes="(max-width: 899px) 70vw, 34vw" width="1800" height="1350" alt="A stone path lit by low lamps between olive trees and dry-stone walls at dusk in Puglia, Italy" loading="lazy" decoding="async"><figcaption>The path at dusk &middot; Fasano, Puglia, Italy &middot; October 2017 <span class="hes-by"><span class="hes-by__v">Photograph by </span><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 4h3.7l1.5-2.4h6.6L14.8 4h3.7v10.4h-17z"/><circle cx="10" cy="8.9" r="3.1"/></svg>Neil</span></figcaption></figure>
+      <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/ai-for-travel-agents/">AI for travel agents: what to hand over, and what stays human</a></h2>
+        <p class="tw-card__meta">AI &middot; 10 min read</p>
+        <p class="tw-card__dek">What to hand over to AI, and what should always stay human.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+    </article>
+
+    <article class="tw-scene tw-scene--content">
+      <p class="tw-line tw-line--huge" data-drift="-.08">I probably dictate around a hundred thousand words for every five thousand published.</p>
+      <figure class="tw-fig" data-drift=".09"><img src="/assets/images/thinking/travel-content-marketing/bicycle-mai-chau-vietnam-sep-2019-1280.webp" srcset="/assets/images/thinking/travel-content-marketing/bicycle-mai-chau-vietnam-sep-2019-640.webp 640w, /assets/images/thinking/travel-content-marketing/bicycle-mai-chau-vietnam-sep-2019-1280.webp 1280w, /assets/images/thinking/travel-content-marketing/bicycle-mai-chau-vietnam-sep-2019-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 46vw" width="1800" height="1215" alt="A bicycle with a wicker basket parked on a lane beside green rice fields below a forested hill in Mai Chau, Vietnam" loading="lazy" decoding="async"><figcaption>A bicycle by the rice fields &middot; Mai Chau, Vietnam &middot; September 2019 <span class="hes-by"><span class="hes-by__v">Photograph by </span><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 4h3.7l1.5-2.4h6.6L14.8 4h3.7v10.4h-17z"/><circle cx="10" cy="8.9" r="3.1"/></svg>Neil</span></figcaption></figure>
+      <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/travel-content-marketing/">Travel content marketing with AI: how I make every article, from voice note to page</a></h2>
+        <p class="tw-card__meta">AI &middot; 6 min read</p>
+        <p class="tw-card__dek">How I make every article, from a voice note to a finished page.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+    </article>
+
+    <article class="tw-scene tw-scene--full tw-scene--fbagents">
+      <figure class="tw-fig"><div class="tw-fig__in" data-drift=".12"><img src="/assets/images/thinking/facebook-ads-for-travel-agents/dusk-cat-hai-vietnam-sep-2019-1280.webp" srcset="/assets/images/thinking/facebook-ads-for-travel-agents/dusk-cat-hai-vietnam-sep-2019-640.webp 640w, /assets/images/thinking/facebook-ads-for-travel-agents/dusk-cat-hai-vietnam-sep-2019-1280.webp 1280w, /assets/images/thinking/facebook-ads-for-travel-agents/dusk-cat-hai-vietnam-sep-2019-1800.webp 1800w" sizes="100vw" width="1800" height="1350" alt="Limestone islands silhouetted against a pink dusk sky over still water near Cat Hai, Vietnam" loading="lazy" decoding="async"></div></figure>
+      <p class="tw-line tw-line--on tw-line--huge" data-drift="-.2">One couple, not an audience.</p>
+      <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/facebook-ads-for-travel-agents/">Facebook and Instagram ads for travel agents: our approach to paid media for luxury travel</a></h2>
+        <p class="tw-card__meta">Paid ads &middot; 9 min read</p>
+        <p class="tw-card__dek">One kind of traveller, at one moment in their life, and the system we build around them.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+    </article>
+
+    <!-- The night sky: one leaf, drawn as a constellation, star by star -->
+    <article class="tw-scene tw-scene--stars">
+      <canvas class="tw-stars" aria-hidden="true"></canvas>
+      <p class="tw-line tw-line--on tw-line--big" data-drift="-.16">We don&rsquo;t see the small stars on their own. We might see the big ones. But we always see the constellations.</p>
+      <div class="tw-card ">
+        <h2><a class="tk-stretch" href="/thinking/seo-for-travel-agencies/">Luxury travel SEO: the standard we mark every agency and tour operator page against</a></h2>
+        <p class="tw-card__meta">Search &middot; 9 min read</p>
+        <p class="tw-card__dek">How strong articles, built into clusters, help Google and your guests see you.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+    </article>
+
+    <div class="tw-scene tw-scene--pair">
+      <article>
+        <p class="tw-line" data-drift="-.07">Your clients aren&rsquo;t waiting for you to catch up with AI. Most of them are already ahead of you.</p>
+        <div class="tw-card tw-card--tint">
+        <h2><a class="tk-stretch" href="/thinking/concierge-problem.html">The concierge problem: why luxury&rsquo;s best defence is also its biggest risk</a></h2>
+        <p class="tw-card__meta">AI &middot; 4 min read</p>
+        <p class="tw-card__dek">Where AI helps luxury service, and where it puts the thing guests pay for at risk.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+      </article>
+      <article>
+        <p class="tw-line" data-drift="-.07">You don&rsquo;t leave feeling any more inspired than you arrived.</p>
+        <div class="tw-card tw-card--tint">
+        <h2><a class="tk-stretch" href="/thinking/luxury-websites-art-galleries.html">Luxury websites are art galleries. They should be exhibitions.</a></h2>
+        <p class="tw-card__meta">Websites &middot; 5 min read</p>
+        <p class="tw-card__dek">Why a luxury website should feel like an exhibition, and what turns a visit into an enquiry.</p>
+        <span class="tw-card__go" aria-hidden="true">Read the article <i>&rarr;</i></span>
+      </div>
+      </article>
     </div>
-  </section>
+  </div>
 
-  <!-- Every article -->
-  <section class="tk-all" aria-labelledby="all-title">
-    <div class="tk-all__in">
-      <h2 id="all-title" class="tk-h2">Every article.</h2>
-      <span class="tk-kicker">&mdash; Newest first</span>
-      <ol class="tk-list" reversed>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-12-30">30 Dec 2026</time> &middot; <a href="#search-and-ai-search">Search and AI search</a> &middot; 7 min</p>
-            <h3><a class="tk-stretch" href="/thinking/local-seo-for-hotels/">Local SEO for hotels: become the best guide to your own place</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-12-30">30 Dec 2026</time> &middot; <a href="#websites-that-convert">Websites that convert</a> &middot; 9 min</p>
-            <h3><a class="tk-stretch" href="/thinking/hotel-website-design/">Hotel website design: the welcome before the welcome, with five examples</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-12-28">28 Dec 2026</time> &middot; <a href="#search-and-ai-search">Search and AI search</a> &middot; 12 min</p>
-            <h3><a class="tk-stretch" href="/thinking/seo-for-hotel-groups/">SEO for hotel groups: how a small collection grows together, one story at a time</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-12-18">18 Dec 2026</time> &middot; <a href="#websites-that-convert">Websites that convert</a> &middot; 11 min</p>
-            <h3><a class="tk-stretch" href="/thinking/facebook-ads-for-hotels/">Facebook and Instagram ads for boutique hotels: how to fill rooms with guests who book direct</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-12-18">18 Dec 2026</time> &middot; <a href="#search-and-ai-search">Search and AI search</a> &middot; 11 min</p>
-            <h3><a class="tk-stretch" href="/thinking/hotel-seo/">Hotel SEO for boutique and luxury hotels: how to be found, and booked direct</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-12-18">18 Dec 2026</time> &middot; <a href="#ai-and-the-human-touch">AI and the human touch</a> &middot; 10 min</p>
-            <h3><a class="tk-stretch" href="/thinking/ai-for-travel-agents/">AI for travel agents: what to hand over, and what stays human</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-12-18">18 Dec 2026</time> &middot; <a href="#ai-and-the-human-touch">AI and the human touch</a> &middot; 6 min</p>
-            <h3><a class="tk-stretch" href="/thinking/travel-content-marketing/">Travel content marketing with AI: how I make every article, from voice note to page</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-12-18">18 Dec 2026</time> &middot; Paid media &middot; 9 min</p>
-            <h3><a class="tk-stretch" href="/thinking/facebook-ads-for-travel-agents/">Facebook and Instagram ads for travel agents: our approach to paid media for luxury travel</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-11-28">28 Nov 2026</time> &middot; <a href="#search-and-ai-search">Search and AI search</a> &middot; 12 min</p>
-            <h3><a class="tk-stretch" href="/thinking/seo-for-travel-agencies/">Luxury travel SEO: the standard we mark every agency and tour operator page against</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-04-09">9 Apr 2026</time> &middot; <a href="#ai-and-the-human-touch">AI and the human touch</a> &middot; 5 min</p>
-            <h3><a class="tk-stretch" href="/thinking/concierge-problem.html">The concierge problem: why luxury&rsquo;s best defence is also its biggest risk</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
-        <li>
-          <article class="tk-row">
-            <p class="tk-row__meta"><time datetime="2026-04-02">2 Apr 2026</time> &middot; <a href="#websites-that-convert">Websites that convert</a> &middot; 5 min</p>
-            <h3><a class="tk-stretch" href="/thinking/luxury-websites-art-galleries.html">Luxury websites are art galleries. They should be exhibitions.</a></h3>
-            <span class="tk-row__go" aria-hidden="true">Read &rarr;</span>
-          </article>
-        </li>
+  <!-- Every article: the plain, quick way in -->
+  <section class="tw-all" id="every-article" aria-labelledby="all-title">
+    <div class="tw-all__in">
+      <h2 id="all-title" class="tk-h2">All articles.</h2>
+      <div class="tw-filter" role="group" aria-label="Show articles about" hidden>
+        <button type="button" data-show="all" aria-pressed="true">All <sup>11</sup></button>
+        <button type="button" data-show="search" aria-pressed="false">Search <sup>4</sup></button>
+        <button type="button" data-show="websites" aria-pressed="false">Websites <sup>2</sup></button>
+        <button type="button" data-show="ads" aria-pressed="false">Paid ads <sup>2</sup></button>
+        <button type="button" data-show="ai" aria-pressed="false">AI <sup>3</sup></button>
+      </div>
+      <ol class="tw-list">
+        <li data-topic="search"><a class="tw-row" href="/thinking/local-seo-for-hotels/"><span class="tw-row__t">Local SEO for hotels: become the best guide to your own place</span><span class="tw-row__m">Search</span><span class="tw-row__m"><time datetime="2026-12-30">30 Dec 2026</time></span><span class="tw-row__m">7 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="websites"><a class="tw-row" href="/thinking/hotel-website-design/"><span class="tw-row__t">Hotel website design: the welcome before the welcome, with five examples</span><span class="tw-row__m">Websites</span><span class="tw-row__m"><time datetime="2026-12-30">30 Dec 2026</time></span><span class="tw-row__m">10 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="search"><a class="tw-row" href="/thinking/seo-for-hotel-groups/"><span class="tw-row__t">SEO for hotel groups: how a small collection grows together, one story at a time</span><span class="tw-row__m">Search</span><span class="tw-row__m"><time datetime="2026-12-28">28 Dec 2026</time></span><span class="tw-row__m">12 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="ads"><a class="tw-row" href="/thinking/facebook-ads-for-hotels/"><span class="tw-row__t">Facebook and Instagram ads for boutique hotels: how to fill rooms with guests who book direct</span><span class="tw-row__m">Paid ads</span><span class="tw-row__m"><time datetime="2026-12-18">18 Dec 2026</time></span><span class="tw-row__m">11 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="search"><a class="tw-row" href="/thinking/hotel-seo/"><span class="tw-row__t">Hotel SEO for boutique and luxury hotels: how to be found, and booked direct</span><span class="tw-row__m">Search</span><span class="tw-row__m"><time datetime="2026-12-18">18 Dec 2026</time></span><span class="tw-row__m">11 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="ai"><a class="tw-row" href="/thinking/ai-for-travel-agents/"><span class="tw-row__t">AI for travel agents: what to hand over, and what stays human</span><span class="tw-row__m">AI</span><span class="tw-row__m"><time datetime="2026-12-18">18 Dec 2026</time></span><span class="tw-row__m">10 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="ai"><a class="tw-row" href="/thinking/travel-content-marketing/"><span class="tw-row__t">Travel content marketing with AI: how I make every article, from voice note to page</span><span class="tw-row__m">AI</span><span class="tw-row__m"><time datetime="2026-12-18">18 Dec 2026</time></span><span class="tw-row__m">6 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="ads"><a class="tw-row" href="/thinking/facebook-ads-for-travel-agents/"><span class="tw-row__t">Facebook and Instagram ads for travel agents: our approach to paid media for luxury travel</span><span class="tw-row__m">Paid ads</span><span class="tw-row__m"><time datetime="2026-12-18">18 Dec 2026</time></span><span class="tw-row__m">9 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="search"><a class="tw-row" href="/thinking/seo-for-travel-agencies/"><span class="tw-row__t">Luxury travel SEO: the standard we mark every agency and tour operator page against</span><span class="tw-row__m">Search</span><span class="tw-row__m"><time datetime="2026-11-28">28 Nov 2026</time></span><span class="tw-row__m">9 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="ai"><a class="tw-row" href="/thinking/concierge-problem.html"><span class="tw-row__t">The concierge problem: why luxury&rsquo;s best defence is also its biggest risk</span><span class="tw-row__m">AI</span><span class="tw-row__m"><time datetime="2026-04-09">9 Apr 2026</time></span><span class="tw-row__m">4 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
+        <li data-topic="websites"><a class="tw-row" href="/thinking/luxury-websites-art-galleries.html"><span class="tw-row__t">Luxury websites are art galleries. They should be exhibitions.</span><span class="tw-row__m">Websites</span><span class="tw-row__m"><time datetime="2026-04-02">2 Apr 2026</time></span><span class="tw-row__m">5 min</span><span class="tw-row__go" aria-hidden="true">&rarr;</span></a></li>
       </ol>
     </div>
   </section>
@@ -332,6 +372,6 @@
 </footer>
 
 <script src="/assets/js/site-chrome.js" defer></script>
-<script src="/assets/js/thinking.js" defer></script>
+<script src="/assets/js/thinking.js?v=2" defer></script>
 </body>
 </html>

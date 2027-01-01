@@ -1,0 +1,207 @@
+/* ==========================================================================
+   High Elm Studio — Thinking index: the walk, the drifting articles, the list.
+   Everything reads as a plain stacked page first. /assets/js/thinking.js adds
+   .is-walk to the opening, and the drift, only when motion is welcome.
+   ========================================================================== */
+
+.tk { overflow-x: clip; }
+.tk img { display: block; }
+.tw-pic img, .tw-last__pic img, .tw-fig img { filter: saturate(.84) contrast(1.12) brightness(.97) sepia(.07); }
+
+/* --- Title card: the one thing that always looks the same ---------------- */
+.tw-card { position: relative; z-index: 4; box-sizing: border-box; width: 100%; max-width: 520px; padding: 44px 44px 40px; background: var(--bone); color: var(--ink); border-radius: var(--radius); }
+.tw-card--tint { background: var(--surface); }
+.tw-card h2 { margin: 0; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(26px, 2.3vw, 34px); line-height: 1.18; text-wrap: balance; }
+.tw-card h2 a { color: var(--ink); }
+.tw-card h2 a:focus-visible { outline: none; }
+.tw-card:focus-within { outline: 2px solid var(--muted); outline-offset: 4px; }
+.tw-card__meta { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+.tw-card__dek { margin: 20px 0 0; font-size: 16px; line-height: 1.7; color: var(--body); text-wrap: pretty; }
+.tw-card__go { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 26px; padding: 0 22px; background: var(--ink); color: var(--bone); border-radius: var(--radius); font-size: 14px; font-weight: 500; }
+.tw-card__go i, .tw-say__from i { font-style: normal; transition: transform .5s var(--ease); }
+.tw-card:hover .tw-card__go i, .tw-say:hover .tw-say__from i { transform: translateX(5px); }
+
+/* --- The walk: stacked version ------------------------------------------- */
+.tw-walk { background: var(--ink); color: var(--bone); }
+.tw-stage { position: relative; }
+.tw-pics, .tw-veil { display: none; }
+.tw-open { max-width: var(--container); margin: 0 auto; padding: 180px var(--side-pad) 96px; display: flex; flex-direction: column; gap: 24px; }
+.tw-open h1 { margin: 0; max-width: 900px; font-family: var(--hd); font-weight: var(--hdw); letter-spacing: var(--hdls); font-size: clamp(40px, 5.6vw, 84px); line-height: 1.04; text-wrap: balance; }
+.tw-says { max-width: var(--container); margin: 0 auto; padding: 0 var(--side-pad) 96px; display: grid; gap: 72px; }
+.tw-say { display: block; color: var(--bone); }
+.tw-say:hover { color: var(--bone); }
+.tw-say__t { display: block; font-family: var(--hd); letter-spacing: var(--hdls); font-size: clamp(30px, 4.3vw, 64px); line-height: 1.16; text-wrap: balance; }
+.tw-say__from { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 20px; font-size: 15px; color: var(--on-dark-lo); }
+.tw-say__from b { font-weight: 500; color: var(--bone); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.tw-last { position: relative; }
+.tw-last__pic img { width: 100%; height: 80vh; object-fit: cover; }
+.tw-last .tw-card { margin: -120px auto 0; }
+.tw-last { padding-bottom: 96px; }
+/* "View all articles": a plain pill, the same shape as the Menu pill */
+.tw-pill { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; min-height: 46px; margin-top: 12px; padding: 0 24px; border-radius: 999px; background: var(--bone); color: var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .3s ease; }
+.tw-pill:hover { background: #E3DED5; }
+.tw-pill i { font-style: normal; transition: transform .5s var(--ease); }
+.tw-pill:hover i { transform: translateY(3px); }
+.tw-pill--stay { position: fixed; right: 28px; bottom: 28px; z-index: 90; margin: 0; background: var(--ink); color: var(--bone); border: 1px solid rgba(250,248,244,.35); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .5s ease, transform .6s var(--ease), visibility 0s linear .5s, background .3s ease; }
+.tw-pill--stay:hover { background: var(--ink-soft); color: var(--bone); }
+.tw-pill--stay.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.tw-credit { display: none; }
+
+/* --- The walk: moving version -------------------------------------------- */
+.is-walk { height: 500vh; }
+.is-walk .tw-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.is-walk .tw-pics { display: block; position: absolute; inset: 0; }
+.is-walk .tw-pic { position: absolute; left: 50%; top: 50%; width: calc(var(--w) * 1vw); opacity: 0; will-change: transform, opacity; }
+.is-walk .tw-pic img { width: 100%; height: auto; border-radius: var(--radius); }
+.is-walk .tw-veil { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 62% 54% at 50% 50%, rgba(12,21,32,.72) 0%, rgba(12,21,32,.5) 50%, rgba(12,21,32,0) 100%); }
+.is-walk .tw-open, .is-walk .tw-say { position: absolute; inset: 0; z-index: 3; margin: 0 auto; padding: 0 var(--side-pad); max-width: 1120px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; will-change: transform, opacity; }
+.is-walk .tw-open .tw-pill { align-self: center; }
+.is-walk .tw-says { display: block; max-width: none; padding: 0; }
+.is-walk .tw-say { opacity: 0; visibility: hidden; max-width: 1000px; }
+.is-walk .tw-last { position: absolute; inset: 0; z-index: 2; padding: 0; visibility: hidden; }
+.is-walk .tw-last__pic { position: absolute; inset: 0; overflow: hidden; will-change: transform, opacity; }
+.is-walk .tw-last__pic img { height: 100%; }
+.is-walk .tw-last__pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,21,32,.5) 0%, rgba(12,21,32,0) 30%, rgba(12,21,32,0) 70%, rgba(12,21,32,.5) 100%); }
+.is-walk .tw-last .tw-card { position: absolute; right: max(var(--side-pad), calc(50vw - 600px)); bottom: 104px; margin: 0; }
+.is-walk .tw-credit { display: block; position: absolute; left: var(--side-pad); bottom: 40px; z-index: 3; font-size: 12px; color: var(--on-dark-lo); }
+
+/* --- The articles, loosely laid out -------------------------------------- */
+.tw-drift { padding-bottom: 120px; }
+.tw-scene { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; margin-bottom: 200px; }
+.tw-fig { margin: 0; min-width: 0; }
+.tw-fig img { width: 100%; height: auto; border-radius: var(--radius); background: var(--surface); }
+.tw-fig figcaption { margin-top: 12px; font-size: 12px; color: var(--muted); }
+.tw-line { position: relative; z-index: 3; margin: 0; font-family: var(--hd); letter-spacing: var(--hdls); font-size: clamp(26px, 2.7vw, 42px); line-height: 1.24; color: var(--ink); text-wrap: balance; }
+.tw-line--big { font-size: clamp(30px, 4vw, 62px); line-height: 1.15; }
+.tw-line--huge { font-size: clamp(38px, 6.4vw, 104px); line-height: 1.05; }
+.tw-line--on { color: var(--bone); text-shadow: 0 1px 30px rgba(12,21,32,.55); pointer-events: none; }
+[data-drift] { will-change: transform; }
+
+/* wide picture off the right edge, line on the water, card low left */
+.tw-scene--website .tw-fig { grid-column: 3 / 13; grid-row: 1; position: relative; }
+.tw-scene--website .tw-fig img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius) 0 0 var(--radius); }
+.tw-scene--website .tw-fig::before, .tw-scene--full .tw-fig::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.tw-scene--website .tw-fig::before { bottom: 28px; background: linear-gradient(200deg, rgba(12,21,32,.62) 0%, rgba(12,21,32,.3) 45%, rgba(12,21,32,0) 75%); }
+.tw-scene--website .tw-fig figcaption { padding-right: var(--side-pad); text-align: right; }
+.tw-scene--website .tw-line { grid-column: 7 / 12; grid-row: 1; margin-top: 7vw; }
+.tw-scene--website .tw-card { grid-column: 2 / 7; grid-row: 1; align-self: end; margin-bottom: -96px; }
+
+/* picture off the left edge, line beside it, card over its corner */
+.tw-scene--groups .tw-fig { grid-column: 1 / 9; grid-row: 1 / 3; }
+.tw-scene--groups .tw-fig img { border-radius: 0 var(--radius) var(--radius) 0; }
+.tw-scene--groups .tw-fig figcaption { padding-left: var(--side-pad); }
+.tw-scene--groups .tw-line { grid-column: 9 / 13; grid-row: 1; padding: 40px var(--side-pad) 0 56px; }
+.tw-scene--groups .tw-card { grid-column: 7 / 12; grid-row: 2; margin-top: 110px; margin-bottom: -60px; }
+
+/* tall doorway, big line stepping out of it, card beneath */
+.tw-scene--fbhotels { max-width: 1480px; margin-left: auto; margin-right: auto; }
+.tw-scene--fbhotels .tw-fig { grid-column: 2 / 7; grid-row: 1 / 3; }
+.tw-scene--fbhotels .tw-fig img { aspect-ratio: 3 / 4; object-fit: cover; }
+.tw-scene--fbhotels .tw-line { grid-column: 7 / 12; grid-row: 1; margin-top: 110px; padding-left: 56px; }
+.tw-scene--fbhotels .tw-card { grid-column: 6 / 11; grid-row: 2; margin-top: 90px; }
+
+/* whole screen pictures */
+.tw-scene--full { min-height: 125vh; background: var(--ink); overflow: hidden; align-items: stretch; }
+.tw-scene--full .tw-fig { position: absolute; inset: 0; }
+.tw-scene--full .tw-fig__in { position: absolute; inset: -14% 0; }
+.tw-scene--full .tw-fig img { height: 100%; object-fit: cover; border-radius: 0; }
+.tw-scene--full .tw-fig::after { background: linear-gradient(180deg, rgba(12,21,32,.5) 0%, rgba(12,21,32,.28) 45%, rgba(12,21,32,.2) 100%); }
+.tw-scene--hotelseo .tw-line { grid-column: 2 / 9; margin-top: 30vh; }
+.tw-scene--hotelseo .tw-card { grid-column: 7 / 12; align-self: end; margin-bottom: 96px; }
+.tw-scene--fbagents .tw-line { grid-column: 4 / 13; margin-top: 30vh; padding-right: var(--side-pad); }
+.tw-scene--fbagents .tw-card { grid-column: 2 / 7; align-self: end; margin-bottom: 96px; }
+
+/* two pictures at different depths, card between */
+.tw-scene--agents { max-width: 1480px; margin-left: auto; margin-right: auto; }
+.tw-scene--agents .tw-fig--a { grid-column: 6 / 13; grid-row: 1 / 3; }
+.tw-scene--agents .tw-card { grid-column: 2 / 7; grid-row: 1; margin-top: 130px; }
+.tw-scene--agents .tw-fig--b { grid-column: 3 / 7; grid-row: 2; margin-top: 150px; z-index: 2; }
+
+/* the words are the picture */
+.tw-scene--content { max-width: 1480px; margin-left: auto; margin-right: auto; }
+.tw-scene--content .tw-line { grid-column: 2 / 13; grid-row: 1; padding-right: var(--side-pad); }
+.tw-scene--content .tw-fig { grid-column: 6 / 12; grid-row: 2; margin-top: 90px; }
+.tw-scene--content .tw-card { grid-column: 2 / 7; grid-row: 2; align-self: center; margin-top: 160px; }
+
+/* night sky */
+.tw-scene--stars { min-height: 130vh; margin-top: -200px; background: var(--ink); overflow: hidden; align-items: stretch; }
+.tw-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tw-scene--stars .tw-line { grid-column: 2 / 8; margin-top: 30vh; }
+.tw-scene--stars .tw-card { grid-column: 2 / 7; align-self: end; margin-bottom: 96px; }
+
+/* two early pieces, words only */
+.tw-scene--pair { max-width: 1280px; margin: 0 auto 80px; padding: 0 var(--side-pad); grid-template-columns: 1fr 1fr; gap: 0 120px; }
+.tw-scene--pair article { display: grid; gap: 56px; }
+.tw-scene--pair article + article { margin-top: 200px; }
+
+/* --- Every article ------------------------------------------------------- */
+.tw-all { background: var(--surface); scroll-margin-top: 0; }
+.tw-all__in { max-width: var(--container); margin: 0 auto; padding: 144px var(--side-pad); box-sizing: border-box; }
+.tw-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+.tw-filter[hidden] { display: none; }
+.tw-filter button { min-height: 44px; padding: 0 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: none; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.tw-filter button:hover { border-color: var(--ink); }
+.tw-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bone); }
+.tw-filter sup { margin-left: 4px; font-size: 11px; line-height: 0; vertical-align: 4px; }
+.tw-list { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.tw-list li { border-bottom: 1px solid var(--rule); }
+.tw-list li[hidden] { display: none; }
+.tw-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 110px 60px 24px; gap: 0 28px; align-items: baseline; padding: 26px 0; color: var(--ink); }
+.tw-row__t { font-family: var(--hd); font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; letter-spacing: var(--hdls); max-width: 720px; transition: transform .5s var(--ease); }
+.tw-row:hover .tw-row__t { transform: translateX(8px); }
+.tw-row__m { font-size: 13px; color: var(--muted); }
+.tw-row__go { text-align: right; }
+
+/* --- Phone and small tablet ---------------------------------------------- */
+@media (max-width: 899px) {
+  .tw-card { padding: 30px 26px 28px; }
+  .tw-card__dek { font-size: 15px; }
+  .is-walk .tw-pic { width: calc(var(--w) * 1.75vw); }
+  .is-walk .tw-veil { background: radial-gradient(ellipse 120% 42% at 50% 50%, rgba(12,21,32,.88) 0%, rgba(12,21,32,.7) 50%, rgba(12,21,32,0) 100%); }
+  .is-walk .tw-last .tw-card { left: var(--side-pad); right: var(--side-pad); bottom: 84px; width: auto; }
+  .tw-pill--stay { right: 16px; bottom: 20px; }
+
+  .tw-drift { padding-bottom: 72px; }
+  .tw-drift .tw-scene { display: flex; flex-direction: column; align-items: stretch; margin-bottom: 120px; padding: 0; }
+  .tw-drift .tw-card { align-self: flex-end; width: calc(100% - 24px - 24px); margin: -56px 24px 0 0; }
+  .tw-drift .tw-line { padding: 0 24px; }
+  .tw-fig figcaption { padding: 0 24px; }
+
+  .tw-scene--website .tw-fig img { aspect-ratio: 4 / 5; border-radius: 0; }
+  .tw-drift .tw-scene--website .tw-fig figcaption { order: 2; text-align: left; }
+  .tw-drift .tw-scene--website .tw-line { position: absolute; top: 0; left: 0; margin-top: 90px; }
+  .tw-drift .tw-scene--website .tw-card { margin-top: 28px; margin-bottom: 0; }
+
+  .tw-scene--groups .tw-fig { margin-right: 48px; }
+  .tw-drift .tw-scene--groups .tw-line { margin: 44px 0 0; }
+  .tw-drift .tw-scene--groups .tw-card { margin-top: 36px; margin-bottom: 0; background: var(--surface); }
+
+  .tw-scene--fbhotels .tw-fig { margin-left: 24px; margin-right: 72px; }
+  .tw-scene--fbhotels .tw-fig figcaption { padding: 0; }
+  .tw-drift .tw-scene--fbhotels .tw-line { margin: 48px 0 0; }
+  .tw-drift .tw-scene--fbhotels .tw-card { margin-top: 36px; background: var(--surface); }
+
+  .tw-drift .tw-scene--full, .tw-drift .tw-scene--stars { min-height: 120vh; min-height: 120svh; justify-content: space-between; }
+  .tw-drift .tw-scene--full .tw-line, .tw-drift .tw-scene--stars .tw-line { margin-top: 24vh; }
+  .tw-drift .tw-scene--full .tw-card, .tw-drift .tw-scene--stars .tw-card { align-self: stretch; width: auto; margin: 120px 24px 40px; }
+
+  .tw-drift .tw-scene--agents .tw-fig--a { order: 1; margin-left: 48px; }
+  .tw-drift .tw-scene--agents .tw-fig--b { order: 2; width: 62%; margin: 20px 0 0 24px; }
+  .tw-drift .tw-scene--agents .tw-fig--b figcaption { padding: 0; }
+  .tw-drift .tw-scene--agents .tw-card { order: 3; margin-top: 44px; background: var(--surface); }
+
+  .tw-drift .tw-scene--content .tw-fig { margin: 52px 0 0 48px; }
+  .tw-drift .tw-scene--content .tw-card { align-self: flex-start; margin: 28px 0 0 24px; background: var(--surface); }
+
+  .tw-drift .tw-scene--stars { margin-top: -120px; }
+  .tw-drift .tw-scene--pair { gap: 96px; margin-bottom: 56px; }
+  .tw-scene--pair article { gap: 32px; }
+  .tw-scene--pair article + article { margin-top: 0; }
+  .tw-drift .tw-scene--pair .tw-card { align-self: auto; justify-self: end; margin-top: 0; }
+
+  .tw-all__in { padding: 96px var(--side-pad); }
+  .tw-row { grid-template-columns: auto auto 1fr; gap: 10px 16px; padding: 24px 0; }
+  .tw-row__t { grid-column: 1 / -1; }
+  .tw-row__go { display: none; }
+}
