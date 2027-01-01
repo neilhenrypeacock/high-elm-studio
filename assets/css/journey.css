@@ -1,0 +1,190 @@
+/* High Elm Studio — the journey page. Uses the tokens in site.css. */
+
+.jr { background: var(--bone); color: var(--ink); }
+
+/* Opening ---------------------------------------------------------------- */
+.jr-hero {
+  background: var(--ink);
+  color: var(--bone);
+  padding: calc(var(--sec-pad) + 40px) var(--side-pad) 72px;
+}
+.jr-hero__in { max-width: var(--container); margin: 0 auto; }
+.jr-hero__label { color: var(--accent); }
+.jr-hero__title {
+  margin: 20px 0 28px;
+  max-width: 15ch;
+  font-family: var(--hd);
+  font-weight: var(--hdw);
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.jr-hero__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.7;
+  color: var(--on-dark-lo);
+}
+.jr-stats {
+  max-width: var(--container);
+  margin: 88px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(250, 248, 244, 0.16);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.jr-stats div { margin: 0; }
+.jr-stats dt {
+  font-family: var(--hd);
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 1;
+  color: var(--accent);
+}
+.jr-stats dd { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--on-dark); max-width: 18ch; }
+
+/* Chapters --------------------------------------------------------------- */
+.jr-ch {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 120px var(--side-pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.jr-ch--flip .jr-ch__text { order: 2; }
+.jr-ch--dark {
+  max-width: none;
+  background: var(--ink);
+  color: var(--bone);
+  padding-left: max(var(--side-pad), calc((100% - var(--container)) / 2 + var(--side-pad)));
+  padding-right: max(var(--side-pad), calc((100% - var(--container)) / 2 + var(--side-pad)));
+}
+.jr-ch__num {
+  display: block;
+  font-family: var(--hd);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+.jr-ch:not(.jr-ch--dark) .jr-ch__num { color: #3D7A8A; }
+.jr-ch__where {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.jr-ch--dark .jr-ch__where { color: var(--on-dark); }
+.jr-ch__title {
+  margin: 16px 0 24px;
+  font-family: var(--hd);
+  font-weight: var(--hdw);
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: 16ch;
+}
+.jr-ch__text p { margin: 0 0 18px; max-width: 50ch; font-size: 17px; line-height: 1.8; color: var(--body); }
+.jr-ch--dark .jr-ch__text p { color: var(--on-dark-lo); }
+
+.jr-ch__img { margin: 0; }
+.jr-ch__img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.jr-ch__img--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; }
+.jr-ch__img--pair img:first-child { aspect-ratio: 3 / 4; }
+.jr-ch__img--pair img:last-child { aspect-ratio: 3 / 5; transform: translateY(40px); }
+
+/* Chefs chapter: type instead of a photo */
+.jr-ch--type { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.jr-names { list-style: none; margin: 0; padding: 0; }
+.jr-names li {
+  font-family: var(--hd);
+  font-size: clamp(32px, 4.4vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.jr-names li:last-child { border-bottom: 0; }
+
+/* Places ----------------------------------------------------------------- */
+.jr-places { background: var(--surface); padding: 120px var(--side-pad); }
+.jr-places__in { max-width: var(--container); margin: 0 auto; }
+.jr-places .label { color: var(--muted); }
+.jr-places__grid {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px 48px;
+}
+.jr-places h3 {
+  margin: 0 0 12px;
+  font-family: var(--hd);
+  font-weight: var(--hdw);
+  font-size: 24px;
+}
+.jr-places p { margin: 0; font-size: 16px; line-height: 1.9; color: var(--body); }
+
+/* People ----------------------------------------------------------------- */
+.jr-people { padding: 120px var(--side-pad); }
+.jr-people__in { max-width: var(--container); margin: 0 auto; }
+.jr-people .label { color: var(--muted); }
+.jr-people__list {
+  margin: 28px 0 0;
+  font-family: var(--hd);
+  font-size: clamp(24px, 2.8vw, 40px);
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 40ch;
+}
+
+/* Close ------------------------------------------------------------------ */
+.jr-close { background: var(--ink); color: var(--bone); padding: 140px var(--side-pad); }
+.jr-close__in { max-width: 900px; margin: 0 auto; text-align: center; }
+.jr-close__title {
+  margin: 0 0 28px;
+  font-family: var(--hd);
+  font-weight: var(--hdw);
+  font-size: clamp(32px, 4.2vw, 60px);
+  line-height: 1.1;
+}
+.jr-close p { margin: 0 auto 40px; max-width: 46ch; font-size: 17px; line-height: 1.8; color: var(--on-dark-lo); }
+.jr-close__cta { display: flex; gap: 28px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.jr-btn {
+  display: inline-block;
+  padding: 16px 28px;
+  background: var(--accent);
+  color: var(--ink);
+  border-radius: var(--radius);
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+.jr-btn:hover { background: var(--bone); }
+.jr-link { color: var(--bone); font-size: 15px; border-bottom: 1px solid rgba(250, 248, 244, 0.4); padding-bottom: 2px; text-decoration: none; }
+
+/* Gentle reveal ---------------------------------------------------------- */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Small screens ---------------------------------------------------------- */
+@media (max-width: 899px) {
+  .jr-ch { grid-template-columns: 1fr; gap: 40px; padding-top: 80px; padding-bottom: 80px; }
+  .jr-ch--flip .jr-ch__text { order: 0; }
+  .jr-stats { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; margin-top: 56px; }
+  .jr-ch__img--pair img:last-child { transform: none; }
+  .jr-places, .jr-people { padding-top: 80px; padding-bottom: 80px; }
+  .jr-close { padding: 96px var(--side-pad); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
