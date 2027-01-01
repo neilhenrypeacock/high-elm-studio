@@ -54,7 +54,6 @@
   const logoResults = {
     'harvest-series': ['£3.5m', 'Generated in four months, selling out a 350-person festival'],
     'black-tomato': ['£5m+', 'Enquiry value from Get Lost, International Campaign of the Year 2018'],
-    'the-safari-edit': ['75x', 'ROAS and £50k+ revenue from a six-week paid campaign'],
     'wavelength-drive-in': ['£280k', 'Revenue for the drive-in, £200k of it from email'],
     'wm': ['+180%', 'Email revenue in six months, from one automated system'],
     'indonesia-luxury-travel': ['$400k', 'In sales from the first private Garuda Indonesia charter'],
