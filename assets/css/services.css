@@ -329,6 +329,12 @@
 
 .film__for { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
+/* SEO and paid media: two cards, sitting above the film section */
+.film--found .film__in { padding-bottom: 40px; }
+@media (min-width: 760px) { .film__grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 88px; } }
+.film__card h3 a { color: inherit; text-decoration: none; }
+.film__card p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
 /* --------------------------------------------------------------------------
    04 Measured, and the CTA
    -------------------------------------------------------------------------- */
