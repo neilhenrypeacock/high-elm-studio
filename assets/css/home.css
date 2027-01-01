@@ -173,8 +173,31 @@
   transition: opacity 1600ms ease 900ms;
 }
 
+/* The offer, in one plain line, and the one button that leads to Services.
+   They arrive after the tagline, and the button is the only part of the
+   intro that takes a click. */
+.hero__offer {
+  margin: 10px 0 0;
+  font-family: var(--hd);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: var(--hdls);
+  color: #F5F0E8;
+  max-width: 19em;
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity 1600ms ease 1400ms;
+}
+.hero__go {
+  margin-top: 8px;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 1600ms ease 1900ms, border-color 200ms ease, background 200ms ease;
+}
+
 .hero.is-in .hero__mark { opacity: 1; transform: none; }
-.hero.is-in .hero__line { opacity: 1; }
+.hero.is-in .hero__line, .hero.is-in .hero__offer, .hero.is-in .hero__go { opacity: 1; }
 
 .hero__sound {
   position: absolute;
@@ -1538,7 +1561,7 @@
 .lightbox__meta span { font-size: 14px; color: var(--on-dark); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__mark, .hero__line, .hero__scrim,
+  .hero__mark, .hero__line, .hero__offer, .hero__go, .hero__scrim,
   .brand__card, .brand__card > *, .brand__mark, .brand__line,
   .steps__panel { transition-duration: 1ms; }
 }
